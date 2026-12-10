@@ -764,7 +764,8 @@
       CART: 'kansai17_full186_cart_v1',
       RATE: 'kansai17_full186_rate_v1',
       CUSTOM_ITEMS: 'kansai17_full186_items_v1',
-      CUSTOM_SHRINES: 'kansai17_full186_shrines_v1'
+      CUSTOM_SHRINES: 'kansai17_full186_shrines_v1',
+      IMAGE_OVERRIDES: 'kansai17_full186_image_overrides_v1'
     };
 
     let state = {
@@ -777,6 +778,7 @@
       shrineTabsExpanded: false,
       cardQuantities: {},
       cart: {},
+      imageOverrides: {},
       twdRate: 0.215,
       newShrineMode: false,
       selectedBuiltinIcon: 'omamori',
@@ -798,6 +800,14 @@
           const parsedItems = JSON.parse(savedCustomItems);
           if (Array.isArray(parsedItems)) {
             state.items = [...parsedItems, ...DEFAULT_ITEMS];
+          }
+        }
+
+        const savedImageOverrides = localStorage.getItem(STORAGE_KEYS.IMAGE_OVERRIDES);
+        if (savedImageOverrides) {
+          const parsedImageOverrides = JSON.parse(savedImageOverrides);
+          if (parsedImageOverrides && typeof parsedImageOverrides === 'object' && !Array.isArray(parsedImageOverrides)) {
+            state.imageOverrides = parsedImageOverrides;
           }
         }
 
@@ -920,8 +930,9 @@
     }
 
     function renderItemVisual(item, sizeClass = 'w-12 h-12') {
-      if (item.customImage) {
-        return `<img src="${item.customImage}" alt="${item.name}" class="w-full h-full object-cover rounded-xl" />`;
+      const image = state.imageOverrides[item.id] || item.customImage;
+      if (image) {
+        return `<img src="${image}" alt="${item.name}" class="w-full h-full object-cover rounded-xl" />`;
       }
 
       const cfg = getCategoryVisualConfig(item);
@@ -1242,6 +1253,11 @@
                       已選 ${inCartQty}
                     </span>
                   ` : ''}
+
+                  <label class="p-1 rounded-lg text-stone-400 hover:text-vermilion hover:bg-red-50 transition cursor-pointer" title="更換商品圖片">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3" stroke-width="2"/></svg>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleExistingItemPhotoUpload(event, '${item.id}')" />
+                  </label>
 
                   ${item.isCustom ? `
                     <button
@@ -1673,6 +1689,33 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
+      processPhotoFile(file, imageData => {
+        state.uploadedPhotoBase64 = imageData;
+        document.getElementById('clearUploadedPhotoBtn').classList.remove('hidden');
+        renderBuiltinIconSelector();
+        updateNewItemImagePreview();
+      });
+    }
+
+    function handleExistingItemPhotoUpload(event, itemId) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      processPhotoFile(file, imageData => {
+        state.imageOverrides[itemId] = imageData;
+        try {
+          localStorage.setItem(STORAGE_KEYS.IMAGE_OVERRIDES, JSON.stringify(state.imageOverrides));
+        } catch (e) {
+          showToast('儲存空間已滿，請改用較小尺寸圖片');
+          return;
+        }
+        renderCatalog();
+        showToast('已更換商品圖片');
+      });
+    }
+
+    function processPhotoFile(file, onProcessed) {
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = new Image();
@@ -1696,10 +1739,7 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
 
-          state.uploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
-          document.getElementById('clearUploadedPhotoBtn').classList.remove('hidden');
-          renderBuiltinIconSelector();
-          updateNewItemImagePreview();
+          onProcessed(canvas.toDataURL('image/jpeg', 0.8));
         };
         img.src = e.target.result;
       };
@@ -1816,6 +1856,7 @@
         twdRate: state.twdRate,
         customShrines: state.shrines.filter(s => s.isCustom),
         customItems: state.items.filter(i => i.isCustom),
+        imageOverrides: state.imageOverrides,
         cart: state.cart
       };
 
@@ -1848,9 +1889,13 @@
 
           const importedShrines = Array.isArray(data.customShrines) ? data.customShrines : [];
           const importedItems = Array.isArray(data.customItems) ? data.customItems : [];
+          const importedImageOverrides = data.imageOverrides && typeof data.imageOverrides === 'object' && !Array.isArray(data.imageOverrides)
+            ? data.imageOverrides
+            : {};
 
           state.shrines = [...DEFAULT_SHRINES, ...importedShrines];
           state.items = [...importedItems, ...DEFAULT_ITEMS];
+          state.imageOverrides = importedImageOverrides;
           state.cart = (data.cart && typeof data.cart === 'object') ? data.cart : {};
 
           state.items.forEach(item => {
@@ -1858,6 +1903,9 @@
           });
 
           saveCustomData();
+          try {
+            localStorage.setItem(STORAGE_KEYS.IMAGE_OVERRIDES, JSON.stringify(state.imageOverrides));
+          } catch (e) {}
           saveCart();
           resetAllFilters();
           renderCart();
@@ -1889,11 +1937,13 @@
         localStorage.removeItem(STORAGE_KEYS.CUSTOM_ITEMS);
         localStorage.removeItem(STORAGE_KEYS.CART);
         localStorage.removeItem(STORAGE_KEYS.RATE);
+        localStorage.removeItem(STORAGE_KEYS.IMAGE_OVERRIDES);
       } catch (e) {}
 
       state.shrines = [...DEFAULT_SHRINES];
       state.items = [...DEFAULT_ITEMS];
       state.cart = {};
+      state.imageOverrides = {};
       state.twdRate = 0.215;
       state.cardQuantities = {};
       state.items.forEach(item => {
