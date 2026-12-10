@@ -3,26 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>大阪天滿宮｜御守・御朱印 參拜收藏型錄</title>
-  <!-- 載入 Tailwind CSS -->
+  <title>關西17寺社御守・授與品巡禮目錄｜186項全授與品・日幣台幣即時換算</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts: Noto Sans TC 與 Noto Serif TC -->
+  <!-- Google Fonts: Noto Serif TC, Noto Serif JP, Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-            serif: ['"Noto Serif TC"', 'serif'],
-          },
           colors: {
-            plumRed: '#C83C4D',
-            goldLeaf: '#B8860B',
-            bgLight: '#FAFAFA',
+            washi: '#FAF7F2',
+            washiDark: '#F2ECE1',
+            vermilion: '#B22D35',
+            vermilionDark: '#8E1E25',
+            sumi: '#1F1D1A',
+            gold: '#C5A059',
+            goldLight: '#E5CFA0',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Noto Serif JP"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            washi: '0 4px 20px -2px rgba(31, 29, 26, 0.06), 0 1px 3px rgba(197, 160, 89, 0.16)',
+            cardHover: '0 10px 24px -4px rgba(178, 45, 53, 0.14), 0 4px 10px -2px rgba(31, 29, 26, 0.08)',
           }
         }
       }
@@ -30,7 +38,25 @@
   </script>
 
   <style>
-    /* 隱藏水平捲軸但保留滑動功能 */
+    /* 和紙底色與細膩七寶紋（Shippo）傳統紋樣背景 */
+    body {
+      background-color: #FAF7F2;
+      color: #1F1D1A;
+      background-image:
+        radial-gradient(circle at 100% 150%, #FAF7F2 24%, rgba(197, 160, 89, 0.08) 25%, rgba(197, 160, 89, 0.08) 28%, #FAF7F2 29%, #FAF7F2 36%, rgba(197, 160, 89, 0.08) 36%, rgba(197, 160, 89, 0.08) 40%, transparent 40%, transparent),
+        radial-gradient(circle at 0    150%, #FAF7F2 24%, rgba(197, 160, 89, 0.08) 25%, rgba(197, 160, 89, 0.08) 28%, #FAF7F2 29%, #FAF7F2 36%, rgba(197, 160, 89, 0.08) 36%, rgba(197, 160, 89, 0.08) 40%, transparent 40%, transparent),
+        radial-gradient(circle at 50%  100%, rgba(197, 160, 89, 0.08) 10%, #FAF7F2 11%, #FAF7F2 23%, rgba(197, 160, 89, 0.08) 24%, rgba(197, 160, 89, 0.08) 30%, #FAF7F2 31%, #FAF7F2 43%, rgba(197, 160, 89, 0.08) 44%, rgba(197, 160, 89, 0.08) 50%, #FAF7F2 51%, #FAF7F2 63%, rgba(197, 160, 89, 0.08) 64%, rgba(197, 160, 89, 0.08) 71%, transparent 71%, transparent),
+        radial-gradient(circle at 100% 50%, rgba(197, 160, 89, 0.08) 5%, #FAF7F2 6%, #FAF7F2 15%, rgba(197, 160, 89, 0.08) 16%, rgba(197, 160, 89, 0.08) 20%, #FAF7F2 21%, #FAF7F2 30%, rgba(197, 160, 89, 0.08) 31%, rgba(197, 160, 89, 0.08) 35%, #FAF7F2 36%, #FAF7F2 45%, rgba(197, 160, 89, 0.08) 46%, rgba(197, 160, 89, 0.08) 49%, transparent 50%, transparent),
+        radial-gradient(circle at 0    50%, rgba(197, 160, 89, 0.08) 5%, #FAF7F2 6%, #FAF7F2 15%, rgba(197, 160, 89, 0.08) 16%, rgba(197, 160, 89, 0.08) 20%, #FAF7F2 21%, #FAF7F2 30%, rgba(197, 160, 89, 0.08) 31%, rgba(197, 160, 89, 0.08) 35%, #FAF7F2 36%, #FAF7F2 45%, rgba(197, 160, 89, 0.08) 46%, rgba(197, 160, 89, 0.08) 49%, transparent 50%, transparent);
+      background-size: 56px 28px;
+    }
+
+    /* 日式雙線金邊框裝飾 */
+    .washi-frame {
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      box-shadow: inset 0 0 0 3px #FAF7F2, inset 0 0 0 4px rgba(197, 160, 89, 0.25);
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -38,750 +64,1260 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* 卡片微幅上浮過渡效果 */
-    .catalog-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+    .cart-scroll::-webkit-scrollbar {
+      width: 5px;
     }
-    .catalog-card:hover {
-      transform: translateY(-3px);
+    .cart-scroll::-webkit-scrollbar-track {
+      background: #F2ECE1;
+      border-radius: 999px;
+    }
+    .cart-scroll::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 999px;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop-in {
+      animation: popIn 0.2s ease-out forwards;
     }
   </style>
 </head>
-<body class="bg-bgLight text-stone-800 font-sans antialiased selection:bg-plumRed selection:text-white">
+<body class="font-sans antialiased selection:bg-vermilion selection:text-white pb-24 lg:pb-12">
 
-  <!-- 頂部極簡導覽列 -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <!-- 大阪天滿宮「梅鉢紋」徽章 -->
-        <div class="w-8 h-8 rounded-xl bg-plumRed/10 text-plumRed flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-            <circle cx="50" cy="50" r="11" />
-            <circle cx="50" cy="22" r="14" />
-            <circle cx="76.6" cy="41.3" r="14" />
-            <circle cx="66.5" cy="72.7" r="14" />
-            <circle cx="33.5" cy="72.7" r="14" />
-            <circle cx="23.4" cy="41.3" r="14" />
-          </svg>
-        </div>
+  <!-- 頂部和風標題欄與日幣／台幣匯率設定 -->
+  <header class="relative bg-gradient-to-b from-[#1F1D1A] via-[#2A2521] to-[#362E28] text-washi border-b-4 border-gold shadow-lg overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none flex justify-between items-center px-6">
+      <svg class="w-36 h-36 text-gold" viewBox="0 0 100 100" fill="currentColor">
+        <path d="M10,22 Q50,30 90,22 L93,15 Q50,23 7,15 Z M18,34 L82,34 L82,40 L18,40 Z M28,25 L34,25 L34,88 L28,88 Z M66,25 L72,25 L72,88 L66,88 Z M47,26 L53,26 L53,34 L47,34 Z"/>
+      </svg>
+      <svg class="w-36 h-36 text-gold hidden md:block" viewBox="0 0 100 100" fill="currentColor">
+        <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 relative z-10">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
+        <!-- 左側標題 -->
         <div>
-          <span class="font-serif font-bold text-sm sm:text-base text-stone-900 tracking-wide block leading-tight">大阪天滿宮</span>
-          <span class="text-[11px] text-stone-400 tracking-wider block leading-tight">OSAKA TENMANGU CATALOG</span>
+          <h1 class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold tracking-wider text-white flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-vermilion border border-gold text-gold font-serif text-lg sm:text-xl shadow shrink-0">社</span>
+            關西17寺社御守・授與品巡禮目錄
+          </h1>
         </div>
-      </div>
 
-      <!-- 快捷操作：匯率與一鍵複製 -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="hidden md:flex items-center gap-1.5 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200 text-xs">
-          <span class="text-stone-500 font-medium">匯率 1 JPY =</span>
-          <input type="number" id="headerRateInput" step="0.001" min="0.01" value="0.215"
-            onchange="updateRate(this.value)"
-            class="w-16 bg-white border border-stone-300 rounded-md px-1.5 py-0.5 text-center font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-plumRed" />
-          <span class="text-stone-500 font-medium">TWD</span>
+        <!-- 右側：日幣對應台幣匯率設定 + 資料備份還原 + 新增商品按鈕 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="bg-black/35 backdrop-blur-xs border border-gold/50 rounded-2xl px-3 py-1.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-serif text-goldLight font-bold">1 JPY =</span>
+            <div class="flex items-center gap-1">
+              <input
+                type="number"
+                id="headerRateInput"
+                step="0.001"
+                min="0.001"
+                value="0.215"
+                onchange="updateTwdRate(this.value)"
+                oninput="updateTwdRate(this.value)"
+                class="w-20 px-2 py-1 rounded-lg bg-washi text-sumi font-bold text-right border border-gold focus:outline-none focus:ring-2 focus:ring-gold"
+                aria-label="日幣對台幣匯率"
+              />
+              <span class="text-goldLight font-bold">TWD</span>
+            </div>
+            <div class="flex items-center gap-1 pl-1.5 border-l border-white/15">
+              <button type="button" onclick="setQuickRate(0.21)" class="rate-preset-btn px-2 py-0.5 rounded bg-white/10 hover:bg-gold hover:text-sumi text-[11px] font-medium transition cursor-pointer" data-rate="0.21">0.21</button>
+              <button type="button" onclick="setQuickRate(0.215)" class="rate-preset-btn px-2 py-0.5 rounded bg-gold text-sumi text-[11px] font-bold transition cursor-pointer" data-rate="0.215">0.215</button>
+              <button type="button" onclick="setQuickRate(0.22)" class="rate-preset-btn px-2 py-0.5 rounded bg-white/10 hover:bg-gold hover:text-sumi text-[11px] font-medium transition cursor-pointer" data-rate="0.22">0.22</button>
+            </div>
+          </div>
+
+          <!-- JSON 備份／還原按鈕群 -->
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="exportJsonBackup()"
+              class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-gold/40 text-goldLight text-xs font-medium transition cursor-pointer"
+              title="匯出 JSON 備份檔案"
+            >匯出</button>
+            <label
+              class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-gold/40 text-goldLight text-xs font-medium transition cursor-pointer"
+              title="匯入 JSON 備份檔案"
+            >
+              匯入
+              <input type="file" id="importJsonInput" accept="application/json,.json" onchange="importJsonBackup(event)" class="hidden" />
+            </label>
+            <button
+              type="button"
+              onclick="openResetConfirmModal()"
+              class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-vermilion/80 border border-gold/40 text-stone-200 hover:text-white text-xs font-medium transition cursor-pointer"
+              title="還原預設 17 寺社完整清單"
+            >還原</button>
+          </div>
+
+          <!-- ＋ 新增商品按鈕 -->
+          <button
+            type="button"
+            onclick="openAddItemModal()"
+            class="px-3.5 py-2 rounded-2xl bg-vermilion hover:bg-vermilionDark active:scale-[0.98] border border-gold text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-1 cursor-pointer"
+          >
+            <span>＋ 新增商品</span>
+          </button>
         </div>
-        <button onclick="copySelectedList()"
-          class="px-3.5 py-2 rounded-xl bg-plumRed hover:bg-[#b03141] text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-          </svg>
-          <span>複製已選清單</span>
-        </button>
       </div>
     </div>
   </header>
 
-  <!-- 1. 頂部標題與歷史由來簡介區塊 -->
-  <section class="bg-white border-b border-stone-200/90">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <div class="max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200/80 text-plumRed text-xs font-bold mb-3">
-          <span>天満の天神さん</span>
-          <span class="text-rose-300">|</span>
-          <span>建社於天曆3年（949年）</span>
-        </div>
-        <h1 class="font-serif text-2xl sm:text-4xl font-black text-stone-900 tracking-tight leading-snug">
-          大阪天滿宮｜御守・御朱印 參拜收藏型錄
-        </h1>
-        <p class="text-sm sm:text-base text-stone-600 leading-relaxed mt-3.5">
-          主祭神為日本平安時代著名的學者與政治家<strong>「菅原道真」</strong>（尊為學問之神），自天曆 3 年（西元 949 年）建社以來，被大阪在地人親切地稱為<strong>「天滿的天神さん」</strong>。境內以道真公鍾愛的<strong>「飛梅傳說」</strong>、將災厄化為謊言換取誠心的<strong>「鷽替神事」</strong>，以及名列日本三大祭典之一的夏季盛會<strong>「天神祭」</strong>聞名全國。
-        </p>
-      </div>
+  <!-- 主內容區塊：左側目錄瀏覽 + 右側固定購物車計算器 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
 
-      <!-- 實用參拜資訊欄 -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-6 border-t border-stone-100">
-        <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-stone-50 border border-stone-200/70">
-          <span class="text-lg shrink-0 mt-0.5">🕘</span>
-          <div>
-            <span class="text-xs font-bold text-stone-400 block">授與所開放時間</span>
-            <strong class="text-sm text-stone-900">09:00 – 17:00</strong>
-            <span class="text-xs text-stone-500 block mt-0.5">祭典或新春期間依官網公告延長</span>
-          </div>
-        </div>
-        <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-stone-50 border border-stone-200/70">
-          <span class="text-lg shrink-0 mt-0.5">💴</span>
-          <div>
-            <span class="text-xs font-bold text-stone-400 block">初穂料付款提醒</span>
-            <strong class="text-sm text-plumRed">現場僅收日圓現金</strong>
-            <span class="text-xs text-stone-500 block mt-0.5">建議多備 ¥1,000 紙鈔與 ¥500 硬幣</span>
-          </div>
-        </div>
-        <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-stone-50 border border-stone-200/70">
-          <span class="text-lg shrink-0 mt-0.5">🚃</span>
-          <div>
-            <span class="text-xs font-bold text-stone-400 block">交通方式</span>
-            <strong class="text-sm text-stone-900">JR 大阪天滿宮站 / 地鐵南森町站</strong>
-            <span class="text-xs text-stone-500 block mt-0.5">出站後步行約 3～5 分鐘即達</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <!-- 左側：地區與 17 間神社寺廟切換 + 商品卡片列表 -->
+      <div class="w-full lg:w-[63%] xl:w-[65%] space-y-4">
 
-  <!-- 2. 必收推薦與價格規則說明區 -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-7">
-    <div class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <!-- 左側：御朱印價格規則 -->
-        <div class="lg:col-span-5">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="w-1.5 h-4 rounded-full bg-goldLeaf"></span>
-            <h2 class="font-serif font-bold text-base text-stone-900">御朱印與帳本價格基準</h2>
-          </div>
-          <div class="grid grid-cols-3 gap-2.5 text-center">
-            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/80">
-              <span class="text-[11px] text-stone-500 block">一般常態款</span>
-              <strong class="text-base sm:text-lg font-bold text-stone-900 mt-0.5 block">¥500</strong>
+        <!-- 1. 地區快篩與 17 間神社寺廟選擇器 -->
+        <section aria-label="選擇神社或寺廟" class="bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 shadow-washi border border-gold/40">
+          <!-- 地區快篩列 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-200/80">
+            <div id="regionFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <!-- 由 JS 渲染：全部 / 大阪 / 京都 / 兵庫 -->
             </div>
-            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80">
-              <span class="text-[11px] text-plumRed font-medium block">特殊 / 期間限定</span>
-              <strong class="text-base sm:text-lg font-bold text-plumRed mt-0.5 block">¥1,000</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
-              <span class="text-[11px] text-goldLeaf font-medium block">特別版御朱印帳</span>
-              <strong class="text-base sm:text-lg font-bold text-goldLeaf mt-0.5 block">¥2,000</strong>
-            </div>
-          </div>
-        </div>
 
-        <!-- 右側：Top 5 必收推薦清單摘要標籤 -->
-        <div class="lg:col-span-7 lg:border-l lg:border-stone-100 lg:pl-6">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-1.5 h-4 rounded-full bg-plumRed"></span>
-              <h2 class="font-serif font-bold text-base text-stone-900">參拜必收 Top 5 推薦清單</h2>
-            </div>
-            <span class="text-[11px] text-stone-400">點擊標籤快速查看介紹</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="openDetailModal(2)"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-plumRed hover:text-white text-plumRed border border-rose-200/80 text-xs font-bold transition">
-              <span>👑 1. 神鏡守</span>
-              <span class="opacity-75">¥1,000</span>
-            </button>
-            <button onclick="openDetailModal(3)"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-50 hover:bg-stone-900 hover:text-white text-stone-800 border border-stone-200 text-xs font-bold transition">
-              <span>🌸 2. 梅香綻放守</span>
-              <span class="opacity-75">¥1,000</span>
-            </button>
-            <button onclick="openDetailModal(1)"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-50 hover:bg-stone-900 hover:text-white text-stone-800 border border-stone-200 text-xs font-bold transition">
-              <span>🎓 3. 合格之御守</span>
-              <span class="opacity-75">¥1,000</span>
-            </button>
-            <button onclick="openDetailModal(8)"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50/80 hover:bg-goldLeaf hover:text-white text-goldLeaf border border-amber-200 text-xs font-bold transition">
-              <span>🎆 4. 天神祭剪紙御朱印帳</span>
-              <span class="opacity-75">¥2,000</span>
-            </button>
-            <button onclick="openDetailModal(9)"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-50 hover:bg-stone-900 hover:text-white text-stone-800 border border-stone-200 text-xs font-bold transition">
-              <span>🐎 5. 慶春限定御朱印</span>
-              <span class="opacity-75">¥1,000</span>
+            <button
+              type="button"
+              id="toggleShrineWrapBtn"
+              onclick="toggleShrineTabsLayout()"
+              class="text-xs text-vermilion hover:underline font-bold flex items-center gap-1 cursor-pointer shrink-0"
+            >
+              <span id="toggleShrineWrapText">展開全部一覽</span>
+              <svg id="toggleShrineWrapIcon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
           </div>
-        </div>
+
+          <!-- 17 間神社寺廟標籤列 -->
+          <div id="shrineTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- 由 JS 動態渲染 17 間寺社標籤 -->
+          </div>
+
+          <!-- 當前選中寺社地點標示列（僅顯示名稱、地點與新增入口） -->
+          <div id="shrineLocationBar" class="mt-3 pt-3 border-t border-stone-200/80 flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <!-- 由 JS 動態更新 -->
+          </div>
+        </section>
+
+        <!-- 2. 類別篩選與關鍵字搜尋 -->
+        <section aria-label="類別與搜尋" class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+          <div id="categoryFilters" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            <!-- 由 JS 動態渲染 -->
+          </div>
+
+          <div class="relative sm:w-64 shrink-0">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="搜尋品名、寺廟、地點..."
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-white border border-gold/45 text-sm text-sumi placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-vermilion/40 focus:border-vermilion shadow-2xs transition"
+            />
+            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-vermilion p-0.5 cursor-pointer" title="清除搜尋">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. 授與品網格列表（純淨顯示：寺社名稱、地點、授與品名稱、日幣與台幣價格） -->
+        <section aria-label="授與品目錄">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span id="filteredResultCount" class="text-xs text-stone-600 font-medium">共 186 項授與品</span>
+            <span id="totalShrineCountLabel" class="text-xs text-stone-600 font-medium">收錄 17 間神社・寺廟</span>
+          </div>
+
+          <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- 由 JS 動態渲染商品卡片 -->
+          </div>
+
+          <!-- 無搜尋結果提示 -->
+          <div id="emptyState" class="hidden bg-white/95 rounded-2xl p-10 text-center border border-gold/35 shadow-washi">
+            <p class="font-serif text-lg font-bold text-sumi">找不到符合條件的授與品</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-2.5">
+              <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-sumi text-sm font-medium transition cursor-pointer">
+                顯示全部
+              </button>
+              <button onclick="openAddItemModal()" class="px-4 py-2 rounded-xl bg-vermilion hover:bg-vermilionDark text-white text-sm font-bold transition cursor-pointer">
+                ＋ 新增商品
+              </button>
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
-  </section>
 
-  <!-- 3. 互動控制列（分類篩選 + 匯率試算儀表板） -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-2">
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <!-- 分類篩選按鈕 -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filterBar">
-        <!-- 由 JS 動態渲染 -->
-      </div>
-
-      <!-- 手機版匯率輸入 + 試算摘要 -->
-      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 bg-white px-4 py-2.5 rounded-2xl border border-stone-200/90 shadow-sm">
-        <div class="flex md:hidden items-center gap-1.5 text-xs">
-          <span class="text-stone-500">匯率:</span>
-          <input type="number" id="mobileRateInput" step="0.001" min="0.01" value="0.215"
-            onchange="updateRate(this.value)"
-            class="w-16 bg-stone-50 border border-stone-300 rounded-md px-1.5 py-0.5 text-center font-bold text-stone-900" />
+      <!-- 右側：所有寺廟統一購物車與雙幣計算器（桌面版固定側邊欄） -->
+      <aside class="hidden lg:block lg:w-[37%] xl:w-[35%] sticky top-5">
+        <div id="desktopCartContainer" class="bg-white rounded-2xl shadow-washi washi-frame overflow-hidden flex flex-col max-h-[calc(100vh-2.5rem)]">
+          <!-- 購物車內容由 renderCart() 統一渲染 -->
         </div>
+      </aside>
 
-        <div class="flex items-center gap-3 text-xs sm:text-sm">
-          <span class="text-stone-500">已選 <strong id="summaryCount" class="text-stone-900">0</strong> 件</span>
-          <span class="text-stone-300">|</span>
-          <span class="text-stone-600">日圓 <strong id="summaryJPY" class="text-plumRed text-base font-bold">¥0</strong></span>
-          <span class="text-stone-500 text-xs">(約 <strong id="summaryTWD" class="text-stone-800">NT$0</strong>)</span>
-        </div>
-
-        <button onclick="resetAllQuantities()" id="resetBtn" class="hidden text-xs text-stone-400 hover:text-plumRed underline font-medium ml-1">
-          歸零
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 10 個完整品項型錄卡片區 -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 pb-28">
-    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-      <!-- 由 JS 動態渲染 10 張卡片 -->
     </div>
   </main>
 
-  <!-- 底部懸浮結算條（有選擇品項時自動浮現） -->
-  <div id="floatingBar" class="fixed bottom-4 left-4 right-4 z-30 hidden max-w-2xl mx-auto bg-stone-900/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-stone-700/80 items-center justify-between gap-4">
-    <div>
-      <span class="text-[11px] text-stone-400 block">已勾選 <span id="floatCount" class="text-white font-bold">0</span> 件參拜收藏品</span>
-      <div class="font-bold text-base sm:text-lg flex items-baseline gap-2">
-        <span class="text-amber-400" id="floatJPY">¥0</span>
-        <span class="text-xs font-normal text-stone-300" id="floatTWD">約 NT$0</span>
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <button onclick="resetAllQuantities()" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-xs font-bold text-stone-300 transition">
-        清空
+  <!-- 手機版／平板版：底部浮動總金額列 -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#1F1D1A] text-white border-t-2 border-gold shadow-2xl px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+      <button onclick="openMobileCart()" class="flex items-center gap-3 text-left flex-1 cursor-pointer">
+        <div class="relative w-11 h-11 rounded-xl bg-vermilion border border-gold flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span id="mobileBadgeCount" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gold text-sumi text-xs font-bold flex items-center justify-center">0</span>
+        </div>
+        <div>
+          <div class="text-xs text-goldLight flex items-center gap-1.5">
+            <span>購物車合計</span>
+            <span id="mobileShrineCountTag" class="px-1.5 py-0.2 rounded bg-white/15 text-[10px]">0 社</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="mobileTotalJpy" class="font-serif text-lg font-bold text-white">¥0</span>
+            <span id="mobileTotalTwd" class="text-xs font-bold text-amber-300">NT$ 0</span>
+          </div>
+        </div>
       </button>
-      <button onclick="copySelectedList()" class="px-4 py-2 rounded-xl bg-plumRed hover:bg-[#b03141] text-xs sm:text-sm font-bold text-white shadow transition">
-        複製清單
+
+      <button onclick="openMobileCart()" class="px-4 py-2.5 rounded-xl bg-vermilion hover:bg-vermilionDark border border-gold/60 text-sm font-bold text-white shadow shrink-0 flex items-center gap-1 cursor-pointer">
+        <span>展開明細</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- 隱藏的圖片上傳元件 -->
-  <input type="file" id="photoUploader" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
-
-  <!-- 5. 詳細由來與寓意彈窗 (Modal) -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4" onclick="closeDetailModal(event)">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-stone-200 transform transition-all" onclick="event.stopPropagation()">
-      <!-- 彈窗頂部大圖區（固定高度不壓縮 + 右上角高對比關閉鈕） -->
-      <div class="relative h-48 sm:h-56 shrink-0 bg-stone-100 border-b border-stone-100 overflow-hidden">
-        <div id="modalVisual" class="w-full h-full flex items-center justify-center">
-          <!-- 動態填入圖片或 SVG -->
-        </div>
-        <button onclick="hideDetailModal()" aria-label="關閉詳細介紹"
-          class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-stone-900/75 hover:bg-plumRed text-white flex items-center justify-center shadow-lg backdrop-blur-sm transition active:scale-90">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- 手機版／平板版：可展開購物車抽屜 Drawer -->
+  <div id="mobileCartDrawer" class="lg:hidden fixed inset-0 z-50 hidden">
+    <div onclick="closeMobileCart()" class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
+    <div class="fixed inset-x-0 bottom-0 max-h-[88vh] bg-white rounded-t-3xl border-t-4 border-gold shadow-2xl flex flex-col overflow-hidden animate-pop-in">
+      <div class="w-12 h-1.5 bg-stone-300 rounded-full mx-auto mt-2.5 mb-1 shrink-0"></div>
+      <div id="mobileCartContainer" class="flex flex-col flex-1 overflow-hidden">
+        <!-- 由 renderCart() 同步注入 -->
       </div>
+    </div>
+  </div>
 
-      <!-- 彈窗中間文字區（可獨立捲動，確保不會溢出螢幕） -->
-      <div class="p-5 sm:p-6 overflow-y-auto flex-1">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-50 text-plumRed mb-1.5">分類</span>
-            <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">品項名稱</h3>
-            <p id="modalJpName" class="text-xs text-stone-400 mt-0.5">日文原名</p>
-          </div>
-          <div class="text-right shrink-0 bg-stone-50 px-3 py-2 rounded-xl border border-stone-200/80">
-            <span class="text-[11px] text-stone-400 block">初穂料</span>
-            <span id="modalPrice" class="text-lg font-bold text-plumRed block leading-tight">¥1,000</span>
-            <span id="modalTwd" class="text-[11px] text-stone-500 block">約 NT$215</span>
-          </div>
-        </div>
-
-        <div class="mt-4 p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/70">
-          <span class="text-xs font-bold text-goldLeaf block mb-0.5">✨ 祈願功效與特色</span>
-          <p id="modalBlessing" class="text-sm font-bold text-stone-800">功效說明</p>
-        </div>
-
-        <div class="mt-4 space-y-2.5 text-sm text-stone-600 leading-relaxed">
-          <p id="modalOrigin">文化由來與背景故事...</p>
-          <div class="p-3 rounded-xl bg-stone-50 border border-stone-100 text-xs text-stone-600">
-            <strong class="text-stone-800">⛩️ 參拜與收藏建議：</strong>
-            <span id="modalAdvice">建議說明...</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 彈窗底部固定按鈕列（永遠保持在視窗內可見） -->
-      <div class="px-5 sm:px-6 py-3.5 bg-stone-50/90 border-t border-stone-200/80 shrink-0 flex items-center justify-between gap-3">
+  <!-- 「＋ 新增商品」彈窗 -->
+  <div id="addItemModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div onclick="closeAddItemModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs"></div>
+    <div class="relative z-10 bg-washi rounded-2xl max-w-lg w-full washi-frame shadow-2xl overflow-hidden animate-pop-in my-auto max-h-[92vh] flex flex-col">
+      <!-- 彈窗標題 -->
+      <div class="bg-gradient-to-r from-[#1F1D1A] to-[#362E28] text-white px-5 py-3.5 border-b-2 border-gold flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
-          <button onclick="triggerPhotoUploadFromModal()" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-stone-700 text-xs font-bold transition">
-            📷 換實拍圖
+          <span class="w-7 h-7 rounded-lg bg-vermilion border border-gold flex items-center justify-center text-goldLight font-serif font-bold text-sm">新</span>
+          <h2 class="font-serif text-base sm:text-lg font-bold text-white">新增神社／寺廟授與品</h2>
+        </div>
+        <button type="button" onclick="closeAddItemModal()" class="p-1.5 rounded-full bg-white/10 hover:bg-vermilion text-stone-200 hover:text-white transition cursor-pointer" aria-label="關閉視窗">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 表單主體 -->
+      <form id="addItemForm" onsubmit="handleAddItemSubmit(event)" class="p-4 sm:p-5 space-y-4 overflow-y-auto cart-scroll flex-1">
+        <!-- 1. 神社／寺廟與地點 -->
+        <div class="bg-white p-3.5 rounded-xl border border-gold/35 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="newItemShrineSelect" class="block text-xs font-serif font-bold text-sumi">
+              神社／寺廟與地點 <span class="text-vermilion">*</span>
+            </label>
+            <button type="button" id="toggleCustomShrineBtn" onclick="toggleNewShrineMode()" class="text-xs text-vermilion hover:underline font-bold cursor-pointer">
+              ＋ 建立新神社／寺廟
+            </button>
+          </div>
+
+          <div id="existingShrineWrapper">
+            <select id="newItemShrineSelect" class="w-full px-3 py-2 rounded-xl bg-washi border border-gold/45 text-sm font-medium text-sumi focus:outline-none focus:ring-2 focus:ring-vermilion/40">
+              <!-- 由 JS 動態填入 -->
+            </select>
+          </div>
+
+          <div id="customShrineWrapper" class="hidden space-y-2 pt-1">
+            <input type="text" id="customShrineNameInput" placeholder="神社或寺廟名稱（例：貴船神社）" class="w-full px-3 py-2 rounded-xl bg-washi border border-gold/50 text-sm text-sumi focus:outline-none focus:border-vermilion" />
+            <div class="grid grid-cols-3 gap-2">
+              <select id="customShrineRegionSelect" class="px-2.5 py-2 rounded-xl bg-washi border border-gold/50 text-sm text-sumi focus:outline-none focus:border-vermilion">
+                <option value="大阪">大阪</option>
+                <option value="京都" selected>京都</option>
+                <option value="兵庫">兵庫</option>
+              </select>
+              <input type="text" id="customShrineLocationInput" placeholder="詳細地點（例：京都市左京区）" class="col-span-2 px-3 py-2 rounded-xl bg-washi border border-gold/50 text-sm text-sumi focus:outline-none focus:border-vermilion" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 商品名稱與類別 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newItemName" class="block text-xs font-serif font-bold text-sumi mb-1">
+              授與品名稱 <span class="text-vermilion">*</span>
+            </label>
+            <input type="text" id="newItemName" required placeholder="例：水占みくじ、限定御朱印" class="w-full px-3 py-2 rounded-xl bg-white border border-gold/45 text-sm text-sumi focus:outline-none focus:ring-2 focus:ring-vermilion/40" />
+          </div>
+
+          <div>
+            <label for="newItemCategory" class="block text-xs font-serif font-bold text-sumi mb-1">
+              分類
+            </label>
+            <select id="newItemCategory" class="w-full px-3 py-2 rounded-xl bg-white border border-gold/45 text-sm text-sumi focus:outline-none focus:ring-2 focus:ring-vermilion/40">
+              <option value="omamori">御守</option>
+              <option value="goshuin">御朱印</option>
+              <option value="goshuincho">御朱印帳</option>
+              <option value="ema-omikuji">繪馬 / 神籤</option>
+              <option value="daruma-engimono">達摩 / 緣起物</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3. 價格（日幣 JPY 與即時台幣預覽） -->
+        <div>
+          <label for="newItemPrice" class="block text-xs font-serif font-bold text-sumi mb-1">
+            價格（日幣 JPY） <span class="text-vermilion">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-serif font-bold text-stone-500">¥</span>
+            <input
+              type="number"
+              id="newItemPrice"
+              required
+              min="0"
+              step="10"
+              value="800"
+              oninput="updateAddModalTwdPreview()"
+              class="w-full pl-7 pr-28 py-2 rounded-xl bg-white border border-gold/45 text-sm font-bold text-sumi focus:outline-none focus:ring-2 focus:ring-vermilion/40"
+            />
+            <span id="addModalTwdPreview" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-vermilion bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+              NT$ 172
+            </span>
+          </div>
+        </div>
+
+        <!-- 4. 商品圖片（可上傳照片或選用分類和風圖示） -->
+        <div class="bg-white p-3.5 rounded-xl border border-gold/35 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-serif font-bold text-sumi">圖片（上傳照片 或 選用圖示）</span>
+            <button type="button" id="clearUploadedPhotoBtn" onclick="clearUploadedPhoto()" class="hidden text-xs text-vermilion hover:underline cursor-pointer">
+              移除照片
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div id="newItemImagePreviewBox" class="w-20 h-20 rounded-2xl bg-washi border border-dashed border-gold/50 flex items-center justify-center shrink-0 overflow-hidden"></div>
+
+            <div class="flex-1 space-y-2">
+              <label class="w-full px-3 py-1.5 rounded-xl bg-washiDark hover:bg-stone-200/80 border border-gold/40 text-xs font-bold text-sumi flex items-center justify-center gap-1.5 cursor-pointer transition">
+                <svg class="w-4 h-4 text-vermilion" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>上傳實拍照片</span>
+                <input type="file" id="newItemPhotoInput" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+              </label>
+
+              <div id="builtinIconSelector" class="flex flex-wrap gap-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 送出與取消 -->
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-stone-200">
+          <button type="button" onclick="closeAddItemModal()" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-sumi text-sm font-medium transition cursor-pointer">
+            取消
           </button>
-          <button id="modalResetPhotoBtn" onclick="resetItemPhotoFromModal()" class="hidden px-3 py-2 rounded-xl bg-white border border-rose-200 text-plumRed hover:bg-rose-50 text-xs font-bold transition">
-            恢復示意圖
+          <button type="submit" class="px-5 py-2 rounded-xl bg-vermilion hover:bg-vermilionDark text-white text-sm font-bold shadow transition cursor-pointer">
+            儲存商品
           </button>
         </div>
-        <button onclick="hideDetailModal()" class="px-6 py-2.5 rounded-xl bg-stone-900 hover:bg-plumRed text-white text-xs sm:text-sm font-bold shadow-sm transition">
-          關閉視窗
+      </form>
+    </div>
+  </div>
+
+  <!-- 自訂確認還原對話框（取代 confirm()） -->
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeResetConfirmModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs"></div>
+    <div class="relative z-10 bg-washi rounded-2xl max-w-sm w-full washi-frame shadow-2xl p-5 space-y-4 animate-pop-in">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-vermilion text-goldLight font-serif font-bold flex items-center justify-center">復</span>
+        <h3 class="font-serif text-base font-bold text-sumi">還原預設完整清單</h3>
+      </div>
+      <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+        確定要清除自行新增的商品與購物車紀錄，並還原為預設 17 間寺社完整 186 項授與品清單嗎？
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-200">
+        <button type="button" onclick="closeResetConfirmModal()" class="px-3.5 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-sumi text-xs sm:text-sm font-medium cursor-pointer">
+          取消
+        </button>
+        <button type="button" onclick="confirmResetDefaults()" class="px-4 py-1.5 rounded-xl bg-vermilion hover:bg-vermilionDark text-white text-xs sm:text-sm font-bold cursor-pointer">
+          確認還原
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 修改價格彈窗 (取代 prompt) -->
-  <div id="priceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="closePriceModal(event)">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200" onclick="event.stopPropagation()">
-      <h4 class="font-serif text-lg font-bold text-stone-900">修改初穂料（日圓金額）</h4>
-      <p id="priceModalSubtitle" class="text-xs text-stone-500 mt-0.5 mb-4">品項名稱</p>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-stone-600 mb-1">初穂料金額 (JPY ¥)</label>
-          <input type="number" id="priceInputVal" step="100" min="0"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-lg font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-plumRed" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-stone-600 mb-1">價格備註說明</label>
-          <input type="text" id="priceInputNote"
-            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-plumRed" />
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 mt-6">
-        <button onclick="hidePriceModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-stone-500 hover:bg-stone-100">取消</button>
-        <button onclick="savePriceChange()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-plumRed text-white hover:bg-[#b03141] shadow">儲存修改</button>
-      </div>
+  <!-- Toast 通知提示框 -->
+  <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="bg-[#1F1D1A] text-white border border-gold px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-gold"></span>
+      <span id="toastMessage">已加入清單</span>
     </div>
-  </div>
-
-  <!-- 輕量提示 Toast -->
-  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900 text-white text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-xl border border-stone-700 whitespace-nowrap">
-    訊息提示
   </div>
 
   <script>
-    // =========================================================
-    // 1. 10 大大阪天滿宮御守與御朱印完整資料
-    // =========================================================
-    const CATALOG_ITEMS = [
-      {
-        id: 1,
-        name: '合格之御守（合格御守）',
-        jpName: '合格之御守',
-        category: '學業開運',
-        price: 1000,
-        priceNote: '含金紅水引結與紙袋組',
-        blessing: '學業合格・考照衝刺・金榜題名',
-        origin: '大阪天滿宮主祭「學問之神」菅原道真公，是關西考生與家長心目中的第一祈願聖地。這款合格之御守以傳統和紙袋封裝，外側繫上象徵喜慶與必勝的金紅雙色水引結，內附神符，陪伴無數學子度過升學、國考與證照大關。',
-        advice: '考試期間神社正門上方的「登龍門」會特別開啟，參拜時走過登龍門並觸摸境內神牛銅像祈求智慧，再將合格御守隨身攜帶於筆袋或書包中效果最佳。',
-        svgType: 'gokaku'
-      },
-      {
-        id: 2,
-        name: '神鏡守（みかがみまもり）',
-        jpName: '神鏡守（みかがみまもり）',
-        category: '學業開運',
-        price: 1000,
-        priceNote: '話題新款首選',
-        blessing: '開運招福・災難除・心明眼亮',
-        origin: '大阪天滿宮近年最受歡迎的話題新款御守！以柔美粉紅梅花為外型，中央嵌有一面特製微型神鏡。當對著陽光或燈光透視時，鏡面中央會神奇地浮現出象徵天滿宮的「梅鉢紋」，寓意天神的光輝時刻守護著配戴者。',
-        advice: '外觀精緻可愛如和風吊飾，無論是不是考生都非常適合收藏，也很推薦掛在日常隨身包或鑰匙圈上。',
-        svgType: 'mirror'
-      },
-      {
-        id: 3,
-        name: '梅香る 咲き守（梅香綻放守）',
-        jpName: '梅香る 咲き守',
-        category: '學業開運',
-        price: 1000,
-        priceNote: '內含天然梅花香氣',
-        blessing: '開運招福・心願綻放・苦盡甘來',
-        origin: '靈感源自菅原道真公詠梅名句「東風吹かば におひおこせよ 梅の花…」。梅花在嚴冬寒雪中率先綻放，這款淡粉刺繡香氛御守內含清雅梅香，祈願配戴者即使面對人生考驗，也能順利克服難關、迎來屬於自己的花開時刻。',
-        advice: '香氣會隨時間自然淡去，建議平時可放在隨身小包或化妝包內，每次打開都能聞到淡淡的梅花清香。',
-        svgType: 'sakimamori'
-      },
-      {
-        id: 4,
-        name: '願（Wish）木守 / 願い玉',
-        jpName: '願（Wish）木守 / 願い玉',
-        category: '健康良緣',
-        price: 500,
-        priceNote: '3 顆一組（多色祈願）',
-        blessing: '良緣・金運・健康（依印章顏色區分）',
-        origin: '圓形天然原木片上烙印著「願 Wish」與梅花徽章，不同顏色對應不同心願（藍：學業事業、紅：良緣、金：金運、紫：健康）。除了當作隨身護身符，更結合了大阪天滿宮境內「星合池」的傳統祈願體驗。',
-        advice: '拿到「願」木牌後，可前往境內星合池許願並投向池中的梅花標的，據說投中就能讓願望加速實現；也可以留一顆在身邊作紀念。',
-        svgType: 'wishwood'
-      },
-      {
-        id: 5,
-        name: '鷽（嘘）替えお守り（鷽替御守）',
-        jpName: '鷽（嘘）替えお守り',
-        category: '學業開運',
-        price: 1000,
-        priceNote: '開運招福・除厄名物',
-        blessing: '轉禍為福・開運招福・厄運退散',
-        origin: '在日文中，可愛的「鷽鳥（うそ）」與「謊言（嘘，うそ）」發音完全相同。天滿宮信仰認為鷽鳥是天神使者，能將人們過去一年遭遇的災厄與不順全部化為「謊言」，並替換成天神賜予的「誠心（まこと）」與好運。',
-        advice: '圓滾滾的紅腹鷽鳥造型極具辨識度，非常適合作為新年轉運或送給近期運勢較低迷親友的祝福禮物。',
-        svgType: 'uso'
-      },
-      {
-        id: 6,
-        name: '健康御守（身体健全守）',
-        jpName: '健康御守（身体健全守）',
-        category: '健康良緣',
-        price: 1000,
-        priceNote: '精緻錦織荷包造型',
-        blessing: '身體健康・病氣平癒・平安順遂',
-        origin: '採用沉穩典雅的黑底金花和風織錦布料縫製，搭配象徵圓滿祝福的朱紅色二重叶結。經典耐看的傳統御守造型，承載著對身心健朗、遠離病痛的深切祈願。',
-        advice: '非常適合作為致贈父母、長輩或親友的伴手禮，表達最溫暖真摯的健康關懷。',
-        svgType: 'health'
-      },
-      {
-        id: 7,
-        name: '縁結び守（緣結御守）',
-        jpName: '縁結び守',
-        category: '健康良緣',
-        price: 800,
-        priceNote: '和風布結＋金鈴鐺吊飾',
-        blessing: '良緣成就・戀愛順利・人際好緣',
-        origin: '別出心裁的深藍和服腰帶結（帯結び）造型，織紋細膩並繡有「緣」字，上方點綴清脆悦耳的金色小鈴鐺。在神社文化中，鈴鐺清響具有淨化氣場與招來良緣的寓意。',
-        advice: '「緣」不僅限於愛情姻緣，也包含職場貴人緣與人際好關係，掛在隨身包包上優雅又不失質感。',
-        svgType: 'enmusubi'
-      },
-      {
-        id: 8,
-        name: '天神祭 剪紙御朱印帳（特別版）',
-        jpName: '天神祭 切り絵御朱印帳（特別版）',
-        category: '御朱印帳 (¥2,000)',
-        price: 2000,
-        priceNote: '特別版御朱印帳',
-        blessing: '參拜紀念・日本三大祭藝術典藏',
-        origin: '以擁有千年歷史的日本三大祭之一「大阪天神祭」為主題打造的特別版御朱印帳。封面與內頁融入精細雷射剪紙工藝，生動刻劃陸渡御神輿陣仗、大川船渡御以及夜空中的奉納花火盛況。',
-        advice: '即使平時沒有收集御朱印的習慣，這本充滿大阪祭典靈魂的剪紙帳本也非常值得作為旅行紀念收藏。',
-        svgType: 'goshuincho'
-      },
-      {
-        id: 9,
-        name: '慶春・丙午年 新春限定御朱印',
-        jpName: '慶春 丙午年 特別御朱印',
-        category: '御朱印 (¥500/¥1,000)',
-        price: 1000,
-        priceNote: '特殊限定款（一般款 ¥500）',
-        blessing: '新春開運・馬到成功・歲歲平安',
-        origin: '令和 8 年（丙午馬年）新春期間特別授與的限定御朱印。設計巧妙結合「白馬躍動剪紙造型」與「豪邁水墨駿馬燙金梅紋」，並題上吉祥的「慶春」二字，氣勢磅礡且極具藝術收藏價值。',
-        advice: '新春與期間限定特別御朱印多為「書置き（單張和紙）」形式，現場領取後建議使用資料夾妥善收納以免折損。',
-        svgType: 'newyear'
-      },
-      {
-        id: 10,
-        name: '天神祭 期間限定御朱印（三款）／一般款',
-        jpName: '天神祭 特別御朱印・通常御朱印',
-        category: '御朱印 (¥500/¥1,000)',
-        price: 1000,
-        priceNote: '限定款 ¥1,000｜一般常態款 ¥500',
-        blessing: '夏季祭典紀念・消災解厄・闔家平安',
-        origin: '每年 7 月天神祭期間限定的三款彩色特別御朱印，分別描繪水上雅樂「船渡御」、熱血沸騰「陸渡御」以及燙金「梅紋與奉納花火」。若非祭典期間參拜，授與所亦全年提供典雅的「一般常態御朱印（初穂料 ¥500）」。',
-        advice: '一般常態款為 ¥500（可攜帶自己的御朱印帳請神職人員書寫）；期間限定特殊款則為 ¥1,000。',
-        svgType: 'tenjinmatsuri'
-      }
+    // ==========================================
+    // 1. 關西 17 間神社・寺廟完整資料庫（僅保留寺社名稱與正確地點）
+    // ==========================================
+    const DEFAULT_SHRINES = [
+      { id: 'shimogamo', name: '下鴨神社', region: '京都', location: '京都市左京区', badgeBg: 'bg-[#2E6B5E]' },
+      { id: 'osaka-tenmangu', name: '大阪天滿宮', region: '大阪', location: '大阪市北区', badgeBg: 'bg-[#B22D35]' },
+      { id: 'imamiya-ebisu', name: '今宮戎神社', region: '大阪', location: '大阪市浪速区', badgeBg: 'bg-[#C86D2D]' },
+      { id: 'shitennoji', name: '四天王寺', region: '大阪', location: '大阪市天王寺区', badgeBg: 'bg-[#8B3A2B]' },
+      { id: 'ikuta', name: '生田神社', region: '兵庫', location: '神戸市中央区', badgeBg: 'bg-[#C43B64]' },
+      { id: 'fushimi-inari', name: '伏見稻荷大社', region: '京都', location: '京都市伏見区', badgeBg: 'bg-[#D94E28]' },
+      { id: 'kawai', name: '河合神社', region: '京都', location: '京都市左京区', badgeBg: 'bg-[#A84A78]' },
+      { id: 'hozenji', name: '法善寺', region: '大阪', location: '大阪市中央区', badgeBg: 'bg-[#3B6E52]' },
+      { id: 'yasaka', name: '祇園八坂神社', region: '京都', location: '京都市東山区', badgeBg: 'bg-[#2B4C7E]' },
+      { id: 'himeji-gokoku', name: '姬路護國神社', region: '兵庫', location: '兵庫県姫路市', badgeBg: 'bg-[#475569]' },
+      { id: 'sanko', name: '真田丸三光神社', region: '大阪', location: '大阪市天王寺区', badgeBg: 'bg-[#991B1B]' },
+      { id: 'kiyomizudera', name: '清水寺', region: '京都', location: '京都市東山区', badgeBg: 'bg-[#1D4ED8]' },
+      { id: 'katsuoji', name: '勝尾寺', region: '大阪', location: '大阪府箕面市', badgeBg: 'bg-[#B91C1C]' },
+      { id: 'aizendo', name: '愛染堂勝鬘院', region: '大阪', location: '大阪市天王寺区', badgeBg: 'bg-[#BE185D]' },
+      { id: 'hokoku', name: '豐國神社', region: '大阪', location: '大阪市中央区', badgeBg: 'bg-[#B45309]' },
+      { id: 'namba-yasaka', name: '難波八阪神社', region: '大阪', location: '大阪市浪速区', badgeBg: 'bg-[#0F766E]' },
+      { id: 'tsuyuten', name: '露天神社', region: '大阪', location: '大阪市北区', badgeBg: 'bg-[#DB2777]' }
     ];
 
     const CATEGORIES = [
-      '全部 (10)',
-      '學業開運',
-      '健康良緣',
-      '御朱印 (¥500/¥1,000)',
-      '御朱印帳 (¥2,000)'
+      { id: 'all', label: '全部' },
+      { id: 'omamori', label: '御守' },
+      { id: 'goshuin', label: '御朱印' },
+      { id: 'goshuincho', label: '御朱印帳' },
+      { id: 'ema-omikuji', label: '繪馬 / 神籤' },
+      { id: 'daruma-engimono', label: '達摩 / 緣起物' }
     ];
 
-    // =========================================================
-    // 2. 狀態管理與 localStorage 持久化
-    // =========================================================
-    const STORAGE_KEY_PHOTOS = 'osaka_tenmangu_custom_photos_v1';
-    const STORAGE_KEY_PRICES = 'osaka_tenmangu_custom_prices_v1';
+    // ==========================================
+    // 2. 完整匯入 17 間寺社全部 186 項授與品細項與價格
+    // ==========================================
+    const DEFAULT_ITEMS = [
+      // 1. 下鴨神社（京都市左京区）- 9項
+      { id: 'sg-1', shrineId: 'shimogamo', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'sg-2', shrineId: 'shimogamo', category: 'goshuin', name: '季節・限定御朱印', price: 1000 },
+      { id: 'sg-3', shrineId: 'shimogamo', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+      { id: 'sg-4', shrineId: 'shimogamo', category: 'omamori', name: 'レース御守（蕾絲御守）', price: 1500 },
+      { id: 'sg-5', shrineId: 'shimogamo', category: 'omamori', name: '媛守／彥守（ちりめん花柄御守）', price: 1000 },
+      { id: 'sg-6', shrineId: 'shimogamo', category: 'omamori', name: '葵守', price: 800 },
+      { id: 'sg-7', shrineId: 'shimogamo', category: 'omamori', name: '加茂守', price: 800 },
+      { id: 'sg-8', shrineId: 'shimogamo', category: 'omamori', name: '水守', price: 800 },
+      { id: 'sg-9', shrineId: 'shimogamo', category: 'omamori', name: '開運招福守', price: 1000 },
 
-    let items = JSON.parse(JSON.stringify(CATALOG_ITEMS));
-    let activeCategory = '全部 (10)';
-    let exchangeRate = 0.215;
-    let quantities = {};
-    let currentUploadId = null;
-    let currentModalId = null;
-    let editingPriceId = null;
+      // 2. 大阪天滿宮（大阪市北区）- 9項
+      { id: 'ot-1', shrineId: 'osaka-tenmangu', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'ot-2', shrineId: 'osaka-tenmangu', category: 'goshuin', name: '限定御朱印', price: 1000 },
+      { id: 'ot-3', shrineId: 'osaka-tenmangu', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+      { id: 'ot-4', shrineId: 'osaka-tenmangu', category: 'omamori', name: '合格御守', price: 800 },
+      { id: 'ot-5', shrineId: 'osaka-tenmangu', category: 'omamori', name: '學業成就守', price: 800 },
+      { id: 'ot-6', shrineId: 'osaka-tenmangu', category: 'omamori', name: '登龍門守', price: 1000 },
+      { id: 'ot-7', shrineId: 'osaka-tenmangu', category: 'omamori', name: '梅花守', price: 1000 },
+      { id: 'ot-8', shrineId: 'osaka-tenmangu', category: 'omamori', name: '開運厄除守', price: 800 },
+      { id: 'ot-9', shrineId: 'osaka-tenmangu', category: 'omamori', name: '健康長壽守', price: 800 },
 
-    // 初始化數量與載入本機儲存的實拍圖 / 自訂價格
-    function initState() {
-      items.forEach(item => {
-        quantities[item.id] = 0;
-        item.customPhoto = null;
+      // 3. 今宮戎神社（大阪市浪速区）- 7項
+      { id: 'ie-1', shrineId: 'imamiya-ebisu', category: 'goshuin', name: '神社御朱印', price: 500 },
+      { id: 'ie-2', shrineId: 'imamiya-ebisu', category: 'goshuin', name: '限定御朱印（季節及十日戎年5種）', price: 1000 },
+      { id: 'ie-3', shrineId: 'imamiya-ebisu', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+      { id: 'ie-4', shrineId: 'imamiya-ebisu', category: 'omamori', name: '大漁守', price: 1000 },
+      { id: 'ie-5', shrineId: 'imamiya-ebisu', category: 'omamori', name: '足腰健腳守', price: 800 },
+      { id: 'ie-6', shrineId: 'imamiya-ebisu', category: 'daruma-engimono', name: 'えびす稲蓬莱', price: 1500 },
+      { id: 'ie-7', shrineId: 'imamiya-ebisu', category: 'daruma-engimono', name: '寶船', price: 1500 },
+
+      // 4. 四天王寺（大阪市天王寺区）- 31項
+      { id: 'st-1', shrineId: 'shitennoji', category: 'omamori', name: '懸守（俵型，國寶復刻）', price: 2000 },
+      { id: 'st-2', shrineId: 'shitennoji', category: 'daruma-engimono', name: '合格だるま（元三大師堂）', price: 1500 },
+      { id: 'st-3', shrineId: 'shitennoji', category: 'omamori', name: '交通安全錫杖守', price: 1500 },
+      { id: 'st-4', shrineId: 'shitennoji', category: 'omamori', name: '四天王木守', price: 1500 },
+      { id: 'st-5', shrineId: 'shitennoji', category: 'omamori', name: '紙衣守（萬燈院）', price: 1000 },
+      { id: 'st-6', shrineId: 'shitennoji', category: 'omamori', name: '身代わり五鈷杵守', price: 1000 },
+      { id: 'st-7', shrineId: 'shitennoji', category: 'omamori', name: '庚申縁結び守', price: 1000 },
+      { id: 'st-8', shrineId: 'shitennoji', category: 'daruma-engimono', name: '庚申願い珠', price: 1000 },
+      { id: 'st-9', shrineId: 'shitennoji', category: 'ema-omikuji', name: '庚申絵馬', price: 1000 },
+      { id: 'st-10', shrineId: 'shitennoji', category: 'ema-omikuji', name: '牛王尊絵馬', price: 1000 },
+      { id: 'st-11', shrineId: 'shitennoji', category: 'omamori', name: '元三大師護摩木ストラップ守', price: 1000 },
+      { id: 'st-12', shrineId: 'shitennoji', category: 'ema-omikuji', name: 'ペット祈願・絵馬黒駒', price: 1000 },
+      { id: 'st-13', shrineId: 'shitennoji', category: 'omamori', name: '救世観世守', price: 700 },
+      { id: 'st-14', shrineId: 'shitennoji', category: 'omamori', name: '聖徳太子 香守', price: 700 },
+      { id: 'st-15', shrineId: 'shitennoji', category: 'omamori', name: '三面大黒天守', price: 700 },
+      { id: 'st-16', shrineId: 'shitennoji', category: 'omamori', name: '技芸上達守', price: 700 },
+      { id: 'st-17', shrineId: 'shitennoji', category: 'omamori', name: '学業成就守', price: 700 },
+      { id: 'st-18', shrineId: 'shitennoji', category: 'omamori', name: '学徳向上守', price: 700 },
+      { id: 'st-19', shrineId: 'shitennoji', category: 'omamori', name: '元三大師守', price: 700 },
+      { id: 'st-20', shrineId: 'shitennoji', category: 'omamori', name: '合格知恵の輪守', price: 700 },
+      { id: 'st-21', shrineId: 'shitennoji', category: 'omamori', name: '安産守', price: 700 },
+      { id: 'st-22', shrineId: 'shitennoji', category: 'omamori', name: '弘法大師守', price: 700 },
+      { id: 'st-23', shrineId: 'shitennoji', category: 'omamori', name: '地蔵尊守', price: 700 },
+      { id: 'st-24', shrineId: 'shitennoji', category: 'omamori', name: '交通安全守', price: 700 },
+      { id: 'st-25', shrineId: 'shitennoji', category: 'daruma-engimono', name: '亀の交通安全ステッカー', price: 700 },
+      { id: 'st-26', shrineId: 'shitennoji', category: 'omamori', name: '五帝夜叉守（自選五色石）', price: 700 },
+      { id: 'st-27', shrineId: 'shitennoji', category: 'daruma-engimono', name: '番匠器名号札', price: 500 },
+      { id: 'st-28', shrineId: 'shitennoji', category: 'goshuin', name: '納經・御朱印', price: 500 },
+      { id: 'st-29', shrineId: 'shitennoji', category: 'daruma-engimono', name: '稲荷明神札', price: 300 },
+      { id: 'st-30', shrineId: 'shitennoji', category: 'omamori', name: 'ペット祈願・黒駒御守', price: 300 },
+      { id: 'st-31', shrineId: 'shitennoji', category: 'daruma-engimono', name: 'お百度しおり', price: 300 },
+
+      // 5. 生田神社（神戸市中央区）- 9項
+      { id: 'ik-1', shrineId: 'ikuta', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'ik-2', shrineId: 'ikuta', category: 'goshuin', name: '限定・切り絵御朱印', price: 1000 },
+      { id: 'ik-3', shrineId: 'ikuta', category: 'goshuincho', name: '御朱印帳（社紋款）', price: 2000 },
+      { id: 'ik-4', shrineId: 'ikuta', category: 'goshuincho', name: '御朱印帳（ファミリア聯名）', price: 3500 },
+      { id: 'ik-5', shrineId: 'ikuta', category: 'omamori', name: 'たまき（結緣手繩御守・紅／白）', price: 1000 },
+      { id: 'ik-6', shrineId: 'ikuta', category: 'omamori', name: '愛守（心型御守）', price: 800 },
+      { id: 'ik-7', shrineId: 'ikuta', category: 'omamori', name: '縁結び守（白・赤）', price: 800 },
+      { id: 'ik-8', shrineId: 'ikuta', category: 'omamori', name: '八重の縁結び守', price: 1000 },
+      { id: 'ik-9', shrineId: 'ikuta', category: 'ema-omikuji', name: '水みくじ', price: 300 },
+
+      // 6. 伏見稻荷大社（京都市伏見区）- 44項
+      { id: 'fi-1', shrineId: 'fushimi-inari', category: 'omamori', name: '三種の神器がついた水晶守（本水晶／ローズクォーツ）', price: 5500 },
+      { id: 'fi-2', shrineId: 'fushimi-inari', category: 'daruma-engimono', name: '伏見稲荷神社商売繁昌守護', price: 2500 },
+      { id: 'fi-3', shrineId: 'fushimi-inari', category: 'omamori', name: '夫婦守', price: 2000 },
+      { id: 'fi-4', shrineId: 'fushimi-inari', category: 'omamori', name: '夫婦御守', price: 2000 },
+      { id: 'fi-5', shrineId: 'fushimi-inari', category: 'daruma-engimono', name: '交通安全最高級金属ステッカー', price: 2000 },
+      { id: 'fi-6', shrineId: 'fushimi-inari', category: 'omamori', name: '病気平癒守（大）', price: 1500 },
+      { id: 'fi-7', shrineId: 'fushimi-inari', category: 'omamori', name: '交通安全御守護（大）', price: 1500 },
+      { id: 'fi-8', shrineId: 'fushimi-inari', category: 'omamori', name: '交通安全御守護（中）', price: 1300 },
+      { id: 'fi-9', shrineId: 'fushimi-inari', category: 'omamori', name: '白狐金運御守（金・白）', price: 1200 },
+      { id: 'fi-10', shrineId: 'fushimi-inari', category: 'omamori', name: '叶う輪守り（附天然石）', price: 1200 },
+      { id: 'fi-11', shrineId: 'fushimi-inari', category: 'omamori', name: '願掛け守', price: 1200 },
+      { id: 'fi-12', shrineId: 'fushimi-inari', category: 'daruma-engimono', name: '願掛け 白きつね様', price: 1000 },
+      { id: 'fi-13', shrineId: 'fushimi-inari', category: 'omamori', name: '家内安全御守', price: 1000 },
+      { id: 'fi-14', shrineId: 'fushimi-inari', category: 'omamori', name: '必勝御守', price: 1000 },
+      { id: 'fi-15', shrineId: 'fushimi-inari', category: 'omamori', name: '旅行安全御守', price: 1000 },
+      { id: 'fi-16', shrineId: 'fushimi-inari', category: 'omamori', name: '厄除御守', price: 1000 },
+      { id: 'fi-17', shrineId: 'fushimi-inari', category: 'omamori', name: '長寿御守', price: 1000 },
+      { id: 'fi-18', shrineId: 'fushimi-inari', category: 'omamori', name: '技芸上達御守', price: 1000 },
+      { id: 'fi-19', shrineId: 'fushimi-inari', category: 'omamori', name: '子宝御守', price: 1000 },
+      { id: 'fi-20', shrineId: 'fushimi-inari', category: 'omamori', name: 'ぼけ封じ御守', price: 1000 },
+      { id: 'fi-21', shrineId: 'fushimi-inari', category: 'omamori', name: '学業御守（大）', price: 1000 },
+      { id: 'fi-22', shrineId: 'fushimi-inari', category: 'omamori', name: '合格祈願（縦長）', price: 1000 },
+      { id: 'fi-23', shrineId: 'fushimi-inari', category: 'omamori', name: '白狐健康御守', price: 800 },
+      { id: 'fi-24', shrineId: 'fushimi-inari', category: 'omamori', name: '白狐鈴守', price: 800 },
+      { id: 'fi-25', shrineId: 'fushimi-inari', category: 'ema-omikuji', name: '白狐開運絵馬', price: 800 },
+      { id: 'fi-26', shrineId: 'fushimi-inari', category: 'omamori', name: '縁結び守', price: 800 },
+      { id: 'fi-27', shrineId: 'fushimi-inari', category: 'omamori', name: 'しあわせ婚守', price: 800 },
+      { id: 'fi-28', shrineId: 'fushimi-inari', category: 'omamori', name: '安産守', price: 800 },
+      { id: 'fi-29', shrineId: 'fushimi-inari', category: 'omamori', name: '子供御守', price: 800 },
+      { id: 'fi-30', shrineId: 'fushimi-inari', category: 'omamori', name: '干支御守', price: 800 },
+      { id: 'fi-31', shrineId: 'fushimi-inari', category: 'omamori', name: '花まもり', price: 800 },
+      { id: 'fi-32', shrineId: 'fushimi-inari', category: 'omamori', name: '学業御守（小）', price: 800 },
+      { id: 'fi-33', shrineId: 'fushimi-inari', category: 'daruma-engimono', name: '五画（合格）鉛筆', price: 800 },
+      { id: 'fi-34', shrineId: 'fushimi-inari', category: 'omamori', name: '通学守り（ランドセル根付）', price: 800 },
+      { id: 'fi-35', shrineId: 'fushimi-inari', category: 'omamori', name: '健脚健康草履守', price: 800 },
+      { id: 'fi-36', shrineId: 'fushimi-inari', category: 'omamori', name: '三種の神器御守', price: 800 },
+      { id: 'fi-37', shrineId: 'fushimi-inari', category: 'daruma-engimono', name: '火産霊神火鎮守護', price: 800 },
+      { id: 'fi-38', shrineId: 'fushimi-inari', category: 'omamori', name: '仕事御守', price: 600 },
+      { id: 'fi-39', shrineId: 'fushimi-inari', category: 'omamori', name: '身体健固御守', price: 500 },
+      { id: 'fi-40', shrineId: 'fushimi-inari', category: 'omamori', name: '子供御守（赤小）', price: 500 },
+      { id: 'fi-41', shrineId: 'fushimi-inari', category: 'omamori', name: '合格祈願（赤小）', price: 500 },
+      { id: 'fi-42', shrineId: 'fushimi-inari', category: 'daruma-engimono', name: '銭洗い袋', price: 200 },
+      { id: 'fi-43', shrineId: 'fushimi-inari', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'fi-44', shrineId: 'fushimi-inari', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+
+      // 7. 河合神社（京都市左京区）- 6項
+      { id: 'kw-1', shrineId: 'kawai', category: 'daruma-engimono', name: '御鏡台（御神紋入り）', price: 2000 },
+      { id: 'kw-2', shrineId: 'kawai', category: 'omamori', name: '美鏡守', price: 1000 },
+      { id: 'kw-3', shrineId: 'kawai', category: 'omamori', name: '美人水御守', price: 800 },
+      { id: 'kw-4', shrineId: 'kawai', category: 'omamori', name: '美麗祈願守', price: 800 },
+      { id: 'kw-5', shrineId: 'kawai', category: 'ema-omikuji', name: '鏡絵馬', price: 800 },
+      { id: 'kw-6', shrineId: 'kawai', category: 'goshuin', name: '御朱印', price: 500 },
+
+      // 8. 法善寺（大阪市中央区）- 8項
+      { id: 'hz-1', shrineId: 'hozenji', category: 'omamori', name: '法善寺お守り（諸厄祓い）', price: 500 },
+      { id: 'hz-2', shrineId: 'hozenji', category: 'omamori', name: '水掛け不動キーホルダー守（金屬御影＋提燈）', price: 500 },
+      { id: 'hz-3', shrineId: 'hozenji', category: 'omamori', name: 'お守りシール', price: 500 },
+      { id: 'hz-4', shrineId: 'hozenji', category: 'omamori', name: 'ひょうたん守', price: 500 },
+      { id: 'hz-5', shrineId: 'hozenji', category: 'daruma-engimono', name: '数珠', price: 500 },
+      { id: 'hz-6', shrineId: 'hozenji', category: 'daruma-engimono', name: '交通矢', price: 500 },
+      { id: 'hz-7', shrineId: 'hozenji', category: 'goshuin', name: '納經・御朱印', price: 500 },
+      { id: 'hz-8', shrineId: 'hozenji', category: 'ema-omikuji', name: 'おみくじ', price: 100 },
+
+      // 9. 祇園八坂神社（京都市東山区）- 40項
+      { id: 'ys-1', shrineId: 'yasaka', category: 'goshuincho', name: '朱印帳（蒔絵）', price: 3800 },
+      { id: 'ys-2', shrineId: 'yasaka', category: 'goshuincho', name: '朱印帳（紺色）', price: 3000 },
+      { id: 'ys-3', shrineId: 'yasaka', category: 'goshuincho', name: '朱印帳（黄色／白色／朱色／水色）', price: 2500 },
+      { id: 'ys-4', shrineId: 'yasaka', category: 'goshuincho', name: '朱印帳（紋結青／桜／年中行事／おかげ参り）', price: 1500 },
+      { id: 'ys-5', shrineId: 'yasaka', category: 'daruma-engimono', name: '家内安全祈祷木札', price: 3000 },
+      { id: 'ys-6', shrineId: 'yasaka', category: 'daruma-engimono', name: '商売繁昌祈祷木札', price: 3000 },
+      { id: 'ys-7', shrineId: 'yasaka', category: 'daruma-engimono', name: '御神矢（大）', price: 3000 },
+      { id: 'ys-8', shrineId: 'yasaka', category: 'daruma-engimono', name: '干支一刀彫', price: 2500 },
+      { id: 'ys-9', shrineId: 'yasaka', category: 'daruma-engimono', name: '御神矢（中）', price: 2000 },
+      { id: 'ys-10', shrineId: 'yasaka', category: 'daruma-engimono', name: '福熊手（正月限定）', price: 2000 },
+      { id: 'ys-11', shrineId: 'yasaka', category: 'omamori', name: '金運守（金）', price: 1500 },
+      { id: 'ys-12', shrineId: 'yasaka', category: 'omamori', name: '八角木守', price: 1500 },
+      { id: 'ys-13', shrineId: 'yasaka', category: 'daruma-engimono', name: '御神矢（小）', price: 1500 },
+      { id: 'ys-14', shrineId: 'yasaka', category: 'daruma-engimono', name: '干支土鈴', price: 1500 },
+      { id: 'ys-15', shrineId: 'yasaka', category: 'omamori', name: '澪守（美御前社神水）', price: 1200 },
+      { id: 'ys-16', shrineId: 'yasaka', category: 'omamori', name: '美守（薄紫・水色）', price: 1000 },
+      { id: 'ys-17', shrineId: 'yasaka', category: 'omamori', name: '錦守（白・赤・紫）', price: 1000 },
+      { id: 'ys-18', shrineId: 'yasaka', category: 'omamori', name: '勝守', price: 1000 },
+      { id: 'ys-19', shrineId: 'yasaka', category: 'omamori', name: '諸芸上達守', price: 1000 },
+      { id: 'ys-20', shrineId: 'yasaka', category: 'omamori', name: '合格学業守（赤・青）', price: 1000 },
+      { id: 'ys-21', shrineId: 'yasaka', category: 'omamori', name: '学業成就守（赤・青）', price: 1000 },
+      { id: 'ys-22', shrineId: 'yasaka', category: 'daruma-engimono', name: '八坂大麻', price: 1000 },
+      { id: 'ys-23', shrineId: 'yasaka', category: 'daruma-engimono', name: '神宮大麻', price: 1000 },
+      { id: 'ys-24', shrineId: 'yasaka', category: 'daruma-engimono', name: '福笹（笹のみ）', price: 1000 },
+      { id: 'ys-25', shrineId: 'yasaka', category: 'daruma-engimono', name: '粥杖', price: 1000 },
+      { id: 'ys-26', shrineId: 'yasaka', category: 'daruma-engimono', name: '掛火縄', price: 1000 },
+      { id: 'ys-27', shrineId: 'yasaka', category: 'daruma-engimono', name: '串札', price: 1000 },
+      { id: 'ys-28', shrineId: 'yasaka', category: 'omamori', name: '身体健康守', price: 800 },
+      { id: 'ys-29', shrineId: 'yasaka', category: 'omamori', name: '健康カード守', price: 800 },
+      { id: 'ys-30', shrineId: 'yasaka', category: 'omamori', name: '災難除カード守', price: 800 },
+      { id: 'ys-31', shrineId: 'yasaka', category: 'omamori', name: '学業カード守', price: 800 },
+      { id: 'ys-32', shrineId: 'yasaka', category: 'omamori', name: '御神力守', price: 800 },
+      { id: 'ys-33', shrineId: 'yasaka', category: 'goshuin', name: '御神縁朱印', price: 500 },
+      { id: 'ys-34', shrineId: 'yasaka', category: 'daruma-engimono', name: '三社詣特別神札', price: 500 },
+      { id: 'ys-35', shrineId: 'yasaka', category: 'goshuin', name: '御本社朱印', price: 300 },
+      { id: 'ys-36', shrineId: 'yasaka', category: 'goshuin', name: '境内10社朱印（美御前社・疫神社等各社）', price: 300 },
+      { id: 'ys-37', shrineId: 'yasaka', category: 'daruma-engimono', name: '福豆', price: 300 },
+      { id: 'ys-38', shrineId: 'yasaka', category: 'daruma-engimono', name: 'をけら木', price: 200 },
+      { id: 'ys-39', shrineId: 'yasaka', category: 'daruma-engimono', name: '祝箸', price: 50 },
+
+      // 10. 姬路護國神社（兵庫県姫路市）- 7項
+      { id: 'hg-1', shrineId: 'himeji-gokoku', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'hg-2', shrineId: 'himeji-gokoku', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+      { id: 'hg-3', shrineId: 'himeji-gokoku', category: 'omamori', name: '勝運守', price: 1000 },
+      { id: 'hg-4', shrineId: 'himeji-gokoku', category: 'omamori', name: '厄除守', price: 800 },
+      { id: 'hg-5', shrineId: 'himeji-gokoku', category: 'omamori', name: '交通安全守', price: 800 },
+      { id: 'hg-6', shrineId: 'himeji-gokoku', category: 'omamori', name: '健康長壽守', price: 800 },
+      { id: 'hg-7', shrineId: 'himeji-gokoku', category: 'omamori', name: '安産守', price: 800 },
+
+      // 11. 真田丸三光神社（大阪市天王寺区）- 9項
+      { id: 'sk-1', shrineId: 'sanko', category: 'goshuincho', name: '御朱印帳（赤備え六文錢・通常）', price: 2000 },
+      { id: 'sk-2', shrineId: 'sanko', category: 'goshuincho', name: '御朱印帳（赤備え六文錢・大）', price: 2500 },
+      { id: 'sk-3', shrineId: 'sanko', category: 'omamori', name: '六文錢勝守', price: 1000 },
+      { id: 'sk-4', shrineId: 'sanko', category: 'omamori', name: '勝守（赤・青袋）', price: 800 },
+      { id: 'sk-5', shrineId: 'sanko', category: 'omamori', name: '交通安全お守り', price: 800 },
+      { id: 'sk-6', shrineId: 'sanko', category: 'omamori', name: 'ぼけ封じ守', price: 800 },
+      { id: 'sk-7', shrineId: 'sanko', category: 'ema-omikuji', name: '絵馬（六文錢・真田幸村）', price: 800 },
+      { id: 'sk-8', shrineId: 'sanko', category: 'ema-omikuji', name: '絵馬（大阪七福神・寿老神）', price: 800 },
+      { id: 'sk-9', shrineId: 'sanko', category: 'goshuin', name: '御朱印', price: 500 },
+
+      // 12. 清水寺（京都市東山区）- 11項
+      { id: 'km-1', shrineId: 'kiyomizudera', category: 'goshuincho', name: '納経帳', price: 1650 },
+      { id: 'km-2', shrineId: 'kiyomizudera', category: 'daruma-engimono', name: '御守護札（星祭郵送）', price: 1000 },
+      { id: 'km-3', shrineId: 'kiyomizudera', category: 'daruma-engimono', name: '着帯御守護札', price: 1500 },
+      { id: 'km-4', shrineId: 'kiyomizudera', category: 'omamori', name: '開運厄除守', price: 1000 },
+      { id: 'km-5', shrineId: 'kiyomizudera', category: 'omamori', name: '勝守', price: 800 },
+      { id: 'km-6', shrineId: 'kiyomizudera', category: 'omamori', name: '縁結び守', price: 800 },
+      { id: 'km-7', shrineId: 'kiyomizudera', category: 'omamori', name: '頭痛守', price: 500 },
+      { id: 'km-8', shrineId: 'kiyomizudera', category: 'omamori', name: '安産守', price: 800 },
+      { id: 'km-9', shrineId: 'kiyomizudera', category: 'omamori', name: '学業守', price: 800 },
+      { id: 'km-10', shrineId: 'kiyomizudera', category: 'omamori', name: '随求桜鈴（胎内めぐり）', price: 500 },
+      { id: 'km-11', shrineId: 'kiyomizudera', category: 'goshuin', name: '納經・御朱印', price: 500 },
+
+      // 13. 勝尾寺（大阪府箕面市）- 9項
+      { id: 'kt-1', shrineId: 'katsuoji', category: 'daruma-engimono', name: '勝ちダルマ（10号 最小尺寸）', price: 2000 },
+      { id: 'kt-2', shrineId: 'katsuoji', category: 'daruma-engimono', name: '勝ちダルマ（8号）', price: 3500 },
+      { id: 'kt-3', shrineId: 'katsuoji', category: 'daruma-engimono', name: '勝ちダルマ（5号）', price: 7000 },
+      { id: 'kt-4', shrineId: 'katsuoji', category: 'daruma-engimono', name: '勝ちダルマ（3号）', price: 15000 },
+      { id: 'kt-5', shrineId: 'katsuoji', category: 'daruma-engimono', name: '勝ちダルマ（1号）', price: 30000 },
+      { id: 'kt-6', shrineId: 'katsuoji', category: 'omamori', name: '各種勝運お守り', price: 800 },
+      { id: 'kt-7', shrineId: 'katsuoji', category: 'ema-omikuji', name: 'ダルマみくじ（福だるまおみくじ）', price: 500 },
+      { id: 'kt-8', shrineId: 'katsuoji', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'kt-9', shrineId: 'katsuoji', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+
+      // 14. 愛染堂勝鬘院（大阪市天王寺区）- 7項
+      { id: 'az-1', shrineId: 'aizendo', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'az-2', shrineId: 'aizendo', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+      { id: 'az-3', shrineId: 'aizendo', category: 'ema-omikuji', name: '似顔絵絵馬（雙人似顏繪良緣繪馬）', price: 1000 },
+      { id: 'az-4', shrineId: 'aizendo', category: 'omamori', name: '愛染明王縁結び守', price: 1000 },
+      { id: 'az-5', shrineId: 'aizendo', category: 'omamori', name: '愛染かつら守', price: 800 },
+      { id: 'az-6', shrineId: 'aizendo', category: 'omamori', name: '開運厄除守', price: 800 },
+      { id: 'az-7', shrineId: 'aizendo', category: 'ema-omikuji', name: '恋鯉みくじ', price: 500 },
+
+      // 15. 豐國神社（大阪市中央区）- 7項
+      { id: 'hk-1', shrineId: 'hokoku', category: 'omamori', name: '金運守（瓢箪・招き猫・亀・軍配）', price: 1000 },
+      { id: 'hk-2', shrineId: 'hokoku', category: 'omamori', name: '出世開運瓢箪守', price: 1000 },
+      { id: 'hk-3', shrineId: 'hokoku', category: 'omamori', name: '勝運守', price: 800 },
+      { id: 'hk-4', shrineId: 'hokoku', category: 'omamori', name: '仕事守', price: 800 },
+      { id: 'hk-5', shrineId: 'hokoku', category: 'omamori', name: '学業守', price: 800 },
+      { id: 'hk-6', shrineId: 'hokoku', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'hk-7', shrineId: 'hokoku', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+
+      // 16. 難波八阪神社（大阪市浪速区）- 13項
+      { id: 'ny-1', shrineId: 'namba-yasaka', category: 'omamori', name: '交通安全御守（木札・カード型 紫／朱）', price: 1200 },
+      { id: 'ny-2', shrineId: 'namba-yasaka', category: 'omamori', name: '金運小判御守', price: 1000 },
+      { id: 'ny-3', shrineId: 'namba-yasaka', category: 'daruma-engimono', name: '交通安全ステッカー（丸）', price: 1000 },
+      { id: 'ny-4', shrineId: 'namba-yasaka', category: 'omamori', name: '獅子殿御守袋型（健康・恋・縁結び・安産・仕事・学業・旅行・勝ち・合格必勝・就職・千客万来・商売繁盛・厄除）', price: 1000 },
+      { id: 'ny-5', shrineId: 'namba-yasaka', category: 'omamori', name: '交通安全御守（カード型・飛行機イラスト・長型）', price: 1000 },
+      { id: 'ny-6', shrineId: 'namba-yasaka', category: 'omamori', name: '獅子頭守（根付・小判付き）', price: 500 },
+      { id: 'ny-7', shrineId: 'namba-yasaka', category: 'omamori', name: '健脚健康草履守', price: 500 },
+      { id: 'ny-8', shrineId: 'namba-yasaka', category: 'omamori', name: '開運おたまじゃくし守', price: 500 },
+      { id: 'ny-9', shrineId: 'namba-yasaka', category: 'omamori', name: 'ランドセル守', price: 500 },
+      { id: 'ny-10', shrineId: 'namba-yasaka', category: 'daruma-engimono', name: '災難除木札', price: 500 },
+      { id: 'ny-11', shrineId: 'namba-yasaka', category: 'omamori', name: '幸福守り', price: 500 },
+      { id: 'ny-12', shrineId: 'namba-yasaka', category: 'omamori', name: 'カード型守（大・勝ち・縁結び・癌封じほか10種）', price: 500 },
+      { id: 'ny-13', shrineId: 'namba-yasaka', category: 'goshuin', name: '御朱印', price: 500 },
+
+      // 17. 露天神社（大阪市北区）- 6項
+      { id: 'ty-1', shrineId: 'tsuyuten', category: 'goshuin', name: '御朱印', price: 500 },
+      { id: 'ty-2', shrineId: 'tsuyuten', category: 'goshuin', name: '限定御朱印', price: 1000 },
+      { id: 'ty-3', shrineId: 'tsuyuten', category: 'goshuincho', name: '御朱印帳', price: 2000 },
+      { id: 'ty-4', shrineId: 'tsuyuten', category: 'omamori', name: '縁結び守（お初・徳兵衛）', price: 1000 },
+      { id: 'ty-5', shrineId: 'tsuyuten', category: 'omamori', name: '美人祈願守', price: 800 },
+      { id: 'ty-6', shrineId: 'tsuyuten', category: 'ema-omikuji', name: '恋みくじ', price: 500 }
+    ];
+
+    const BUILTIN_ICONS = [
+      { id: 'omamori', label: '御守', color: '#B22D35' },
+      { id: 'goshuin', label: '御朱印', color: '#1E3A8A' },
+      { id: 'goshuincho', label: '御朱印帳', color: '#7C2D12' },
+      { id: 'ema-omikuji', label: '繪馬/神籤', color: '#D97706' },
+      { id: 'daruma-engimono', label: '達摩/緣起物', color: '#DC2626' }
+    ];
+
+    // ==========================================
+    // 3. 應用程式狀態與 LocalStorage 管理
+    // ==========================================
+    const STORAGE_KEYS = {
+      CART: 'kansai17_full186_cart_v1',
+      RATE: 'kansai17_full186_rate_v1',
+      CUSTOM_ITEMS: 'kansai17_full186_items_v1',
+      CUSTOM_SHRINES: 'kansai17_full186_shrines_v1'
+    };
+
+    let state = {
+      shrines: [...DEFAULT_SHRINES],
+      items: [...DEFAULT_ITEMS],
+      selectedRegion: 'all',
+      selectedShrine: 'all',
+      selectedCategory: 'all',
+      searchQuery: '',
+      shrineTabsExpanded: false,
+      cardQuantities: {},
+      cart: {},
+      twdRate: 0.215,
+      newShrineMode: false,
+      selectedBuiltinIcon: 'omamori',
+      uploadedPhotoBase64: null
+    };
+
+    function initApp() {
+      try {
+        const savedShrines = localStorage.getItem(STORAGE_KEYS.CUSTOM_SHRINES);
+        if (savedShrines) {
+          const parsedShrines = JSON.parse(savedShrines);
+          if (Array.isArray(parsedShrines)) {
+            state.shrines = [...DEFAULT_SHRINES, ...parsedShrines];
+          }
+        }
+
+        const savedCustomItems = localStorage.getItem(STORAGE_KEYS.CUSTOM_ITEMS);
+        if (savedCustomItems) {
+          const parsedItems = JSON.parse(savedCustomItems);
+          if (Array.isArray(parsedItems)) {
+            state.items = [...parsedItems, ...DEFAULT_ITEMS];
+          }
+        }
+
+        const savedRate = localStorage.getItem(STORAGE_KEYS.RATE);
+        if (savedRate) {
+          const r = parseFloat(savedRate);
+          if (!isNaN(r) && r > 0) state.twdRate = r;
+        }
+
+        const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+        if (savedCart !== null) {
+          state.cart = JSON.parse(savedCart);
+        }
+      } catch (e) {
+        console.warn('讀取本地資料異常:', e);
+      }
+
+      const rateInput = document.getElementById('headerRateInput');
+      if (rateInput) rateInput.value = state.twdRate;
+      syncRatePresetButtons();
+
+      state.items.forEach(item => {
+        state.cardQuantities[item.id] = 1;
       });
 
-      try {
-        const savedPhotos = JSON.parse(localStorage.getItem(STORAGE_KEY_PHOTOS) || '{}');
-        const savedPrices = JSON.parse(localStorage.getItem(STORAGE_KEY_PRICES) || '{}');
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim();
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+        renderCatalog();
+      });
 
-        items.forEach(item => {
-          if (savedPhotos[item.id]) {
-            item.customPhoto = savedPhotos[item.id];
-          }
-          if (savedPrices[item.id]) {
-            item.price = savedPrices[item.id].price;
-            item.priceNote = savedPrices[item.id].priceNote;
-          }
-        });
+      renderRegionFilters();
+      renderShrineTabs();
+      renderCategoryFilters();
+      renderCatalog();
+      renderCart();
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function saveCustomData() {
+      try {
+        const customItemsOnly = state.items.filter(i => i.isCustom);
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_ITEMS, JSON.stringify(customItemsOnly));
+
+        const customShrinesOnly = state.shrines.filter(s => s.isCustom);
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_SHRINES, JSON.stringify(customShrinesOnly));
       } catch (e) {
-        console.warn('讀取本機儲存資料時發生異常:', e);
+        showToast('儲存空間已滿，建議上傳較小尺寸照片');
       }
     }
 
-    function savePhotoToLocalStorage(id, dataUrl) {
-      try {
-        const savedPhotos = JSON.parse(localStorage.getItem(STORAGE_KEY_PHOTOS) || '{}');
-        if (dataUrl) {
-          savedPhotos[id] = dataUrl;
+    // ==========================================
+    // 4. 日幣（JPY）對應台幣（TWD）換算
+    // ==========================================
+    function updateTwdRate(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        state.twdRate = num;
+        try {
+          localStorage.setItem(STORAGE_KEYS.RATE, String(num));
+        } catch (e) {}
+        syncRatePresetButtons();
+        renderCatalog();
+        renderCart();
+        updateAddModalTwdPreview();
+      }
+    }
+
+    function setQuickRate(rate) {
+      state.twdRate = rate;
+      const input = document.getElementById('headerRateInput');
+      if (input) input.value = rate;
+      updateTwdRate(rate);
+      showToast(`匯率：1 JPY = ${rate} TWD`);
+    }
+
+    function syncRatePresetButtons() {
+      document.querySelectorAll('.rate-preset-btn').forEach(btn => {
+        const btnRate = parseFloat(btn.dataset.rate);
+        if (Math.abs(btnRate - state.twdRate) < 0.0001) {
+          btn.className = 'rate-preset-btn px-2 py-0.5 rounded bg-gold text-sumi text-[11px] font-bold transition cursor-pointer';
         } else {
-          delete savedPhotos[id];
+          btn.className = 'rate-preset-btn px-2 py-0.5 rounded bg-white/10 hover:bg-gold hover:text-sumi text-[11px] font-medium transition cursor-pointer';
         }
-        localStorage.setItem(STORAGE_KEY_PHOTOS, JSON.stringify(savedPhotos));
-      } catch (e) {
-        showToast('⚠️ 圖片檔案較大，本次預覽已套用但無法寫入瀏覽器快取');
+      });
+    }
+
+    function calcTwd(jpyAmount) {
+      return Math.round(jpyAmount * (state.twdRate || 0.215));
+    }
+
+    function formatTwd(jpyAmount) {
+      return `NT$ ${calcTwd(jpyAmount).toLocaleString()}`;
+    }
+
+    // ==========================================
+    // 5. 精緻和風 SVG 分類圖示渲染
+    // ==========================================
+    function getCategoryVisualConfig(item) {
+      const cat = item.iconType || item.category || 'omamori';
+      switch (cat) {
+        case 'goshuin':
+          return { type: 'goshuin', color: '#B22D35' };
+        case 'goshuincho':
+          return { type: 'goshuincho', color: '#2B4C7E' };
+        case 'ema-omikuji':
+          return { type: 'ema', color: '#D97706' };
+        case 'daruma-engimono':
+          return { type: 'daruma', color: '#DC2626' };
+        case 'omamori':
+        default:
+          return { type: 'omamori', color: '#B22D35' };
       }
     }
 
-    function savePriceToLocalStorage(id, price, priceNote) {
-      try {
-        const savedPrices = JSON.parse(localStorage.getItem(STORAGE_KEY_PRICES) || '{}');
-        savedPrices[id] = { price, priceNote };
-        localStorage.setItem(STORAGE_KEY_PRICES, JSON.stringify(savedPrices));
-      } catch (e) {
-        console.warn('儲存價格設定失敗:', e);
+    function renderItemVisual(item, sizeClass = 'w-12 h-12') {
+      if (item.customImage) {
+        return `<img src="${item.customImage}" alt="${item.name}" class="w-full h-full object-cover rounded-xl" />`;
+      }
+
+      const cfg = getCategoryVisualConfig(item);
+      const p = cfg.color;
+
+      switch (cfg.type) {
+        case 'daruma':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}">
+              <ellipse cx="60" cy="64" rx="34" ry="38" fill="${p}" stroke="#7F1D1D" stroke-width="2.5"/>
+              <ellipse cx="60" cy="48" rx="22" ry="16" fill="#FAF7F2" stroke="#FACC15" stroke-width="2"/>
+              <circle cx="50" cy="49" r="4.5" fill="#1F1D1A"/>
+              <circle cx="70" cy="49" r="4.5" fill="#FFFFFF" stroke="#1F1D1A" stroke-width="1.5"/>
+              <text x="60" y="82" text-anchor="middle" font-size="15" font-family="serif" font-weight="bold" fill="#FDE047">福</text>
+            </svg>
+          `;
+        case 'goshuin':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}">
+              <rect x="26" y="18" width="68" height="84" rx="5" fill="#FFFDF9" stroke="#C5A059" stroke-width="2"/>
+              <rect x="42" y="38" width="36" height="36" rx="3" fill="none" stroke="#B22D35" stroke-width="2.5"/>
+              <text x="60" y="55" text-anchor="middle" font-size="11" font-family="serif" font-weight="bold" fill="#B22D35">奉拜</text>
+              <text x="60" y="68" text-anchor="middle" font-size="10" font-family="serif" font-weight="bold" fill="#B22D35">朱印</text>
+            </svg>
+          `;
+        case 'goshuincho':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}">
+              <rect x="34" y="21" width="56" height="82" rx="4" fill="#E5E0D8" stroke="#78716C" stroke-width="1.5"/>
+              <rect x="30" y="17" width="56" height="82" rx="4" fill="${p}" stroke="#C5A059" stroke-width="2"/>
+              <rect x="63" y="25" width="15" height="44" rx="1.5" fill="#FAF7F2" stroke="#C5A059" stroke-width="1.2"/>
+              <text x="70.5" y="38" text-anchor="middle" font-size="8" font-family="serif" font-weight="bold" fill="#1F1D1A">御</text>
+              <text x="70.5" y="49" text-anchor="middle" font-size="8" font-family="serif" font-weight="bold" fill="#1F1D1A">朱</text>
+              <text x="70.5" y="60" text-anchor="middle" font-size="8" font-family="serif" font-weight="bold" fill="#1F1D1A">印</text>
+            </svg>
+          `;
+        case 'ema':
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}">
+              <polygon points="60,24 102,44 94,98 26,98 18,44" fill="#F3D9A4" stroke="#B45309" stroke-width="2.5"/>
+              <circle cx="60" cy="35" r="3" fill="#78350F"/>
+              <text x="60" y="72" text-anchor="middle" font-size="14" font-family="serif" font-weight="bold" fill="#78350F">繪馬</text>
+            </svg>
+          `;
+        case 'omamori':
+        default:
+          return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}">
+              <path d="M60 8 C54 8, 52 18, 60 24 C68 18, 66 8, 60 8 Z" fill="none" stroke="#C5A059" stroke-width="3"/>
+              <path d="M40 24 L80 24 L88 38 L86 102 C86 106, 82 108, 78 108 L42 108 C38 108, 34 106, 34 102 L32 38 Z" fill="${p}" stroke="#C5A059" stroke-width="2"/>
+              <circle cx="60" cy="40" r="4" fill="#C5A059"/>
+              <rect x="49" y="55" width="22" height="36" rx="3" fill="#FAF7F2" stroke="#C5A059" stroke-width="1.5"/>
+              <text x="60" y="71" text-anchor="middle" font-size="9" font-family="serif" font-weight="bold" fill="${p}">御</text>
+              <text x="60" y="83" text-anchor="middle" font-size="9" font-family="serif" font-weight="bold" fill="${p}">守</text>
+            </svg>
+          `;
       }
     }
 
-    // =========================================================
-    // 3. 精緻日式向量 SVG 插畫生成器
-    // =========================================================
-    function renderVisual(item, imgClass = "w-full h-full object-cover") {
-      if (item.customPhoto) {
-        return `<img src="${item.customPhoto}" alt="${item.name}" class="${imgClass}" />`;
-      }
+    // ==========================================
+    // 6. 渲染地區、17寺社標籤與地點列（僅顯示名稱與地點）
+    // ==========================================
+    function renderRegionFilters() {
+      const osakaCount = state.shrines.filter(s => s.region === '大阪').length;
+      const kyotoCount = state.shrines.filter(s => s.region === '京都').length;
+      const hyogoCount = state.shrines.filter(s => s.region === '兵庫').length;
 
-      const svgMap = {
-        gokaku: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-gradient-to-br from-rose-50 via-stone-50 to-amber-50">
-            <rect x="85" y="18" width="110" height="164" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
-            <rect x="85" y="164" width="110" height="18" rx="4" fill="#C83C4D"/>
-            <rect x="98" y="34" width="26" height="72" rx="3" fill="#B91C1C" stroke="#D4AF37" stroke-width="1.5"/>
-            <text x="111" y="66" fill="#FEF08A" font-size="11" font-family="serif" text-anchor="middle" writing-mode="tb">合格御守</text>
-            <path d="M82 86 Q140 106 198 76" stroke="#D4AF37" stroke-width="4" fill="none"/>
-            <path d="M82 93 Q140 113 198 83" stroke="#C83C4D" stroke-width="4" fill="none"/>
-            <text x="156" y="54" fill="#1C1917" font-size="15" font-weight="bold" font-family="serif" writing-mode="tb">合格之御守</text>
-          </svg>`,
-        mirror: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-gradient-to-b from-sky-100/80 via-pink-50 to-rose-100/70">
-            <path d="M140 14 L140 62" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-            <g transform="translate(140, 112)" fill="#F472B6" stroke="#DB2777" stroke-width="2">
-              <circle cx="0" cy="-26" r="22"/>
-              <circle cx="25" cy="-8" r="22"/>
-              <circle cx="15" cy="21" r="22"/>
-              <circle cx="-15" cy="21" r="22"/>
-              <circle cx="-25" cy="-8" r="22"/>
-              <circle cx="0" cy="0" r="20" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="2"/>
-              <circle cx="0" cy="0" r="3" fill="#C83C4D"/>
-              <circle cx="0" cy="-8" r="3.5" fill="#C83C4D"/>
-              <circle cx="7.6" cy="-2.5" r="3.5" fill="#C83C4D"/>
-              <circle cx="4.7" cy="6.5" r="3.5" fill="#C83C4D"/>
-              <circle cx="-4.7" cy="6.5" r="3.5" fill="#C83C4D"/>
-              <circle cx="-7.6" cy="-2.5" r="3.5" fill="#C83C4D"/>
-            </g>
-            <text x="140" y="182" fill="#9D174D" font-size="12" font-weight="bold" font-family="serif" text-anchor="middle">神鏡守・透光浮現梅鉢紋</text>
-          </svg>`,
-        sakimamori: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-gradient-to-tr from-pink-50 to-stone-100">
-            <path d="M140 16 L140 56" stroke="#F9A8D4" stroke-width="5"/>
-            <path d="M110 64 L170 64 L180 154 Q140 168 100 154 Z" fill="#FFF1F2" stroke="#FBCFE8" stroke-width="2"/>
-            <circle cx="130" cy="76" r="9" fill="none" stroke="#F472B6" stroke-width="3.5"/>
-            <circle cx="150" cy="76" r="9" fill="none" stroke="#F472B6" stroke-width="3.5"/>
-            <text x="140" y="108" fill="#B8860B" font-size="16" font-weight="bold" font-family="serif" writing-mode="tb">咲守</text>
-            <circle cx="115" cy="122" r="10" fill="#F9A8D4" opacity="0.55"/>
-            <circle cx="165" cy="130" r="10" fill="#F9A8D4" opacity="0.55"/>
-          </svg>`,
-        wishwood: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-gradient-to-br from-amber-100/80 to-orange-50">
-            <g transform="translate(100, 74)">
-              <circle cx="0" cy="0" r="34" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-              <circle cx="0" cy="0" r="25" fill="none" stroke="#1E3A8A" stroke-width="3"/>
-              <text x="0" y="6" fill="#1E3A8A" font-size="20" font-weight="bold" font-family="serif" text-anchor="middle">願</text>
-            </g>
-            <g transform="translate(178, 70)">
-              <circle cx="0" cy="0" r="34" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-              <circle cx="0" cy="0" r="25" fill="none" stroke="#991B1B" stroke-width="3"/>
-              <text x="0" y="6" fill="#991B1B" font-size="20" font-weight="bold" font-family="serif" text-anchor="middle">願</text>
-            </g>
-            <g transform="translate(140, 128)">
-              <circle cx="0" cy="0" r="36" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
-              <circle cx="0" cy="0" r="27" fill="none" stroke="#B45309" stroke-width="3"/>
-              <text x="0" y="6" fill="#B45309" font-size="22" font-weight="bold" font-family="serif" text-anchor="middle">願</text>
-            </g>
-          </svg>`,
-        uso: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-gradient-to-b from-lime-50 to-amber-50">
-            <path d="M140 14 L140 70" stroke="#78350F" stroke-width="3.5"/>
-            <circle cx="140" cy="116" r="38" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
-            <path d="M104 106 Q140 73 176 106 Q140 94 104 106 Z" fill="#1E293B"/>
-            <ellipse cx="140" cy="116" rx="18" ry="15" fill="#DC2626"/>
-            <circle cx="127" cy="94" r="3.5" fill="#FFFFFF"/>
-            <circle cx="127" cy="94" r="1.5" fill="#000000"/>
-            <circle cx="153" cy="94" r="3.5" fill="#FFFFFF"/>
-            <circle cx="153" cy="94" r="1.5" fill="#000000"/>
-            <text x="140" y="178" fill="#3F6212" font-size="12" font-weight="bold" font-family="serif" text-anchor="middle">開運招福・鷽替御守</text>
-          </svg>`,
-        health: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-gradient-to-br from-stone-100 to-rose-50">
-            <path d="M140 16 L140 56" stroke="#C83C4D" stroke-width="5"/>
-            <path d="M108 64 L172 64 L180 148 Q140 164 100 148 Z" fill="#1C1917" stroke="#D4AF37" stroke-width="2"/>
-            <circle cx="120" cy="115" r="12" fill="#D4AF37" opacity="0.4"/>
-            <circle cx="160" cy="130" r="10" fill="#F87171" opacity="0.5"/>
-            <circle cx="130" cy="74" r="9" fill="none" stroke="#C83C4D" stroke-width="3.5"/>
-            <circle cx="150" cy="74" r="9" fill="none" stroke="#C83C4D" stroke-width="3.5"/>
-            <rect x="128" y="96" width="24" height="42" rx="2" fill="#292524" stroke="#D4AF37" stroke-width="1"/>
-            <text x="140" y="106" fill="#FDE68A" font-size="12" font-family="serif" writing-mode="tb">御守</text>
-          </svg>`,
-        enmusubi: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-gradient-to-tr from-indigo-50 to-rose-50">
-            <circle cx="112" cy="56" r="13" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
-            <circle cx="134" cy="56" r="16" fill="none" stroke="#D97706" stroke-width="3"/>
-            <path d="M115 74 L175 60 L185 86 L125 96 Z" fill="#1E1B4B" stroke="#93C5FD" stroke-width="1.5"/>
-            <rect x="112" y="82" width="60" height="24" rx="4" fill="#312E81" stroke="#F472B6" stroke-width="1.5"/>
-            <path d="M124 106 L162 106 L168 168 L120 168 Z" fill="#1E1B4B"/>
-            <text x="162" y="82" fill="#93C5FD" font-size="13" font-weight="bold" font-family="serif">縁</text>
-          </svg>`,
-        goshuincho: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-rose-800">
-            <rect x="48" y="20" width="90" height="160" fill="#FFFFFF" rx="2"/>
-            <rect x="142" y="20" width="90" height="160" fill="#FFFFFF" rx="2"/>
-            <path d="M64 142 L122 142 L115 96 L71 96 Z" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="3,2"/>
-            <circle cx="187" cy="64" r="24" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,3"/>
-            <circle cx="187" cy="64" r="14" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="2,2"/>
-            <text x="187" y="108" fill="#B45309" font-size="13" font-weight="bold" font-family="serif" writing-mode="tb">大阪天満宮</text>
-          </svg>`,
-        newyear: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-stone-200">
-            <rect x="50" y="20" width="88" height="160" rx="18" fill="#FAF6F0" stroke="#D6D3D1" stroke-width="2"/>
-            <rect x="142" y="20" width="88" height="160" fill="#FEF9C3" stroke="#D4AF37" stroke-width="2"/>
-            <text x="94" y="64" fill="#1C1917" font-size="16" font-weight="bold" font-family="serif" writing-mode="tb">大阪天満宮</text>
-            <text x="186" y="64" fill="#1C1917" font-size="16" font-weight="bold" font-family="serif" writing-mode="tb">大阪天満宮</text>
-            <text x="212" y="44" fill="#B45309" font-size="12" font-weight="bold" font-family="serif" writing-mode="tb">慶春</text>
-            <circle cx="162" cy="44" r="10" fill="#D4AF37"/>
-          </svg>`,
-        tenjinmatsuri: `
-          <svg viewBox="0 0 280 200" class="w-full h-full bg-sky-50">
-            <rect x="34" y="30" width="64" height="140" rx="2" fill="#DBEAFE" stroke="#93C5FD"/>
-            <rect x="108" y="30" width="64" height="140" rx="2" fill="#FEF08A" stroke="#FDE047"/>
-            <rect x="182" y="30" width="64" height="140" rx="2" fill="#E0F2FE" stroke="#7DD3FC"/>
-            <text x="66" y="62" fill="#1E293B" font-size="13" font-weight="bold" font-family="serif" writing-mode="tb">大阪天満宮</text>
-            <text x="140" y="62" fill="#1E293B" font-size="13" font-weight="bold" font-family="serif" writing-mode="tb">大阪天満宮</text>
-            <text x="214" y="62" fill="#1E293B" font-size="13" font-weight="bold" font-family="serif" writing-mode="tb">大阪天満宮</text>
-          </svg>`
-      };
+      const regions = [
+        { id: 'all', label: '全部地區' },
+        { id: '大阪', label: `大阪 (${osakaCount})` },
+        { id: '京都', label: `京都 (${kyotoCount})` },
+        { id: '兵庫', label: `兵庫 (${hyogoCount})` }
+      ];
 
-      return svgMap[item.svgType] || svgMap.gokaku;
-    }
-
-    // =========================================================
-    // 4. 畫面渲染邏輯
-    // =========================================================
-    function renderFilterBar() {
-      const bar = document.getElementById('filterBar');
-      bar.innerHTML = CATEGORIES.map(cat => {
-        const isActive = activeCategory === cat;
+      const container = document.getElementById('regionFilters');
+      container.innerHTML = regions.map(reg => {
+        const isActive = state.selectedRegion === reg.id;
         return `
-          <button onclick="selectCategory('${cat}')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          <button
+            type="button"
+            onclick="selectRegion('${reg.id}')"
+            class="shrink-0 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer border ${
               isActive
-                ? 'bg-stone-900 text-white shadow-sm'
-                : 'bg-white text-stone-600 border border-stone-200 hover:border-stone-400 hover:text-stone-900'
-            }">
-            ${cat}
+                ? 'bg-sumi text-goldLight border-gold shadow-2xs'
+                : 'bg-washi hover:bg-washiDark text-stone-700 border-stone-200'
+            }"
+          >
+            ${reg.label}
           </button>
         `;
       }).join('');
     }
 
+    function selectRegion(regionId) {
+      state.selectedRegion = regionId;
+      if (state.selectedShrine !== 'all') {
+        const currentShrineObj = state.shrines.find(s => s.id === state.selectedShrine);
+        if (currentShrineObj && regionId !== 'all' && currentShrineObj.region !== regionId) {
+          state.selectedShrine = 'all';
+        }
+      }
+      renderRegionFilters();
+      renderShrineTabs();
+      renderCatalog();
+    }
+
+    function toggleShrineTabsLayout() {
+      state.shrineTabsExpanded = !state.shrineTabsExpanded;
+      const container = document.getElementById('shrineTabs');
+      const textEl = document.getElementById('toggleShrineWrapText');
+      const iconEl = document.getElementById('toggleShrineWrapIcon');
+
+      if (state.shrineTabsExpanded) {
+        container.classList.remove('overflow-x-auto', 'no-scrollbar');
+        container.classList.add('flex-wrap');
+        textEl.textContent = '收合';
+        iconEl.classList.add('rotate-180');
+      } else {
+        container.classList.add('overflow-x-auto', 'no-scrollbar');
+        container.classList.remove('flex-wrap');
+        textEl.textContent = '展開全部一覽';
+        iconEl.classList.remove('rotate-180');
+      }
+    }
+
+    function renderShrineTabs() {
+      const container = document.getElementById('shrineTabs');
+      const visibleShrines = state.shrines.filter(s => state.selectedRegion === 'all' || s.region === state.selectedRegion);
+      const visibleShrineIds = new Set(visibleShrines.map(s => s.id));
+      const regionItemCount = state.items.filter(i => visibleShrineIds.has(i.shrineId)).length;
+
+      document.getElementById('totalShrineCountLabel').textContent = `收錄 ${state.shrines.length} 間神社・寺廟`;
+
+      const allTabActive = state.selectedShrine === 'all';
+      let html = `
+        <button
+          type="button"
+          onclick="selectShrine('all')"
+          class="shrink-0 px-3.5 py-2 rounded-xl font-serif text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
+            allTabActive
+              ? 'bg-sumi text-goldLight border-gold shadow-sm'
+              : 'bg-washi hover:bg-washiDark text-sumi border-stone-200'
+          }"
+        >
+          <span>${state.selectedRegion === 'all' ? `全部 ${state.shrines.length} 寺社` : `${state.selectedRegion}全部`}</span>
+          <span class="text-[11px] px-1.5 py-0.2 rounded-full ${allTabActive ? 'bg-gold/25 text-goldLight' : 'bg-stone-200 text-stone-600'}">${regionItemCount}</span>
+        </button>
+      `;
+
+      visibleShrines.forEach(shrine => {
+        const isActive = state.selectedShrine === shrine.id;
+        const itemCount = state.items.filter(i => i.shrineId === shrine.id).length;
+        html += `
+          <button
+            type="button"
+            onclick="selectShrine('${shrine.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-xl font-serif text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
+              isActive
+                ? `${shrine.badgeBg} text-white border-gold shadow-sm`
+                : 'bg-washi hover:bg-washiDark text-sumi border-stone-200'
+            }"
+          >
+            <span class="w-2 h-2 rounded-full border border-white/60 ${isActive ? 'bg-goldLight' : shrine.badgeBg}"></span>
+            <span>${shrine.name}</span>
+            <span class="text-[11px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-black/25 text-white' : 'bg-stone-200 text-stone-600'}">${itemCount}</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+      renderShrineLocationBar();
+    }
+
+    function renderShrineLocationBar() {
+      const bar = document.getElementById('shrineLocationBar');
+      if (state.selectedShrine === 'all') {
+        bar.innerHTML = `
+          <div class="flex items-center gap-1.5 text-stone-700 font-medium">
+            <svg class="w-4 h-4 text-vermilion shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>地點：關西地區（大阪・京都・兵庫共 ${state.shrines.length} 處）</span>
+          </div>
+          <button type="button" onclick="openAddItemModal()" class="shrink-0 px-3 py-1 rounded-lg bg-washiDark hover:bg-gold/25 border border-gold/50 text-vermilion text-xs font-bold transition cursor-pointer">
+            ＋ 新增商品
+          </button>
+        `;
+        return;
+      }
+
+      const shrine = state.shrines.find(s => s.id === state.selectedShrine);
+      if (!shrine) return;
+
+      bar.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-serif font-bold text-base text-sumi">${shrine.name}</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-washiDark border border-gold/40 text-xs font-bold text-stone-700">
+            <svg class="w-3.5 h-3.5 text-vermilion" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            地點：${shrine.location}
+          </span>
+        </div>
+
+        <button type="button" onclick="openAddItemModal('${shrine.id}')" class="shrink-0 px-3 py-1 rounded-lg bg-vermilion/10 hover:bg-vermilion text-vermilion hover:text-white border border-vermilion/30 text-xs font-bold transition cursor-pointer">
+          ＋ 新增至此寺社
+        </button>
+      `;
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.id}')"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer border ${
+              isActive
+                ? 'bg-vermilion text-white border-vermilion shadow-2xs'
+                : 'bg-white/95 hover:bg-washiDark text-stone-700 border-gold/35'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectShrine(shrineId) {
+      state.selectedShrine = shrineId;
+      renderShrineTabs();
+      renderCatalog();
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategoryFilters();
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      state.selectedRegion = 'all';
+      state.selectedShrine = 'all';
+      state.selectedCategory = 'all';
+      clearSearch();
+      renderRegionFilters();
+      renderShrineTabs();
+      renderCategoryFilters();
+      renderCatalog();
+    }
+
+    // ==========================================
+    // 7. 渲染授與品商品卡片（僅顯示寺社名稱、地點、授與品名稱、日幣與台幣價格）
+    // ==========================================
     function renderCatalog() {
       const grid = document.getElementById('catalogGrid');
-      const filtered = activeCategory === '全部 (10)'
-        ? items
-        : items.filter(item => item.category === activeCategory);
+      const emptyState = document.getElementById('emptyState');
+
+      const allowedShrineIds = new Set(
+        state.shrines
+          .filter(s => state.selectedRegion === 'all' || s.region === state.selectedRegion)
+          .map(s => s.id)
+      );
+
+      const filtered = state.items.filter(item => {
+        if (!allowedShrineIds.has(item.shrineId)) return false;
+        const matchShrine = state.selectedShrine === 'all' || item.shrineId === state.selectedShrine;
+        const matchCat = state.selectedCategory === 'all' || item.category === state.selectedCategory;
+        const q = state.searchQuery.toLowerCase();
+        const shrine = state.shrines.find(s => s.id === item.shrineId);
+        const matchQuery = !q ||
+          item.name.toLowerCase().includes(q) ||
+          (shrine && (shrine.name.toLowerCase().includes(q) || shrine.location.toLowerCase().includes(q)));
+
+        return matchShrine && matchCat && matchQuery;
+      });
+
+      document.getElementById('filteredResultCount').textContent = `共 ${filtered.length} 項授與品`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
 
       grid.innerHTML = filtered.map(item => {
-        const qty = quantities[item.id] || 0;
-        const twdVal = Math.round(item.price * exchangeRate);
+        const shrine = state.shrines.find(s => s.id === item.shrineId) || state.shrines[0];
+        const qty = state.cardQuantities[item.id] || 1;
+        const inCartQty = state.cart[item.id] || 0;
 
         return `
-          <article onclick="openDetailModal(${item.id})"
-            class="catalog-card cursor-pointer bg-white rounded-2xl border ${qty > 0 ? 'border-plumRed ring-2 ring-plumRed/15' : 'border-stone-200/90'} overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between group">
-            <div>
-              <!-- 頂部圖片展示區 -->
-              <div class="relative h-52 bg-stone-100 border-b border-stone-100 overflow-hidden">
-                ${renderVisual(item)}
+          <article class="group bg-white rounded-2xl border border-gold/40 shadow-washi hover:shadow-cardHover transition-all duration-200 flex flex-col justify-between overflow-hidden">
+            <div class="h-1.5 w-full ${shrine.badgeBg}"></div>
 
-                <!-- 左上角分類標籤 -->
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-sm text-stone-800 text-xs font-bold shadow-sm border border-stone-200/60">
-                  ${item.category}
-                </span>
-
-                <!-- 右上角醒目價格徽章 (點擊可修改價格) -->
-                <button onclick="openPriceModal(event, ${item.id})" title="點擊修改價格"
-                  class="absolute top-3 right-3 bg-stone-900/90 hover:bg-plumRed text-white px-3 py-1.5 rounded-xl shadow-md text-right transition">
-                  <span class="block text-sm sm:text-base font-bold leading-none">¥${item.price.toLocaleString()}</span>
-                  <span class="block text-[11px] text-amber-300 mt-0.5">約 NT$${twdVal}</span>
-                </button>
-
-                <!-- 左下角「換實拍圖」按鈕 -->
-                <button onclick="triggerPhotoUpload(event, ${item.id})"
-                  class="absolute bottom-2.5 left-3 bg-white/95 hover:bg-stone-900 hover:text-white text-stone-700 text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-sm border border-stone-200/80 transition flex items-center gap-1">
-                  <span>📷 換實拍圖</span>
-                </button>
-
-                ${item.customPhoto ? `
-                  <span class="absolute bottom-2.5 right-3 bg-emerald-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
-                    已套用實拍圖
+            <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+              <!-- 上半部：寺社名稱＋地點、已選標記 -->
+              <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold ${shrine.badgeBg} text-white">
+                    ${shrine.name}
                   </span>
-                ` : ''}
+                  <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-washiDark text-stone-700 text-[11px] font-medium">
+                    <svg class="w-3 h-3 text-vermilion shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                    ${shrine.location}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-1">
+                  ${inCartQty > 0 ? `
+                    <span class="px-2 py-0.5 rounded-full bg-vermilion/10 border border-vermilion/30 text-vermilion text-[11px] font-bold">
+                      已選 ${inCartQty}
+                    </span>
+                  ` : ''}
+
+                  ${item.isCustom ? `
+                    <button
+                      type="button"
+                      onclick="deleteCustomItem('${item.id}')"
+                      class="p-1 rounded-lg text-stone-400 hover:text-vermilion hover:bg-red-50 transition cursor-pointer"
+                      title="刪除自訂商品"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                  ` : ''}
+                </div>
               </div>
 
-              <!-- 中間文字資訊區 -->
-              <div class="p-4 sm:p-5">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="font-serif font-bold text-lg text-stone-900 group-hover:text-plumRed transition leading-snug">
-                      ${item.name}
-                    </h3>
-                    <p class="text-xs text-stone-400 mt-0.5">${item.jpName}</p>
+              <!-- 中段：和風分類圖示＋授與品名稱＋日幣／台幣價格 -->
+              <div class="flex items-center gap-3">
+                <div class="w-15 h-15 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-washi to-washiDark border border-gold/30 flex items-center justify-center shrink-0 overflow-hidden">
+                  ${renderItemVisual(item, 'w-11 h-11 sm:w-12 sm:h-12')}
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-serif text-sm sm:text-base font-bold text-sumi leading-snug">
+                    ${item.name}
+                  </h3>
+                  <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
+                    <span class="font-serif text-lg sm:text-xl font-bold text-vermilion">¥${item.price.toLocaleString()}</span>
+                    <span class="text-xs font-bold text-amber-950 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/80">
+                      ${formatTwd(item.price)}
+                    </span>
                   </div>
-                  <span class="text-xs font-bold text-plumRed shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform">
-                    由來 →
-                  </span>
                 </div>
-
-                <div class="mt-3 px-2.5 py-1.5 rounded-lg bg-stone-50 border border-stone-100 text-xs font-bold text-stone-700">
-                  ✨ ${item.blessing}
-                </div>
-
-                <p class="text-xs text-stone-500 mt-2.5 line-clamp-2 leading-relaxed">
-                  ${item.origin}
-                </p>
               </div>
-            </div>
 
-            <!-- 底部數量加減與備註列 -->
-            <div onclick="event.stopPropagation()" class="px-4 sm:px-5 py-3 bg-stone-50/80 border-t border-stone-100 flex items-center justify-between gap-2">
-              <span class="text-[11px] text-stone-400 truncate">${item.priceNote}</span>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="changeQuantity(${item.id}, -1)" aria-label="減少數量"
-                  class="w-7 h-7 rounded-lg bg-white border border-stone-300 text-stone-700 font-bold hover:bg-stone-100 flex items-center justify-center transition active:scale-90">
-                  −
-                </button>
-                <span class="w-7 text-center text-sm font-bold text-stone-900">${qty}</span>
-                <button onclick="changeQuantity(${item.id}, 1)" aria-label="增加數量"
-                  class="w-7 h-7 rounded-lg bg-stone-900 text-white font-bold hover:bg-plumRed flex items-center justify-center transition active:scale-90">
-                  +
+              <!-- 底部：數量調整＋加入購物車 -->
+              <div class="pt-2.5 border-t border-stone-100 flex items-center gap-2">
+                <div class="inline-flex items-center rounded-xl border border-stone-300 bg-washi overflow-hidden shrink-0">
+                  <button
+                    type="button"
+                    onclick="updateCardQty('${item.id}', -1)"
+                    class="w-8 h-8 flex items-center justify-center text-stone-700 hover:bg-washiDark hover:text-vermilion font-bold transition cursor-pointer"
+                    aria-label="減少數量"
+                  >−</button>
+                  <span id="card-qty-${item.id}" class="w-7 text-center text-sm font-bold text-sumi select-none">${qty}</span>
+                  <button
+                    type="button"
+                    onclick="updateCardQty('${item.id}', 1)"
+                    class="w-8 h-8 flex items-center justify-center text-stone-700 hover:bg-washiDark hover:text-vermilion font-bold transition cursor-pointer"
+                    aria-label="增加數量"
+                  >+</button>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="addToCart('${item.id}')"
+                  class="flex-1 h-8 px-3 rounded-xl bg-vermilion hover:bg-vermilionDark active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-2xs transition flex items-center justify-center gap-1 cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5 text-goldLight shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                  <span>加入清單</span>
                 </button>
               </div>
             </div>
@@ -790,299 +1326,636 @@
       }).join('');
     }
 
-    function updateSummary() {
-      let totalCount = 0;
-      let totalJPY = 0;
+    function updateCardQty(itemId, delta) {
+      const current = state.cardQuantities[itemId] || 1;
+      const next = Math.max(1, Math.min(99, current + delta));
+      state.cardQuantities[itemId] = next;
+      const el = document.getElementById(`card-qty-${itemId}`);
+      if (el) el.textContent = next;
+    }
 
-      items.forEach(item => {
-        const q = quantities[item.id] || 0;
-        totalCount += q;
-        totalJPY += item.price * q;
+    // ==========================================
+    // 8. 跨寺社統一購物車與雙幣結算
+    // ==========================================
+    function addToCart(itemId) {
+      const qtyToAdd = state.cardQuantities[itemId] || 1;
+      state.cart[itemId] = (state.cart[itemId] || 0) + qtyToAdd;
+      state.cardQuantities[itemId] = 1;
+
+      saveCart();
+      renderCatalog();
+      renderCart();
+
+      const item = state.items.find(i => i.id === itemId);
+      const shrine = state.shrines.find(s => s.id === item.shrineId);
+      showToast(`已加入【${shrine ? shrine.name : ''}】${item.name} × ${qtyToAdd}`);
+    }
+
+    function updateCartItemQty(itemId, delta) {
+      const current = state.cart[itemId] || 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete state.cart[itemId];
+      } else {
+        state.cart[itemId] = Math.min(99, next);
+      }
+      saveCart();
+      renderCatalog();
+      renderCart();
+    }
+
+    function removeCartItem(itemId) {
+      delete state.cart[itemId];
+      saveCart();
+      renderCatalog();
+      renderCart();
+    }
+
+    function clearCart() {
+      if (Object.keys(state.cart).length === 0) return;
+      state.cart = {};
+      saveCart();
+      renderCatalog();
+      renderCart();
+      showToast('已清空購物車');
+    }
+
+    function renderCart() {
+      const groupedByShrine = [];
+      let totalItemsCount = 0;
+      let grandTotalJpy = 0;
+
+      state.shrines.forEach(shrine => {
+        const shrineItems = [];
+        let shrineSubtotalJpy = 0;
+
+        state.items.filter(i => i.shrineId === shrine.id).forEach(item => {
+          const qty = state.cart[item.id] || 0;
+          if (qty > 0) {
+            const lineTotal = item.price * qty;
+            shrineItems.push({ ...item, qty, lineTotal });
+            shrineSubtotalJpy += lineTotal;
+            totalItemsCount += qty;
+            grandTotalJpy += lineTotal;
+          }
+        });
+
+        if (shrineItems.length > 0) {
+          groupedByShrine.push({
+            shrine,
+            items: shrineItems,
+            subtotalJpy: shrineSubtotalJpy
+          });
+        }
       });
 
-      const totalTWD = Math.round(totalJPY * exchangeRate);
+      const activeShrinesCount = groupedByShrine.length;
+      const grandTotalTwd = calcTwd(grandTotalJpy);
 
-      document.getElementById('summaryCount').textContent = totalCount;
-      document.getElementById('summaryJPY').textContent = `¥${totalJPY.toLocaleString()}`;
-      document.getElementById('summaryTWD').textContent = `NT$${totalTWD.toLocaleString()}`;
+      const cartInnerHtml = `
+        <!-- 購物車標題列 -->
+        <div class="bg-gradient-to-r from-[#1F1D1A] to-[#362E28] text-white px-4 py-3.5 border-b-2 border-gold flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-vermilion border border-gold flex items-center justify-center text-goldLight font-serif font-bold text-sm">帳</span>
+            <div>
+              <h2 class="font-serif text-sm sm:text-base font-bold tracking-wide text-white">購物車清單</h2>
+              <p class="text-[11px] text-goldLight/90">${activeShrinesCount} 間寺社・共 ${totalItemsCount} 件</p>
+            </div>
+          </div>
 
-      const resetBtn = document.getElementById('resetBtn');
-      const floatingBar = document.getElementById('floatingBar');
+          <div class="flex items-center gap-1.5">
+            ${totalItemsCount > 0 ? `
+              <button type="button" onclick="clearCart()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-vermilion text-xs text-stone-200 hover:text-white transition cursor-pointer">
+                清空購物車
+              </button>
+            ` : ''}
+            <button type="button" onclick="closeMobileCart()" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-stone-200 hover:text-white cursor-pointer" aria-label="關閉">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
 
-      if (totalCount > 0) {
-        resetBtn.classList.remove('hidden');
-        floatingBar.classList.remove('hidden');
-        floatingBar.classList.add('flex');
-        document.getElementById('floatCount').textContent = totalCount;
-        document.getElementById('floatJPY').textContent = `¥${totalJPY.toLocaleString()}`;
-        document.getElementById('floatTWD').textContent = `約 NT$${totalTWD.toLocaleString()}`;
-      } else {
-        resetBtn.classList.add('hidden');
-        floatingBar.classList.add('hidden');
-        floatingBar.classList.remove('flex');
-      }
+        <!-- 依寺社與地點分組之明細區 -->
+        <div class="flex-1 overflow-y-auto cart-scroll p-3.5 space-y-3 bg-washi/60">
+          ${groupedByShrine.length === 0 ? `
+            <div class="py-10 text-center">
+              <p class="font-serif font-bold text-sumi">尚未加入任何授與品</p>
+              <p class="text-xs text-stone-500 mt-1">點選左側商品「加入清單」即可自動計算總金額</p>
+            </div>
+          ` : groupedByShrine.map(group => `
+            <div class="bg-white rounded-xl border border-gold/40 shadow-2xs overflow-hidden">
+              <!-- 寺社名稱與地點＋小計 -->
+              <div class="px-3 py-2 bg-washiDark/90 border-b border-stone-200/80 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full shrink-0 ${group.shrine.badgeBg}"></span>
+                    <span class="font-serif font-bold text-xs sm:text-sm text-sumi truncate">${group.shrine.name}</span>
+                  </div>
+                  <div class="text-[10px] text-stone-600 pl-3.5">${group.shrine.location}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-serif font-bold text-vermilion">¥${group.subtotalJpy.toLocaleString()}</div>
+                  <div class="text-[10px] text-stone-600 font-medium">${formatTwd(group.subtotalJpy)}</div>
+                </div>
+              </div>
+
+              <!-- 該寺社內品項 -->
+              <ul class="divide-y divide-stone-100">
+                ${group.items.map(item => `
+                  <li class="p-2.5 flex items-center justify-between gap-2 hover:bg-washi/40 transition">
+                    <div class="min-w-0 flex-1">
+                      <p class="text-xs font-bold text-sumi leading-snug">${item.name}</p>
+                      <p class="text-[11px] text-stone-500">¥${item.price.toLocaleString()} (${formatTwd(item.price)})</p>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <div class="inline-flex items-center rounded-lg border border-stone-200 bg-washi text-xs">
+                        <button type="button" onclick="updateCartItemQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center hover:text-vermilion font-bold cursor-pointer">−</button>
+                        <span class="w-5 text-center font-bold text-sumi">${item.qty}</span>
+                        <button type="button" onclick="updateCartItemQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center hover:text-vermilion font-bold cursor-pointer">+</button>
+                      </div>
+
+                      <div class="w-20 text-right">
+                        <div class="font-serif text-xs font-bold text-sumi">¥${item.lineTotal.toLocaleString()}</div>
+                        <div class="text-[10px] text-stone-500">${formatTwd(item.lineTotal)}</div>
+                      </div>
+
+                      <button type="button" onclick="removeCartItem('${item.id}')" class="text-stone-400 hover:text-vermilion p-1 cursor-pointer" title="移除">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                      </button>
+                    </div>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- 底部總金額結算區 -->
+        <div class="bg-white border-t-2 border-gold/45 p-4 space-y-3 shrink-0">
+          <div class="flex items-center justify-between text-xs bg-washi px-3 py-1.5 rounded-lg border border-gold/25">
+            <span class="text-stone-600">匯率</span>
+            <span class="font-bold text-sumi">1 JPY = ${state.twdRate} TWD</span>
+          </div>
+
+          <div class="flex items-end justify-between">
+            <div>
+              <div class="text-xs text-stone-500">總件數：${totalItemsCount} 件</div>
+              <div class="text-xs font-bold text-amber-950 mt-0.5">總台幣（TWD）</div>
+            </div>
+            <div class="text-right">
+              <div class="font-serif text-2xl font-black text-vermilion tracking-tight">
+                ¥${grandTotalJpy.toLocaleString()}
+              </div>
+              <div class="text-base font-black text-sumi">
+                NT$ ${grandTotalTwd.toLocaleString()}
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="copyCartSummary()"
+            ${totalItemsCount === 0 ? 'disabled' : ''}
+            class="w-full py-2.5 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-2xs ${
+              totalItemsCount === 0
+                ? 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                : 'bg-[#1F1D1A] hover:bg-sumi text-goldLight border border-gold cursor-pointer active:scale-[0.99]'
+            }"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+            <span>複製純淨採買清單</span>
+          </button>
+        </div>
+      `;
+
+      document.getElementById('desktopCartContainer').innerHTML = cartInnerHtml;
+      document.getElementById('mobileCartContainer').innerHTML = cartInnerHtml;
+
+      document.getElementById('mobileBadgeCount').textContent = totalItemsCount;
+      document.getElementById('mobileShrineCountTag').textContent = `${activeShrinesCount} 社`;
+      document.getElementById('mobileTotalJpy').textContent = `¥${grandTotalJpy.toLocaleString()}`;
+      document.getElementById('mobileTotalTwd').textContent = `NT$ ${grandTotalTwd.toLocaleString()}`;
     }
 
-    // =========================================================
-    // 5. 互動操作函式
-    // =========================================================
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderFilterBar();
-      renderCatalog();
-    }
+    // ==========================================
+    // 9. 複製純淨採買清單明細（僅寺社＋地點、品名、價格）
+    // ==========================================
+    function copyCartSummary() {
+      const lines = ['【關西17寺社御守・授與品採買清單】', ''];
+      let grandTotalJpy = 0;
+      let totalCount = 0;
 
-    function updateRate(val) {
-      const parsed = parseFloat(val);
-      if (!isNaN(parsed) && parsed > 0) {
-        exchangeRate = parsed;
-        document.getElementById('headerRateInput').value = parsed;
-        document.getElementById('mobileRateInput').value = parsed;
-        renderCatalog();
-        updateSummary();
-      }
-    }
-
-    function changeQuantity(id, delta) {
-      const next = (quantities[id] || 0) + delta;
-      quantities[id] = Math.max(0, next);
-      renderCatalog();
-      updateSummary();
-    }
-
-    function resetAllQuantities() {
-      items.forEach(item => quantities[item.id] = 0);
-      renderCatalog();
-      updateSummary();
-      showToast('已清空所有勾選數量');
-    }
-
-    // 一鍵複製已選清單（使用相容性最高的 document.execCommand('copy')）
-    function copySelectedList() {
-      const selectedItems = items.filter(item => (quantities[item.id] || 0) > 0);
-      let textToCopy = '';
-
-      if (selectedItems.length === 0) {
-        // 若尚未勾選任何項目，預設複製「Top 5 必收推薦清單」方便分享
-        textToCopy = [
-          '⛩️ 大阪天滿宮｜參拜必收推薦清單',
-          '------------------------------',
-          '1. 神鏡守 ¥1,000（透光浮現梅鉢紋・話題新款）',
-          '2. 梅香る 咲き守 ¥1,000（梅花香氣開運御守）',
-          '3. 合格之御守 ¥1,000（學業合格・考照衝刺）',
-          '4. 天神祭 剪紙御朱印帳 ¥2,000（雷射剪紙特別版）',
-          '5. 慶春・丙午年 新春限定御朱印 ¥1,000',
-          '------------------------------',
-          '💡 授與所時間：09:00–17:00（僅收日圓現金）'
-        ].join('\n');
-      } else {
-        let totalJPY = 0;
-        const lines = selectedItems.map((item, idx) => {
-          const q = quantities[item.id];
-          const sub = item.price * q;
-          totalJPY += sub;
-          return `${idx + 1}. ${item.name} × ${q} = ¥${sub.toLocaleString()}`;
+      state.shrines.forEach(shrine => {
+        const shrineItems = [];
+        let subJpy = 0;
+        state.items.filter(i => i.shrineId === shrine.id).forEach(item => {
+          const qty = state.cart[item.id] || 0;
+          if (qty > 0) {
+            const lineTotal = item.price * qty;
+            shrineItems.push(`・${item.name} × ${qty} ＝ ¥${lineTotal.toLocaleString()}（${formatTwd(lineTotal)}）`);
+            subJpy += lineTotal;
+            totalCount += qty;
+            grandTotalJpy += lineTotal;
+          }
         });
-        const totalTWD = Math.round(totalJPY * exchangeRate);
-        textToCopy = [
-          '⛩️ 大阪天滿宮｜御守・御朱印 收藏清單',
-          '------------------------------',
-          ...lines,
-          '------------------------------',
-          `總計：¥${totalJPY.toLocaleString()}（約 NT$${totalTWD.toLocaleString()}，匯率 ${exchangeRate}）`
-        ].join('\n');
-      }
+
+        if (shrineItems.length > 0) {
+          lines.push(`■ ${shrine.name}（${shrine.location}）｜小計：¥${subJpy.toLocaleString()}（${formatTwd(subJpy)}）`);
+          lines.push(...shrineItems);
+          lines.push('');
+        }
+      });
+
+      if (totalCount === 0) return;
+
+      lines.push('------------------------');
+      lines.push(`總件數：${totalCount} 件`);
+      lines.push(`日幣總計：¥${grandTotalJpy.toLocaleString()}`);
+      lines.push(`台幣總計：NT$ ${calcTwd(grandTotalJpy).toLocaleString()}（匯率 ${state.twdRate}）`);
 
       const textarea = document.createElement('textarea');
-      textarea.value = textToCopy;
+      textarea.value = lines.join('\n');
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
+
       try {
         document.execCommand('copy');
-        showToast(selectedItems.length > 0 ? '✅ 已複製勾選清單，可直接貼上分享！' : '✅ 尚未勾選數量，已為你複製「Top 5 推薦清單」！');
+        showToast('已複製純淨採買清單');
       } catch (err) {
-        showToast('❌ 複製失敗，請手動選取文字');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // 上傳替換實拍圖
-    function triggerPhotoUpload(event, id) {
-      if (event) event.stopPropagation();
-      currentUploadId = id;
-      document.getElementById('photoUploader').click();
-    }
-
-    function triggerPhotoUploadFromModal() {
-      if (currentModalId) {
-        currentUploadId = currentModalId;
-        document.getElementById('photoUploader').click();
+        showToast('複製失敗');
+      } finally {
+        document.body.removeChild(textarea);
       }
     }
 
-    function handlePhotoSelected(event) {
-      const file = event.target.files[0];
-      if (!file || !currentUploadId) return;
+    // ==========================================
+    // 10. 「＋ 新增商品」彈窗與照片壓縮上傳
+    // ==========================================
+    function openAddItemModal(preselectedShrineId = null) {
+      const modal = document.getElementById('addItemModal');
+      const select = document.getElementById('newItemShrineSelect');
+
+      select.innerHTML = state.shrines.map(s => `
+        <option value="${s.id}">${s.name}（${s.location}）</option>
+      `).join('');
+
+      if (preselectedShrineId && preselectedShrineId !== 'all') {
+        select.value = preselectedShrineId;
+      } else if (state.selectedShrine !== 'all') {
+        select.value = state.selectedShrine;
+      }
+
+      state.newShrineMode = false;
+      state.uploadedPhotoBase64 = null;
+      state.selectedBuiltinIcon = 'omamori';
+      document.getElementById('existingShrineWrapper').classList.remove('hidden');
+      document.getElementById('customShrineWrapper').classList.add('hidden');
+      document.getElementById('toggleCustomShrineBtn').textContent = '＋ 建立新神社／寺廟';
+      document.getElementById('customShrineNameInput').value = '';
+      document.getElementById('customShrineLocationInput').value = '';
+      document.getElementById('newItemName').value = '';
+      document.getElementById('newItemPrice').value = '800';
+      document.getElementById('newItemPhotoInput').value = '';
+      document.getElementById('clearUploadedPhotoBtn').classList.add('hidden');
+
+      updateAddModalTwdPreview();
+      renderBuiltinIconSelector();
+      updateNewItemImagePreview();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddItemModal() {
+      const modal = document.getElementById('addItemModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleNewShrineMode() {
+      state.newShrineMode = !state.newShrineMode;
+      const existingWrap = document.getElementById('existingShrineWrapper');
+      const customWrap = document.getElementById('customShrineWrapper');
+      const btn = document.getElementById('toggleCustomShrineBtn');
+
+      if (state.newShrineMode) {
+        existingWrap.classList.add('hidden');
+        customWrap.classList.remove('hidden');
+        btn.textContent = '← 選擇現有寺社';
+        document.getElementById('customShrineNameInput').focus();
+      } else {
+        existingWrap.classList.remove('hidden');
+        customWrap.classList.add('hidden');
+        btn.textContent = '＋ 建立新神社／寺廟';
+      }
+    }
+
+    function updateAddModalTwdPreview() {
+      const priceInput = document.getElementById('newItemPrice');
+      const previewEl = document.getElementById('addModalTwdPreview');
+      if (!priceInput || !previewEl) return;
+      const val = parseFloat(priceInput.value) || 0;
+      previewEl.textContent = formatTwd(val);
+    }
+
+    function renderBuiltinIconSelector() {
+      const container = document.getElementById('builtinIconSelector');
+      container.innerHTML = BUILTIN_ICONS.map(ic => {
+        const isSelected = !state.uploadedPhotoBase64 && state.selectedBuiltinIcon === ic.id;
+        return `
+          <button
+            type="button"
+            onclick="selectBuiltinIcon('${ic.id}')"
+            class="px-2 py-0.5 rounded-md text-[11px] font-medium border transition cursor-pointer ${
+              isSelected
+                ? 'bg-vermilion text-white border-vermilion font-bold'
+                : 'bg-washi hover:bg-washiDark text-stone-700 border-stone-200'
+            }"
+          >
+            ${ic.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBuiltinIcon(iconId) {
+      state.selectedBuiltinIcon = iconId;
+      state.uploadedPhotoBase64 = null;
+      document.getElementById('newItemPhotoInput').value = '';
+      document.getElementById('clearUploadedPhotoBtn').classList.add('hidden');
+      renderBuiltinIconSelector();
+      updateNewItemImagePreview();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = function(e) {
-        const target = items.find(i => i.id === currentUploadId);
-        if (target) {
-          target.customPhoto = e.target.result;
-          savePhotoToLocalStorage(target.id, e.target.result);
-          renderCatalog();
-
-          if (currentModalId === target.id) {
-            document.getElementById('modalVisual').innerHTML = renderVisual(target, "w-full h-full object-contain bg-stone-900");
-            document.getElementById('modalResetPhotoBtn').classList.remove('hidden');
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 400;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
           }
-          showToast(`📷 已更新「${target.name}」的實拍照片！`);
-        }
-        event.target.value = '';
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          state.uploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
+          document.getElementById('clearUploadedPhotoBtn').classList.remove('hidden');
+          renderBuiltinIconSelector();
+          updateNewItemImagePreview();
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function resetItemPhotoFromModal() {
-      if (!currentModalId) return;
-      const target = items.find(i => i.id === currentModalId);
-      if (target) {
-        target.customPhoto = null;
-        savePhotoToLocalStorage(target.id, null);
-        renderCatalog();
-        document.getElementById('modalVisual').innerHTML = renderVisual(target, "w-full h-full object-contain");
-        document.getElementById('modalResetPhotoBtn').classList.add('hidden');
-        showToast(`已恢復「${target.name}」的預設示意圖`);
-      }
+    function clearUploadedPhoto() {
+      state.uploadedPhotoBase64 = null;
+      document.getElementById('newItemPhotoInput').value = '';
+      document.getElementById('clearUploadedPhotoBtn').classList.add('hidden');
+      renderBuiltinIconSelector();
+      updateNewItemImagePreview();
     }
 
-    // 詳細由來與寓意彈窗
-    function openDetailModal(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-
-      currentModalId = id;
-      const twdVal = Math.round(item.price * exchangeRate);
-
-      document.getElementById('modalVisual').innerHTML = renderVisual(
-        item,
-        item.customPhoto ? "w-full h-full object-contain bg-stone-900" : "w-full h-full object-contain"
-      );
-      document.getElementById('modalBadge').textContent = item.category;
-      document.getElementById('modalTitle').textContent = item.name;
-      document.getElementById('modalJpName').textContent = `${item.jpName}｜${item.priceNote}`;
-      document.getElementById('modalPrice').textContent = `¥${item.price.toLocaleString()}`;
-      document.getElementById('modalTwd').textContent = `約 NT$${twdVal}`;
-      document.getElementById('modalBlessing').textContent = item.blessing;
-      document.getElementById('modalOrigin').textContent = item.origin;
-      document.getElementById('modalAdvice').textContent = item.advice;
-
-      const resetPhotoBtn = document.getElementById('modalResetPhotoBtn');
-      if (item.customPhoto) {
-        resetPhotoBtn.classList.remove('hidden');
+    function updateNewItemImagePreview() {
+      const box = document.getElementById('newItemImagePreviewBox');
+      if (state.uploadedPhotoBase64) {
+        box.innerHTML = `<img src="${state.uploadedPhotoBase64}" alt="預覽圖片" class="w-full h-full object-cover" />`;
       } else {
-        resetPhotoBtn.classList.add('hidden');
+        box.innerHTML = renderItemVisual({
+          category: state.selectedBuiltinIcon,
+          iconType: state.selectedBuiltinIcon
+        }, 'w-14 h-14');
+      }
+    }
+
+    function handleAddItemSubmit(event) {
+      event.preventDefault();
+
+      let targetShrineId = document.getElementById('newItemShrineSelect').value;
+      let targetShrineName = '';
+
+      if (state.newShrineMode) {
+        const customName = document.getElementById('customShrineNameInput').value.trim();
+        const customRegion = document.getElementById('customShrineRegionSelect').value;
+        const customLocation = document.getElementById('customShrineLocationInput').value.trim() || customRegion;
+        if (!customName) {
+          showToast('請輸入神社或寺廟名稱');
+          return;
+        }
+        const newShrineId = 'custom-shrine-' + Date.now();
+        state.shrines.push({
+          id: newShrineId,
+          name: customName,
+          region: customRegion,
+          location: customLocation,
+          badgeBg: 'bg-[#5B21B6]',
+          isCustom: true
+        });
+        targetShrineId = newShrineId;
+        targetShrineName = customName;
+      } else {
+        const sObj = state.shrines.find(s => s.id === targetShrineId);
+        targetShrineName = sObj ? sObj.name : '';
       }
 
-      const modal = document.getElementById('detailModal');
+      const itemName = document.getElementById('newItemName').value.trim();
+      const category = document.getElementById('newItemCategory').value;
+      const price = Math.max(0, parseInt(document.getElementById('newItemPrice').value, 10) || 0);
+
+      if (!itemName) {
+        showToast('請輸入授與品名稱');
+        return;
+      }
+
+      const newItemId = 'custom-item-' + Date.now();
+
+      state.items.unshift({
+        id: newItemId,
+        shrineId: targetShrineId,
+        category: category,
+        iconType: state.selectedBuiltinIcon,
+        name: itemName,
+        price: price,
+        customImage: state.uploadedPhotoBase64 || null,
+        isCustom: true
+      });
+      state.cardQuantities[newItemId] = 1;
+
+      saveCustomData();
+      closeAddItemModal();
+
+      state.selectedRegion = 'all';
+      state.selectedShrine = targetShrineId;
+      state.selectedCategory = 'all';
+      renderRegionFilters();
+      renderShrineTabs();
+      renderCategoryFilters();
+      renderCatalog();
+
+      showToast(`已新增【${targetShrineName}】${itemName}`);
+    }
+
+    function deleteCustomItem(itemId) {
+      state.items = state.items.filter(i => i.id !== itemId);
+      if (state.cart[itemId]) {
+        delete state.cart[itemId];
+        saveCart();
+      }
+      saveCustomData();
+      renderShrineTabs();
+      renderCatalog();
+      renderCart();
+      showToast('已刪除自訂商品');
+    }
+
+    // ==========================================
+    // 11. 匯出／匯入 JSON 備份與一鍵還原預設完整清單
+    // ==========================================
+    function exportJsonBackup() {
+      const payload = {
+        version: 'kansai17-full186-v1',
+        exportedAt: new Date().toISOString(),
+        twdRate: state.twdRate,
+        customShrines: state.shrines.filter(s => s.isCustom),
+        customItems: state.items.filter(i => i.isCustom),
+        cart: state.cart
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kansai-17-shrines-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出 JSON 備份');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.twdRate && !isNaN(parseFloat(data.twdRate))) {
+            state.twdRate = parseFloat(data.twdRate);
+            document.getElementById('headerRateInput').value = state.twdRate;
+            localStorage.setItem(STORAGE_KEYS.RATE, String(state.twdRate));
+            syncRatePresetButtons();
+          }
+
+          const importedShrines = Array.isArray(data.customShrines) ? data.customShrines : [];
+          const importedItems = Array.isArray(data.customItems) ? data.customItems : [];
+
+          state.shrines = [...DEFAULT_SHRINES, ...importedShrines];
+          state.items = [...importedItems, ...DEFAULT_ITEMS];
+          state.cart = (data.cart && typeof data.cart === 'object') ? data.cart : {};
+
+          state.items.forEach(item => {
+            if (!state.cardQuantities[item.id]) state.cardQuantities[item.id] = 1;
+          });
+
+          saveCustomData();
+          saveCart();
+          resetAllFilters();
+          renderCart();
+          showToast('已成功匯入 JSON 備份');
+        } catch (err) {
+          showToast('JSON 檔案格式無效');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetConfirmModal() {
+      const modal = document.getElementById('resetConfirmModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
     }
 
-    function hideDetailModal() {
-      const modal = document.getElementById('detailModal');
+    function closeResetConfirmModal() {
+      const modal = document.getElementById('resetConfirmModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      document.body.classList.remove('overflow-hidden');
-      currentModalId = null;
     }
 
-    function closeDetailModal(event) {
-      if (event.target.id === 'detailModal') {
-        hideDetailModal();
-      }
+    function confirmResetDefaults() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.CUSTOM_SHRINES);
+        localStorage.removeItem(STORAGE_KEYS.CUSTOM_ITEMS);
+        localStorage.removeItem(STORAGE_KEYS.CART);
+        localStorage.removeItem(STORAGE_KEYS.RATE);
+      } catch (e) {}
+
+      state.shrines = [...DEFAULT_SHRINES];
+      state.items = [...DEFAULT_ITEMS];
+      state.cart = {};
+      state.twdRate = 0.215;
+      state.cardQuantities = {};
+      state.items.forEach(item => {
+        state.cardQuantities[item.id] = 1;
+      });
+
+      document.getElementById('headerRateInput').value = state.twdRate;
+      syncRatePresetButtons();
+      closeResetConfirmModal();
+      resetAllFilters();
+      renderCart();
+      showToast('已還原為預設 17 寺社完整清單');
     }
 
-    // 修改價格彈窗
-    function openPriceModal(event, id) {
-      if (event) event.stopPropagation();
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-
-      editingPriceId = id;
-      document.getElementById('priceModalSubtitle').textContent = `${item.name}（${item.jpName}）`;
-      document.getElementById('priceInputVal').value = item.price;
-      document.getElementById('priceInputNote').value = item.priceNote;
-
-      const modal = document.getElementById('priceModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function openMobileCart() {
+      document.getElementById('mobileCartDrawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
-    function hidePriceModal() {
-      const modal = document.getElementById('priceModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      editingPriceId = null;
+    function closeMobileCart() {
+      document.getElementById('mobileCartDrawer').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
-    function closePriceModal(event) {
-      if (event.target.id === 'priceModal') {
-        hidePriceModal();
-      }
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
     }
 
-    function savePriceChange() {
-      const item = items.find(i => i.id === editingPriceId);
-      if (!item) return;
-
-      const newPrice = parseInt(document.getElementById('priceInputVal').value, 10);
-      const newNote = document.getElementById('priceInputNote').value.trim();
-
-      if (!isNaN(newPrice) && newPrice >= 0) {
-        item.price = newPrice;
-      }
-      if (newNote) {
-        item.priceNote = newNote;
-      }
-
-      savePriceToLocalStorage(item.id, item.price, item.priceNote);
-      hidePriceModal();
-      renderCatalog();
-      updateSummary();
-      showToast(`✅ 已更新「${item.name}」價格為 ¥${item.price.toLocaleString()}`);
-    }
-
-    // 輕量提示 Toast
-    let toastTimeout = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
-    }
-
-    // 頁面初始化
-    window.addEventListener('DOMContentLoaded', () => {
-      initState();
-      renderFilterBar();
-      renderCatalog();
-      updateSummary();
-    });
-
-    // 支援按 Esc 鍵快速關閉彈窗
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (currentModalId !== null) hideDetailModal();
-        if (editingPriceId !== null) hidePriceModal();
-      }
-    });
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
