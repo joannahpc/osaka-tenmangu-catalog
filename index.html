@@ -176,7 +176,7 @@
     <div class="flex flex-col lg:flex-row gap-6 items-start">
 
       <!-- 左側：地區與 17 間神社寺廟切換 + 商品卡片列表 -->
-      <div class="w-full lg:w-[63%] xl:w-[65%] space-y-4">
+      <div id="catalogColumn" class="w-full lg:w-[63%] xl:w-[65%] space-y-4">
 
         <!-- 1. 地區快篩與 17 間神社寺廟選擇器 -->
         <section aria-label="選擇神社或寺廟" class="bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 shadow-washi border border-gold/40">
@@ -257,11 +257,28 @@
       </div>
 
       <!-- 右側：所有寺廟統一購物車與雙幣計算器（桌面版固定側邊欄） -->
-      <aside class="hidden lg:block lg:w-[37%] xl:w-[35%] sticky top-5">
+      <aside id="desktopCartAside" class="hidden lg:block lg:w-[37%] xl:w-[35%] sticky top-5">
         <div id="desktopCartContainer" class="bg-white rounded-2xl shadow-washi washi-frame overflow-hidden flex flex-col max-h-[calc(100vh-2.5rem)]">
           <!-- 購物車內容由 renderCart() 統一渲染 -->
         </div>
       </aside>
+
+      <button
+        type="button"
+        id="desktopCartMiniButton"
+        onclick="toggleDesktopCart()"
+        class="hidden fixed right-5 bottom-5 z-40 lg:flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#1F1D1A] text-white border-2 border-gold shadow-2xl hover:border-goldLight transition cursor-pointer"
+        aria-label="展開購物車"
+      >
+        <span class="relative w-9 h-9 rounded-xl bg-vermilion border border-gold flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span id="desktopMiniBadgeCount" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gold text-sumi text-xs font-bold flex items-center justify-center">0</span>
+        </span>
+        <span class="text-left">
+          <span class="block text-[11px] text-goldLight">展開購物車</span>
+          <span id="desktopMiniTotal" class="block font-serif text-sm font-bold text-white">¥0</span>
+        </span>
+      </button>
 
     </div>
   </main>
@@ -346,7 +363,7 @@
                 <option value="京都" selected>京都</option>
                 <option value="兵庫">兵庫</option>
               </select>
-              <input type="text" id="customShrineLocationInput" placeholder="詳細地點（例：京都市左京区）" class="col-span-2 px-3 py-2 rounded-xl bg-washi border border-gold/50 text-sm text-sumi focus:outline-none focus:border-vermilion" />
+              <input type="text" id="customShrineLocationInput" placeholder="詳細地點（例：京都市左京區）" class="col-span-2 px-3 py-2 rounded-xl bg-washi border border-gold/50 text-sm text-sumi focus:outline-none focus:border-vermilion" />
             </div>
           </div>
         </div>
@@ -469,23 +486,23 @@
     // 1. 關西 17 間神社・寺廟完整資料庫（僅保留寺社名稱與正確地點）
     // ==========================================
     const DEFAULT_SHRINES = [
-      { id: 'shimogamo', name: '下鴨神社', region: '京都', location: '京都市左京区', badgeBg: 'bg-[#2E6B5E]' },
-      { id: 'osaka-tenmangu', name: '大阪天滿宮', region: '大阪', location: '大阪市北区', badgeBg: 'bg-[#B22D35]' },
-      { id: 'imamiya-ebisu', name: '今宮戎神社', region: '大阪', location: '大阪市浪速区', badgeBg: 'bg-[#C86D2D]' },
-      { id: 'shitennoji', name: '四天王寺', region: '大阪', location: '大阪市天王寺区', badgeBg: 'bg-[#8B3A2B]' },
-      { id: 'ikuta', name: '生田神社', region: '兵庫', location: '神戸市中央区', badgeBg: 'bg-[#C43B64]' },
-      { id: 'fushimi-inari', name: '伏見稻荷大社', region: '京都', location: '京都市伏見区', badgeBg: 'bg-[#D94E28]' },
-      { id: 'kawai', name: '河合神社', region: '京都', location: '京都市左京区', badgeBg: 'bg-[#A84A78]' },
-      { id: 'hozenji', name: '法善寺', region: '大阪', location: '大阪市中央区', badgeBg: 'bg-[#3B6E52]' },
-      { id: 'yasaka', name: '祇園八坂神社', region: '京都', location: '京都市東山区', badgeBg: 'bg-[#2B4C7E]' },
+      { id: 'shimogamo', name: '下鴨神社', region: '京都', location: '京都市左京區', badgeBg: 'bg-[#2E6B5E]' },
+      { id: 'osaka-tenmangu', name: '大阪天滿宮', region: '大阪', location: '大阪市北區', badgeBg: 'bg-[#B22D35]' },
+      { id: 'imamiya-ebisu', name: '今宮戎神社', region: '大阪', location: '大阪市浪速區', badgeBg: 'bg-[#C86D2D]' },
+      { id: 'shitennoji', name: '四天王寺', region: '大阪', location: '大阪市天王寺區', badgeBg: 'bg-[#8B3A2B]' },
+      { id: 'ikuta', name: '生田神社', region: '兵庫', location: '神戸市中央區', badgeBg: 'bg-[#C43B64]' },
+      { id: 'fushimi-inari', name: '伏見稻荷大社', region: '京都', location: '京都市伏見區', badgeBg: 'bg-[#D94E28]' },
+      { id: 'kawai', name: '河合神社', region: '京都', location: '京都市左京區', badgeBg: 'bg-[#A84A78]' },
+      { id: 'hozenji', name: '法善寺', region: '大阪', location: '大阪市中央區', badgeBg: 'bg-[#3B6E52]' },
+      { id: 'yasaka', name: '祇園八坂神社', region: '京都', location: '京都市東山區', badgeBg: 'bg-[#2B4C7E]' },
       { id: 'himeji-gokoku', name: '姬路護國神社', region: '兵庫', location: '兵庫県姫路市', badgeBg: 'bg-[#475569]' },
-      { id: 'sanko', name: '真田丸三光神社', region: '大阪', location: '大阪市天王寺区', badgeBg: 'bg-[#991B1B]' },
-      { id: 'kiyomizudera', name: '清水寺', region: '京都', location: '京都市東山区', badgeBg: 'bg-[#1D4ED8]' },
+      { id: 'sanko', name: '真田丸三光神社', region: '大阪', location: '大阪市天王寺區', badgeBg: 'bg-[#991B1B]' },
+      { id: 'kiyomizudera', name: '清水寺', region: '京都', location: '京都市東山區', badgeBg: 'bg-[#1D4ED8]' },
       { id: 'katsuoji', name: '勝尾寺', region: '大阪', location: '大阪府箕面市', badgeBg: 'bg-[#B91C1C]' },
-      { id: 'aizendo', name: '愛染堂勝鬘院', region: '大阪', location: '大阪市天王寺区', badgeBg: 'bg-[#BE185D]' },
-      { id: 'hokoku', name: '豐國神社', region: '大阪', location: '大阪市中央区', badgeBg: 'bg-[#B45309]' },
-      { id: 'namba-yasaka', name: '難波八阪神社', region: '大阪', location: '大阪市浪速区', badgeBg: 'bg-[#0F766E]' },
-      { id: 'tsuyuten', name: '露天神社', region: '大阪', location: '大阪市北区', badgeBg: 'bg-[#DB2777]' }
+      { id: 'aizendo', name: '愛染堂勝鬘院', region: '大阪', location: '大阪市天王寺區', badgeBg: 'bg-[#BE185D]' },
+      { id: 'hokoku', name: '豐國神社', region: '大阪', location: '大阪市中央區', badgeBg: 'bg-[#B45309]' },
+      { id: 'namba-yasaka', name: '難波八阪神社', region: '大阪', location: '大阪市浪速區', badgeBg: 'bg-[#0F766E]' },
+      { id: 'tsuyuten', name: '露天神社', region: '大阪', location: '大阪市北區', badgeBg: 'bg-[#DB2777]' }
     ];
 
     const CATEGORIES = [
@@ -501,7 +518,7 @@
     // 2. 完整匯入 17 間寺社全部 186 項授與品細項與價格
     // ==========================================
     const DEFAULT_ITEMS = [
-      // 1. 下鴨神社（京都市左京区）- 9項
+      // 1. 下鴨神社（京都市左京區）- 9項
       { id: 'sg-1', shrineId: 'shimogamo', category: 'goshuin', name: '御朱印', price: 500 },
       { id: 'sg-2', shrineId: 'shimogamo', category: 'goshuin', name: '季節・限定御朱印', price: 1000 },
       { id: 'sg-3', shrineId: 'shimogamo', category: 'goshuincho', name: '御朱印帳', price: 2000 },
@@ -512,7 +529,7 @@
       { id: 'sg-8', shrineId: 'shimogamo', category: 'omamori', name: '水守', price: 800 },
       { id: 'sg-9', shrineId: 'shimogamo', category: 'omamori', name: '開運招福守', price: 1000 },
 
-      // 2. 大阪天滿宮（大阪市北区）- 9項
+      // 2. 大阪天滿宮（大阪市北區）- 9項
       { id: 'ot-1', shrineId: 'osaka-tenmangu', category: 'goshuin', name: '御朱印', price: 500 },
       { id: 'ot-2', shrineId: 'osaka-tenmangu', category: 'goshuin', name: '限定御朱印', price: 1000 },
       { id: 'ot-3', shrineId: 'osaka-tenmangu', category: 'goshuincho', name: '御朱印帳', price: 2000 },
@@ -523,7 +540,7 @@
       { id: 'ot-8', shrineId: 'osaka-tenmangu', category: 'omamori', name: '開運厄除守', price: 800 },
       { id: 'ot-9', shrineId: 'osaka-tenmangu', category: 'omamori', name: '健康長壽守', price: 800 },
 
-      // 3. 今宮戎神社（大阪市浪速区）- 7項
+      // 3. 今宮戎神社（大阪市浪速區）- 7項
       { id: 'ie-1', shrineId: 'imamiya-ebisu', category: 'goshuin', name: '神社御朱印', price: 500 },
       { id: 'ie-2', shrineId: 'imamiya-ebisu', category: 'goshuin', name: '限定御朱印（季節及十日戎年5種）', price: 1000 },
       { id: 'ie-3', shrineId: 'imamiya-ebisu', category: 'goshuincho', name: '御朱印帳', price: 2000 },
@@ -532,7 +549,7 @@
       { id: 'ie-6', shrineId: 'imamiya-ebisu', category: 'daruma-engimono', name: 'えびす稲蓬莱', price: 1500 },
       { id: 'ie-7', shrineId: 'imamiya-ebisu', category: 'daruma-engimono', name: '寶船', price: 1500 },
 
-      // 4. 四天王寺（大阪市天王寺区）- 31項
+      // 4. 四天王寺（大阪市天王寺區）- 31項
       { id: 'st-1', shrineId: 'shitennoji', category: 'omamori', name: '懸守（俵型，國寶復刻）', price: 2000 },
       { id: 'st-2', shrineId: 'shitennoji', category: 'daruma-engimono', name: '合格だるま（元三大師堂）', price: 1500 },
       { id: 'st-3', shrineId: 'shitennoji', category: 'omamori', name: '交通安全錫杖守', price: 1500 },
@@ -565,7 +582,7 @@
       { id: 'st-30', shrineId: 'shitennoji', category: 'omamori', name: 'ペット祈願・黒駒御守', price: 300 },
       { id: 'st-31', shrineId: 'shitennoji', category: 'daruma-engimono', name: 'お百度しおり', price: 300 },
 
-      // 5. 生田神社（神戸市中央区）- 9項
+      // 5. 生田神社（神戸市中央區）- 9項
       { id: 'ik-1', shrineId: 'ikuta', category: 'goshuin', name: '御朱印', price: 500 },
       { id: 'ik-2', shrineId: 'ikuta', category: 'goshuin', name: '限定・切り絵御朱印', price: 1000 },
       { id: 'ik-3', shrineId: 'ikuta', category: 'goshuincho', name: '御朱印帳（社紋款）', price: 2000 },
@@ -576,7 +593,7 @@
       { id: 'ik-8', shrineId: 'ikuta', category: 'omamori', name: '八重の縁結び守', price: 1000 },
       { id: 'ik-9', shrineId: 'ikuta', category: 'ema-omikuji', name: '水みくじ', price: 300 },
 
-      // 6. 伏見稻荷大社（京都市伏見区）- 44項
+      // 6. 伏見稻荷大社（京都市伏見區）- 44項
       { id: 'fi-1', shrineId: 'fushimi-inari', category: 'omamori', name: '三種の神器がついた水晶守（本水晶／ローズクォーツ）', price: 5500 },
       { id: 'fi-2', shrineId: 'fushimi-inari', category: 'daruma-engimono', name: '伏見稲荷神社商売繁昌守護', price: 2500 },
       { id: 'fi-3', shrineId: 'fushimi-inari', category: 'omamori', name: '夫婦守', price: 2000 },
@@ -622,7 +639,7 @@
       { id: 'fi-43', shrineId: 'fushimi-inari', category: 'goshuin', name: '御朱印', price: 500 },
       { id: 'fi-44', shrineId: 'fushimi-inari', category: 'goshuincho', name: '御朱印帳', price: 2000 },
 
-      // 7. 河合神社（京都市左京区）- 6項
+      // 7. 河合神社（京都市左京區）- 6項
       { id: 'kw-1', shrineId: 'kawai', category: 'daruma-engimono', name: '御鏡台（御神紋入り）', price: 2000 },
       { id: 'kw-2', shrineId: 'kawai', category: 'omamori', name: '美鏡守', price: 1000 },
       { id: 'kw-3', shrineId: 'kawai', category: 'omamori', name: '美人水御守', price: 800 },
@@ -630,7 +647,7 @@
       { id: 'kw-5', shrineId: 'kawai', category: 'ema-omikuji', name: '鏡絵馬', price: 800 },
       { id: 'kw-6', shrineId: 'kawai', category: 'goshuin', name: '御朱印', price: 500 },
 
-      // 8. 法善寺（大阪市中央区）- 8項
+      // 8. 法善寺（大阪市中央區）- 8項
       { id: 'hz-1', shrineId: 'hozenji', category: 'omamori', name: '法善寺お守り（諸厄祓い）', price: 500 },
       { id: 'hz-2', shrineId: 'hozenji', category: 'omamori', name: '水掛け不動キーホルダー守（金屬御影＋提燈）', price: 500 },
       { id: 'hz-3', shrineId: 'hozenji', category: 'omamori', name: 'お守りシール', price: 500 },
@@ -640,7 +657,7 @@
       { id: 'hz-7', shrineId: 'hozenji', category: 'goshuin', name: '納經・御朱印', price: 500 },
       { id: 'hz-8', shrineId: 'hozenji', category: 'ema-omikuji', name: 'おみくじ', price: 100 },
 
-      // 9. 祇園八坂神社（京都市東山区）- 40項
+      // 9. 祇園八坂神社（京都市東山區）- 40項
       { id: 'ys-1', shrineId: 'yasaka', category: 'goshuincho', name: '朱印帳（蒔絵）', price: 3800 },
       { id: 'ys-2', shrineId: 'yasaka', category: 'goshuincho', name: '朱印帳（紺色）', price: 3000 },
       { id: 'ys-3', shrineId: 'yasaka', category: 'goshuincho', name: '朱印帳（黄色／白色／朱色／水色）', price: 2500 },
@@ -690,7 +707,7 @@
       { id: 'hg-6', shrineId: 'himeji-gokoku', category: 'omamori', name: '健康長壽守', price: 800 },
       { id: 'hg-7', shrineId: 'himeji-gokoku', category: 'omamori', name: '安産守', price: 800 },
 
-      // 11. 真田丸三光神社（大阪市天王寺区）- 9項
+      // 11. 真田丸三光神社（大阪市天王寺區）- 9項
       { id: 'sk-1', shrineId: 'sanko', category: 'goshuincho', name: '御朱印帳（赤備え六文錢・通常）', price: 2000 },
       { id: 'sk-2', shrineId: 'sanko', category: 'goshuincho', name: '御朱印帳（赤備え六文錢・大）', price: 2500 },
       { id: 'sk-3', shrineId: 'sanko', category: 'omamori', name: '六文錢勝守', price: 1000 },
@@ -701,7 +718,7 @@
       { id: 'sk-8', shrineId: 'sanko', category: 'ema-omikuji', name: '絵馬（大阪七福神・寿老神）', price: 800 },
       { id: 'sk-9', shrineId: 'sanko', category: 'goshuin', name: '御朱印', price: 500 },
 
-      // 12. 清水寺（京都市東山区）- 11項
+      // 12. 清水寺（京都市東山區）- 11項
       { id: 'km-1', shrineId: 'kiyomizudera', category: 'goshuincho', name: '納経帳', price: 1650 },
       { id: 'km-2', shrineId: 'kiyomizudera', category: 'daruma-engimono', name: '御守護札（星祭郵送）', price: 1000 },
       { id: 'km-3', shrineId: 'kiyomizudera', category: 'daruma-engimono', name: '着帯御守護札', price: 1500 },
@@ -725,7 +742,7 @@
       { id: 'kt-8', shrineId: 'katsuoji', category: 'goshuin', name: '御朱印', price: 500 },
       { id: 'kt-9', shrineId: 'katsuoji', category: 'goshuincho', name: '御朱印帳', price: 2000 },
 
-      // 14. 愛染堂勝鬘院（大阪市天王寺区）- 7項
+      // 14. 愛染堂勝鬘院（大阪市天王寺區）- 7項
       { id: 'az-1', shrineId: 'aizendo', category: 'goshuin', name: '御朱印', price: 500 },
       { id: 'az-2', shrineId: 'aizendo', category: 'goshuincho', name: '御朱印帳', price: 2000 },
       { id: 'az-3', shrineId: 'aizendo', category: 'ema-omikuji', name: '似顔絵絵馬（雙人似顏繪良緣繪馬）', price: 1000 },
@@ -734,7 +751,7 @@
       { id: 'az-6', shrineId: 'aizendo', category: 'omamori', name: '開運厄除守', price: 800 },
       { id: 'az-7', shrineId: 'aizendo', category: 'ema-omikuji', name: '恋鯉みくじ', price: 500 },
 
-      // 15. 豐國神社（大阪市中央区）- 7項
+      // 15. 豐國神社（大阪市中央區）- 7項
       { id: 'hk-1', shrineId: 'hokoku', category: 'omamori', name: '金運守（瓢箪・招き猫・亀・軍配）', price: 1000 },
       { id: 'hk-2', shrineId: 'hokoku', category: 'omamori', name: '出世開運瓢箪守', price: 1000 },
       { id: 'hk-3', shrineId: 'hokoku', category: 'omamori', name: '勝運守', price: 800 },
@@ -743,7 +760,7 @@
       { id: 'hk-6', shrineId: 'hokoku', category: 'goshuin', name: '御朱印', price: 500 },
       { id: 'hk-7', shrineId: 'hokoku', category: 'goshuincho', name: '御朱印帳', price: 2000 },
 
-      // 16. 難波八阪神社（大阪市浪速区）- 13項
+      // 16. 難波八阪神社（大阪市浪速區）- 13項
       { id: 'ny-1', shrineId: 'namba-yasaka', category: 'omamori', name: '交通安全御守（木札・カード型 紫／朱）', price: 1200 },
       { id: 'ny-2', shrineId: 'namba-yasaka', category: 'omamori', name: '金運小判御守', price: 1000 },
       { id: 'ny-3', shrineId: 'namba-yasaka', category: 'daruma-engimono', name: '交通安全ステッカー（丸）', price: 1000 },
@@ -758,7 +775,7 @@
       { id: 'ny-12', shrineId: 'namba-yasaka', category: 'omamori', name: 'カード型守（大・勝ち・縁結び・癌封じほか10種）', price: 500 },
       { id: 'ny-13', shrineId: 'namba-yasaka', category: 'goshuin', name: '御朱印', price: 500 },
 
-      // 17. 露天神社（大阪市北区）- 6項
+      // 17. 露天神社（大阪市北區）- 6項
       { id: 'ty-1', shrineId: 'tsuyuten', category: 'goshuin', name: '御朱印', price: 500 },
       { id: 'ty-2', shrineId: 'tsuyuten', category: 'goshuin', name: '限定御朱印', price: 1000 },
       { id: 'ty-3', shrineId: 'tsuyuten', category: 'goshuincho', name: '御朱印帳', price: 2000 },
@@ -795,6 +812,7 @@
       shrineTabsExpanded: false,
       cardQuantities: {},
       cart: {},
+      desktopCartCollapsed: false,
       twdRate: 0.215,
       newShrineMode: false,
       selectedBuiltinIcon: 'omamori',
@@ -1432,6 +1450,9 @@
             <button type="button" onclick="closeMobileCart()" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-stone-200 hover:text-white cursor-pointer" aria-label="關閉">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
+            <button type="button" onclick="toggleDesktopCart()" class="hidden lg:inline-flex p-1.5 rounded-lg bg-white/10 hover:bg-vermilion text-stone-200 hover:text-white transition cursor-pointer" aria-label="縮小購物車" title="縮小購物車">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+            </button>
           </div>
         </div>
 
@@ -1536,6 +1557,8 @@
       document.getElementById('mobileShrineCountTag').textContent = `${activeShrinesCount} 社`;
       document.getElementById('mobileTotalJpy').textContent = `¥${grandTotalJpy.toLocaleString()}`;
       document.getElementById('mobileTotalTwd').textContent = `NT$ ${grandTotalTwd.toLocaleString()}`;
+      document.getElementById('desktopMiniBadgeCount').textContent = totalItemsCount;
+      document.getElementById('desktopMiniTotal').textContent = `¥${grandTotalJpy.toLocaleString()}`;
     }
 
     // ==========================================
@@ -1937,6 +1960,18 @@
     function closeMobileCart() {
       document.getElementById('mobileCartDrawer').classList.add('hidden');
       document.body.style.overflow = '';
+    }
+
+    function toggleDesktopCart() {
+      state.desktopCartCollapsed = !state.desktopCartCollapsed;
+
+      const aside = document.getElementById('desktopCartAside');
+      const catalogColumn = document.getElementById('catalogColumn');
+      const miniButton = document.getElementById('desktopCartMiniButton');
+
+      aside.style.display = state.desktopCartCollapsed ? 'none' : '';
+      catalogColumn.style.width = state.desktopCartCollapsed ? '100%' : '';
+      miniButton.style.display = state.desktopCartCollapsed ? 'flex' : 'none';
     }
 
     let toastTimer = null;
