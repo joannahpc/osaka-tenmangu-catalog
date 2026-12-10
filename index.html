@@ -176,7 +176,7 @@
     <div class="flex flex-col lg:flex-row gap-6 items-start">
 
       <!-- 左側：地區與 17 間神社寺廟切換 + 商品卡片列表 -->
-      <div id="catalogColumn" class="w-full lg:w-[63%] xl:w-[65%] space-y-4">
+      <div id="catalogColumn" class="w-full space-y-4">
 
         <!-- 1. 地區快篩與 17 間神社寺廟選擇器 -->
         <section aria-label="選擇神社或寺廟" class="bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 shadow-washi border border-gold/40">
@@ -256,65 +256,30 @@
         </section>
       </div>
 
-      <!-- 右側：所有寺廟統一購物車與雙幣計算器（桌面版固定側邊欄） -->
-      <aside id="desktopCartAside" class="hidden lg:block lg:w-[37%] xl:w-[35%] sticky top-5">
-        <div id="desktopCartContainer" class="bg-white rounded-2xl shadow-washi washi-frame overflow-hidden flex flex-col max-h-[calc(100vh-2.5rem)]">
-          <!-- 購物車內容由 renderCart() 統一渲染 -->
-        </div>
-      </aside>
-
       <button
         type="button"
-        id="desktopCartMiniButton"
-        onclick="toggleDesktopCart()"
-        class="hidden fixed right-5 bottom-5 z-40 lg:flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#1F1D1A] text-white border-2 border-gold shadow-2xl hover:border-goldLight transition cursor-pointer"
-        aria-label="展開購物車"
+        id="cartFloatingButton"
+        onclick="openMobileCart()"
+        class="fixed right-4 bottom-4 z-40 flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#1F1D1A] text-white border-2 border-gold shadow-2xl hover:border-goldLight transition cursor-pointer sm:right-6 sm:bottom-6"
+        aria-label="開啟購物車清單"
       >
         <span class="relative w-9 h-9 rounded-xl bg-vermilion border border-gold flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span id="desktopMiniBadgeCount" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gold text-sumi text-xs font-bold flex items-center justify-center">0</span>
+          <span id="cartBadgeCount" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gold text-sumi text-xs font-bold flex items-center justify-center">0</span>
         </span>
         <span class="text-left">
-          <span class="block text-[11px] text-goldLight">展開購物車</span>
-          <span id="desktopMiniTotal" class="block font-serif text-sm font-bold text-white">¥0</span>
+          <span class="block text-[11px] text-goldLight">購物車</span>
+          <span id="cartTotalJpy" class="block font-serif text-sm font-bold text-white">¥0</span>
         </span>
       </button>
 
     </div>
   </main>
 
-  <!-- 手機版／平板版：底部浮動總金額列 -->
-  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#1F1D1A] text-white border-t-2 border-gold shadow-2xl px-4 py-3">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-      <button onclick="openMobileCart()" class="flex items-center gap-3 text-left flex-1 cursor-pointer">
-        <div class="relative w-11 h-11 rounded-xl bg-vermilion border border-gold flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span id="mobileBadgeCount" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gold text-sumi text-xs font-bold flex items-center justify-center">0</span>
-        </div>
-        <div>
-          <div class="text-xs text-goldLight flex items-center gap-1.5">
-            <span>購物車合計</span>
-            <span id="mobileShrineCountTag" class="px-1.5 py-0.2 rounded bg-white/15 text-[10px]">0 社</span>
-          </div>
-          <div class="flex items-baseline gap-2">
-            <span id="mobileTotalJpy" class="font-serif text-lg font-bold text-white">¥0</span>
-            <span id="mobileTotalTwd" class="text-xs font-bold text-amber-300">NT$ 0</span>
-          </div>
-        </div>
-      </button>
-
-      <button onclick="openMobileCart()" class="px-4 py-2.5 rounded-xl bg-vermilion hover:bg-vermilionDark border border-gold/60 text-sm font-bold text-white shadow shrink-0 flex items-center gap-1 cursor-pointer">
-        <span>展開明細</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- 手機版／平板版：可展開購物車抽屜 Drawer -->
-  <div id="mobileCartDrawer" class="lg:hidden fixed inset-0 z-50 hidden">
+  <!-- 各尺寸共用購物車明細抽屜 -->
+  <div id="mobileCartDrawer" class="fixed inset-0 z-50 hidden">
     <div onclick="closeMobileCart()" class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
-    <div class="fixed inset-x-0 bottom-0 max-h-[88vh] bg-white rounded-t-3xl border-t-4 border-gold shadow-2xl flex flex-col overflow-hidden animate-pop-in">
-      <div class="w-12 h-1.5 bg-stone-300 rounded-full mx-auto mt-2.5 mb-1 shrink-0"></div>
+    <div class="fixed inset-x-0 bottom-0 max-h-[88vh] bg-white rounded-t-3xl border-t-4 border-gold shadow-2xl flex flex-col overflow-hidden animate-pop-in sm:inset-0 sm:m-auto sm:w-full sm:max-w-md sm:rounded-3xl">
       <div id="mobileCartContainer" class="flex flex-col flex-1 overflow-hidden">
         <!-- 由 renderCart() 同步注入 -->
       </div>
@@ -812,7 +777,6 @@
       shrineTabsExpanded: false,
       cardQuantities: {},
       cart: {},
-      desktopCartCollapsed: false,
       twdRate: 0.215,
       newShrineMode: false,
       selectedBuiltinIcon: 'omamori',
@@ -1447,11 +1411,8 @@
                 清空購物車
               </button>
             ` : ''}
-            <button type="button" onclick="closeMobileCart()" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-stone-200 hover:text-white cursor-pointer" aria-label="關閉">
+            <button type="button" onclick="closeMobileCart()" class="p-1.5 rounded-lg bg-white/10 text-stone-200 hover:text-white cursor-pointer" aria-label="關閉">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-            <button type="button" onclick="toggleDesktopCart()" class="hidden lg:inline-flex p-1.5 rounded-lg bg-white/10 hover:bg-vermilion text-stone-200 hover:text-white transition cursor-pointer" aria-label="縮小購物車" title="縮小購物車">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
             </button>
           </div>
         </div>
@@ -1550,15 +1511,10 @@
         </div>
       `;
 
-      document.getElementById('desktopCartContainer').innerHTML = cartInnerHtml;
       document.getElementById('mobileCartContainer').innerHTML = cartInnerHtml;
 
-      document.getElementById('mobileBadgeCount').textContent = totalItemsCount;
-      document.getElementById('mobileShrineCountTag').textContent = `${activeShrinesCount} 社`;
-      document.getElementById('mobileTotalJpy').textContent = `¥${grandTotalJpy.toLocaleString()}`;
-      document.getElementById('mobileTotalTwd').textContent = `NT$ ${grandTotalTwd.toLocaleString()}`;
-      document.getElementById('desktopMiniBadgeCount').textContent = totalItemsCount;
-      document.getElementById('desktopMiniTotal').textContent = `¥${grandTotalJpy.toLocaleString()}`;
+      document.getElementById('cartBadgeCount').textContent = totalItemsCount;
+      document.getElementById('cartTotalJpy').textContent = `¥${grandTotalJpy.toLocaleString()}`;
     }
 
     // ==========================================
@@ -1960,18 +1916,6 @@
     function closeMobileCart() {
       document.getElementById('mobileCartDrawer').classList.add('hidden');
       document.body.style.overflow = '';
-    }
-
-    function toggleDesktopCart() {
-      state.desktopCartCollapsed = !state.desktopCartCollapsed;
-
-      const aside = document.getElementById('desktopCartAside');
-      const catalogColumn = document.getElementById('catalogColumn');
-      const miniButton = document.getElementById('desktopCartMiniButton');
-
-      aside.style.display = state.desktopCartCollapsed ? 'none' : '';
-      catalogColumn.style.width = state.desktopCartCollapsed ? '100%' : '';
-      miniButton.style.display = state.desktopCartCollapsed ? 'flex' : 'none';
     }
 
     let toastTimer = null;
