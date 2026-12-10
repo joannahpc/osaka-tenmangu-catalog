@@ -183,7 +183,7 @@
           <!-- 地區快篩列 -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-200/80">
             <div id="regionFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <!-- 由 JS 渲染：全部 / 大阪 / 京都 / 兵庫 -->
+              <!-- 由 JS 渲染：全部 / 大阪 / 京都 / 神戶 / 姬路 -->
             </div>
 
             <button
@@ -228,6 +228,10 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
+        </section>
+
+        <section id="shrineInfoCard" aria-label="寺社資訊" class="hidden bg-white/95 rounded-2xl p-4 sm:p-5 shadow-washi border border-gold/40">
+          <!-- 由 renderShrineInfoCard() 依目前選取寺社更新 -->
         </section>
 
         <!-- 3. 授與品網格列表（純淨顯示：寺社名稱、地點、授與品名稱、日幣與台幣價格） -->
@@ -326,7 +330,8 @@
               <select id="customShrineRegionSelect" class="px-2.5 py-2 rounded-xl bg-washi border border-gold/50 text-sm text-sumi focus:outline-none focus:border-vermilion">
                 <option value="大阪">大阪</option>
                 <option value="京都" selected>京都</option>
-                <option value="兵庫">兵庫</option>
+                <option value="神戶">神戶</option>
+                <option value="姬路">姬路</option>
               </select>
               <input type="text" id="customShrineLocationInput" placeholder="詳細地點（例：京都市左京區）" class="col-span-2 px-3 py-2 rounded-xl bg-washi border border-gold/50 text-sm text-sumi focus:outline-none focus:border-vermilion" />
             </div>
@@ -446,30 +451,11 @@
     </div>
   </div>
 
+  <script src="shrines-data.js"></script>
   <script>
     // ==========================================
-    // 1. 關西 17 間神社・寺廟完整資料庫（僅保留寺社名稱與正確地點）
+    // 1. 關西 17 間神社・寺廟與商品資料
     // ==========================================
-    const DEFAULT_SHRINES = [
-      { id: 'shimogamo', name: '下鴨神社', region: '京都', location: '京都市左京區', badgeBg: 'bg-[#2E6B5E]' },
-      { id: 'osaka-tenmangu', name: '大阪天滿宮', region: '大阪', location: '大阪市北區', badgeBg: 'bg-[#B22D35]' },
-      { id: 'imamiya-ebisu', name: '今宮戎神社', region: '大阪', location: '大阪市浪速區', badgeBg: 'bg-[#C86D2D]' },
-      { id: 'shitennoji', name: '四天王寺', region: '大阪', location: '大阪市天王寺區', badgeBg: 'bg-[#8B3A2B]' },
-      { id: 'ikuta', name: '生田神社', region: '兵庫', location: '神戸市中央區', badgeBg: 'bg-[#C43B64]' },
-      { id: 'fushimi-inari', name: '伏見稻荷大社', region: '京都', location: '京都市伏見區', badgeBg: 'bg-[#D94E28]' },
-      { id: 'kawai', name: '河合神社', region: '京都', location: '京都市左京區', badgeBg: 'bg-[#A84A78]' },
-      { id: 'hozenji', name: '法善寺', region: '大阪', location: '大阪市中央區', badgeBg: 'bg-[#3B6E52]' },
-      { id: 'yasaka', name: '祇園八坂神社', region: '京都', location: '京都市東山區', badgeBg: 'bg-[#2B4C7E]' },
-      { id: 'himeji-gokoku', name: '姬路護國神社', region: '兵庫', location: '兵庫県姫路市', badgeBg: 'bg-[#475569]' },
-      { id: 'sanko', name: '真田丸三光神社', region: '大阪', location: '大阪市天王寺區', badgeBg: 'bg-[#991B1B]' },
-      { id: 'kiyomizudera', name: '清水寺', region: '京都', location: '京都市東山區', badgeBg: 'bg-[#1D4ED8]' },
-      { id: 'katsuoji', name: '勝尾寺', region: '大阪', location: '大阪府箕面市', badgeBg: 'bg-[#B91C1C]' },
-      { id: 'aizendo', name: '愛染堂勝鬘院', region: '大阪', location: '大阪市天王寺區', badgeBg: 'bg-[#BE185D]' },
-      { id: 'hokoku', name: '豐國神社', region: '大阪', location: '大阪市中央區', badgeBg: 'bg-[#B45309]' },
-      { id: 'namba-yasaka', name: '難波八阪神社', region: '大阪', location: '大阪市浪速區', badgeBg: 'bg-[#0F766E]' },
-      { id: 'tsuyuten', name: '露天神社', region: '大阪', location: '大阪市北區', badgeBg: 'bg-[#DB2777]' }
-    ];
-
     const CATEGORIES = [
       { id: 'all', label: '全部' },
       { id: 'omamori', label: '御守' },
@@ -749,6 +735,11 @@
       { id: 'ty-6', shrineId: 'tsuyuten', category: 'ema-omikuji', name: '恋みくじ', price: 500 }
     ];
 
+    shrinesData.forEach(shrine => {
+      shrine.items = DEFAULT_ITEMS.filter(item => item.shrineId === shrine.id);
+    });
+    const DEFAULT_SHRINES = shrinesData;
+
     const BUILTIN_ICONS = [
       { id: 'omamori', label: '御守', color: '#B22D35' },
       { id: 'goshuin', label: '御朱印', color: '#1E3A8A' },
@@ -791,7 +782,7 @@
         if (savedShrines) {
           const parsedShrines = JSON.parse(savedShrines);
           if (Array.isArray(parsedShrines)) {
-            state.shrines = [...DEFAULT_SHRINES, ...parsedShrines];
+            state.shrines = [...DEFAULT_SHRINES, ...parsedShrines.map(normalizeShrineRegion)];
           }
         }
 
@@ -863,6 +854,12 @@
       } catch (e) {
         showToast('儲存空間已滿，建議上傳較小尺寸照片');
       }
+    }
+
+    function normalizeShrineRegion(shrine) {
+      if (shrine.region !== '兵庫') return shrine;
+      const locationText = `${shrine.name || ''} ${shrine.location || ''}`;
+      return { ...shrine, region: /姬路|姫路/.test(locationText) ? '姬路' : '神戶' };
     }
 
     // ==========================================
@@ -998,13 +995,15 @@
     function renderRegionFilters() {
       const osakaCount = state.shrines.filter(s => s.region === '大阪').length;
       const kyotoCount = state.shrines.filter(s => s.region === '京都').length;
-      const hyogoCount = state.shrines.filter(s => s.region === '兵庫').length;
+      const kobeCount = state.shrines.filter(s => s.region === '神戶').length;
+      const himejiCount = state.shrines.filter(s => s.region === '姬路').length;
 
       const regions = [
         { id: 'all', label: '全部地區' },
         { id: '大阪', label: `大阪 (${osakaCount})` },
         { id: '京都', label: `京都 (${kyotoCount})` },
-        { id: '兵庫', label: `兵庫 (${hyogoCount})` }
+        { id: '神戶', label: `神戶 (${kobeCount})` },
+        { id: '姬路', label: `姬路 (${himejiCount})` }
       ];
 
       const container = document.getElementById('regionFilters');
@@ -1112,7 +1111,7 @@
         bar.innerHTML = `
           <div class="flex items-center gap-1.5 text-stone-700 font-medium">
             <svg class="w-4 h-4 text-vermilion shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>地點：關西地區（大阪・京都・兵庫共 ${state.shrines.length} 處）</span>
+            <span>地點：關西地區（大阪・京都・神戶・姬路共 ${state.shrines.length} 處）</span>
           </div>
           <button type="button" onclick="openAddItemModal()" class="shrink-0 px-3 py-1 rounded-lg bg-washiDark hover:bg-gold/25 border border-gold/50 text-vermilion text-xs font-bold transition cursor-pointer">
             ＋ 新增商品
@@ -1123,20 +1122,74 @@
 
       const shrine = state.shrines.find(s => s.id === state.selectedShrine);
       if (!shrine) return;
+      bar.innerHTML = '';
+    }
 
-      bar.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-serif font-bold text-base text-sumi">${shrine.name}</span>
-          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-washiDark border border-gold/40 text-xs font-bold text-stone-700">
-            <svg class="w-3.5 h-3.5 text-vermilion" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            地點：${shrine.location}
-          </span>
+    function renderShrineInfoCard() {
+      const card = document.getElementById('shrineInfoCard');
+      const shrine = state.shrines.find(s => s.id === state.selectedShrine);
+      if (!shrine) {
+        card.classList.add('hidden');
+        card.innerHTML = '';
+        return;
+      }
+
+      const hours = shrine.hours || {};
+      const deity = shrine.deity || {};
+      const highlights = Array.isArray(shrine.highlights) ? shrine.highlights : [];
+      const sources = Array.isArray(shrine.sources) ? shrine.sources : [];
+
+      card.classList.remove('hidden');
+      card.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg ${shrine.badgeBg || 'bg-stone-600'} text-white text-xs font-bold">${shrine.region || '自訂寺社'}</span>
+              <span class="text-xs text-stone-500">${shrine.location || ''}</span>
+            </div>
+            <h2 class="mt-2 font-serif text-lg sm:text-xl font-bold text-sumi">${shrine.name}</h2>
+          </div>
+          <button type="button" onclick="openAddItemModal('${shrine.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-vermilion/10 hover:bg-vermilion text-vermilion hover:text-white border border-vermilion/30 text-xs font-bold transition cursor-pointer">＋ 新增至此寺社</button>
         </div>
 
-        <button type="button" onclick="openAddItemModal('${shrine.id}')" class="shrink-0 px-3 py-1 rounded-lg bg-vermilion/10 hover:bg-vermilion text-vermilion hover:text-white border border-vermilion/30 text-xs font-bold transition cursor-pointer">
-          ＋ 新增至此寺社
-        </button>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-washi px-3.5 py-3 border border-gold/20">
+            <h3 class="text-xs font-bold text-stone-600">境內參拜時間</h3>
+            <p class="mt-1 text-sm leading-relaxed text-sumi">${hours.precinct || '官方未提供固定開放時間，請參考寺社公告。'}</p>
+          </div>
+          <div class="rounded-xl bg-washi px-3.5 py-3 border border-gold/20">
+            <h3 class="text-xs font-bold text-stone-600">御守／御朱印授與所</h3>
+            <p class="mt-1 text-sm leading-relaxed text-sumi">${hours.office || '官方未提供固定受理時間，請參考寺社公告。'}</p>
+          </div>
+          <div class="sm:col-span-2 rounded-xl bg-washi px-3.5 py-3 border border-gold/20">
+            <h3 class="text-xs font-bold text-stone-600">參拜誰</h3>
+            <p class="mt-1 text-sm font-bold text-sumi">${deity.name || '寺社主尊資訊待補'}</p>
+            <p class="mt-0.5 text-xs leading-relaxed text-stone-600">${deity.benefit || '詳細祈願內容請參考寺社官方資訊。'}</p>
+          </div>
+        </div>
+
+        ${hours.note ? `<p class="mt-2 text-[11px] leading-relaxed text-stone-500">${hours.note}</p>` : ''}
+
+        <div class="mt-3 flex flex-wrap items-center gap-1.5">
+          <span class="mr-1 text-xs font-bold text-stone-600">必看／推薦</span>
+          ${highlights.map(highlight => `<span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-medium text-amber-950">${highlight}</span>`).join('')}
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" id="shrineIntroToggle" onclick="toggleShrineIntro()" aria-expanded="false" class="text-xs font-bold text-vermilion hover:underline cursor-pointer">展開寺社簡介</button>
+          ${sources.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1">${sources.map((url, index) => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 underline underline-offset-2 hover:text-vermilion">資料來源${index + 1}</a>`).join('')}</div>` : ''}
+        </div>
+        <p id="shrineIntroText" class="hidden mt-2 text-sm leading-relaxed text-stone-700">${shrine.intro || '此為自訂寺社，尚未填寫簡介。'}</p>
       `;
+    }
+
+    function toggleShrineIntro() {
+      const text = document.getElementById('shrineIntroText');
+      const button = document.getElementById('shrineIntroToggle');
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      text.classList.toggle('hidden', expanded);
+      button.setAttribute('aria-expanded', String(!expanded));
+      button.textContent = expanded ? '展開寺社簡介' : '收合寺社簡介';
     }
 
     function renderCategoryFilters() {
@@ -1195,6 +1248,10 @@
     function renderCatalog() {
       const grid = document.getElementById('catalogGrid');
       const emptyState = document.getElementById('emptyState');
+      state.shrines.forEach(shrine => {
+        shrine.items = state.items.filter(item => item.shrineId === shrine.id);
+      });
+      renderShrineInfoCard();
 
       const allowedShrineIds = new Set(
         state.shrines
@@ -1887,7 +1944,7 @@
             syncRatePresetButtons();
           }
 
-          const importedShrines = Array.isArray(data.customShrines) ? data.customShrines : [];
+          const importedShrines = Array.isArray(data.customShrines) ? data.customShrines.map(normalizeShrineRegion) : [];
           const importedItems = Array.isArray(data.customItems) ? data.customItems : [];
           const importedImageOverrides = data.imageOverrides && typeof data.imageOverrides === 'object' && !Array.isArray(data.imageOverrides)
             ? data.imageOverrides
