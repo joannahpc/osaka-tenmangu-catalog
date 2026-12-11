@@ -249,7 +249,7 @@ const shrinesData = [
     highlights: ['祇園祭', '祇園造本殿', '美御前社', '美守／縁結び守'],
     items: [],
     sources: ['https://www.yasaka-jinja.or.jp/about/', 'https://www.yasaka-jinja.or.jp/sanpai/', 'https://www.yasaka-jinja.or.jp/prize_all/'],
-    verifiedOn: '2026-12-10'
+    verifiedOn: '2026-12-11'
   },
   {
     id: 'kiyomizudera',
