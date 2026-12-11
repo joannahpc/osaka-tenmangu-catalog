@@ -25,15 +25,15 @@ const shrinesData = [
     badgeBg: 'bg-[#C86D2D]',
     hours: {
       precinct: '06:00–17:00；南側側門開至22:00。',
-      office: '授與所、御朱印 09:00–17:00。',
+      office: '授與所、神社朱印 09:00–17:00。',
       note: '新年及十日戎期間時段另有安排，請查看官網公告。'
     },
     deity: { name: '事代主神（惠比壽）；另奉天照皇大神、素盞鳴命、月讀命、稚日女命', benefit: '商業繁盛、福德圓滿、漁業豐收。' },
-    intro: '相傳創建於飛鳥時代，曾作為四天王寺西方的守護神。今宮戎以每年一月的十日戎與福笹聞名，所在地為大阪市浪速區。',
-    highlights: ['十日戎', '福笹', '商業繁盛', '惠比壽御守'],
+    intro: '相傳創建於飛鳥時代，曾作為四天王寺西方的守護神。今宮戎以每年一月的十日戎與招福竹枝聞名，所在地為大阪市浪速區。',
+    highlights: ['十日戎', '招福竹枝', '商業繁盛', '惠比壽護符'],
     items: [],
     sources: ['https://www.imamiya-ebisu.jp/sanpai', 'https://www.imamiya-ebisu.jp/about', 'https://www.imamiya-ebisu.jp/jyuyohin'],
-    verifiedOn: '2026-12-10'
+    verifiedOn: '2026-12-11'
   },
   {
     id: 'shitennoji',
@@ -145,21 +145,21 @@ const shrinesData = [
   },
   {
     id: 'sanko',
-    name: '三光神社（真田丸跡）',
+    name: '三光神社（真田丸遺址）',
     region: '大阪',
     location: '大阪市天王寺區',
     badgeBg: 'bg-[#991B1B]',
     hours: {
       precinct: '官方未公布境內固定開閉門時間，請依現場狀況參拜。',
       office: '社務所：平日09:00–15:00；週末及國定假日09:00–16:00。',
-      note: '真田祭及真田之抜け穴開放日期另有安排。'
+      note: '真田祭典及真田地道開放日期另有安排。'
     },
     deity: { name: '天照大神、月讀尊、素盞嗚尊', benefit: '開運、守護與健康祈願。' },
-    intro: '神社鎮座於真田山，因與大阪冬之陣的真田丸傳說及「真田之抜け穴」相連而知名。每年真田祭會有特別活動，所在地為大阪市天王寺區。',
-    highlights: ['真田丸傳說', '真田之抜け穴', '六文錢', '勝守'],
+    intro: '神社鎮座於真田山，因與大阪冬之陣的真田丸傳說及「真田地道」相連而知名。每年舉辦真田祭典，所在地為大阪市天王寺區。',
+    highlights: ['真田丸傳說', '真田地道', '六文錢', '勝利護符'],
     items: [],
     sources: ['https://www.sankoujinja.com/', 'https://www.sankoujinja.com/sanadamaru.html', 'https://www.sankoujinja.com/goods.html'],
-    verifiedOn: '2026-12-10'
+    verifiedOn: '2026-12-11'
   },
   {
     id: 'katsuoji',
@@ -244,9 +244,9 @@ const shrinesData = [
       office: '官網列社務所受理09:00–17:00；授與品、御朱印受理請以現場公告為準。',
       note: '祇園祭等大型祭典期間，境內人流及受理方式可能不同。'
     },
-    deity: { name: '素戔嗚尊、櫛稻田姫命、八柱御子神', benefit: '疫病退散、厄除與良緣祈願。' },
+    deity: { name: '素戔嗚尊、櫛稻田姬命、八柱御子神', benefit: '疫病退散、除厄與良緣祈願。' },
     intro: '八坂神社是祇園信仰的重要中心，社傳鎮座早於平安京遷都。每年祇園祭是京都代表性祭典，所在地為京都市東山區祇園。',
-    highlights: ['祇園祭', '祇園造本殿', '美御前社', '美守／縁結び守'],
+    highlights: ['祇園祭', '祇園造本殿', '美御前社', '美麗護符／結緣護符'],
     items: [],
     sources: ['https://www.yasaka-jinja.or.jp/about/', 'https://www.yasaka-jinja.or.jp/sanpai/', 'https://www.yasaka-jinja.or.jp/prize_all/'],
     verifiedOn: '2026-12-11'

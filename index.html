@@ -1144,6 +1144,7 @@
         const shrine = state.shrines.find(s => s.id === item.shrineId) || state.shrines[0];
         const qty = state.cardQuantities[item.id] || 1;
         const inCartQty = state.cart[item.id] || 0;
+        const hasPrice = Number.isFinite(item.price);
         const typeLabel = item.typeLabel || (item.category === 'ofuda' ? '神札' : '');
 
         return `
@@ -1201,10 +1202,10 @@
                   ${typeLabel ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-washiDark text-stone-700 text-[10px] font-bold">${typeLabel}</span>` : ''}
                   ${item.benefit ? `<p class="mt-1 text-[11px] leading-snug text-stone-500">${item.benefit}</p>` : ''}
                   <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
-                    <span class="font-serif text-lg sm:text-xl font-bold text-vermilion">¥${item.price.toLocaleString()}</span>
-                    <span class="text-xs font-bold text-amber-950 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/80">
-                      ${formatTwd(item.price)}
-                    </span>
+                    ${hasPrice ? `
+                      <span class="font-serif text-lg sm:text-xl font-bold text-vermilion">¥${item.price.toLocaleString()}</span>
+                      <span class="text-xs font-bold text-amber-950 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/80">${formatTwd(item.price)}</span>
+                    ` : '<span class="text-xs font-medium text-stone-500">官網未公布價格</span>'}
                     ${item.priceNote ? `<span class="basis-full text-[10px] font-medium text-amber-800">${item.priceNote}</span>` : ''}
                   </div>
                 </div>
@@ -1212,6 +1213,7 @@
 
               <!-- 底部：數量調整＋加入購物車 -->
               <div class="pt-2.5 border-t border-stone-100 flex items-center gap-2">
+                ${hasPrice ? `
                 <div class="inline-flex items-center rounded-xl border border-stone-300 bg-washi overflow-hidden shrink-0">
                   <button
                     type="button"
@@ -1236,6 +1238,7 @@
                   <svg class="w-3.5 h-3.5 text-goldLight shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
                   <span>加入清單</span>
                 </button>
+                ` : '<span class="text-xs text-stone-500">價格未公布，暫不可加入清單</span>'}
               </div>
             </div>
           </article>
@@ -1255,6 +1258,11 @@
     // 8. 跨寺社統一購物車與雙幣結算
     // ==========================================
     function addToCart(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item || !Number.isFinite(item.price)) {
+        showToast('官網未公布價格，暫不可加入清單');
+        return;
+      }
       const qtyToAdd = state.cardQuantities[itemId] || 1;
       state.cart[itemId] = (state.cart[itemId] || 0) + qtyToAdd;
       state.cardQuantities[itemId] = 1;
@@ -1263,7 +1271,6 @@
       renderCatalog();
       renderCart();
 
-      const item = state.items.find(i => i.id === itemId);
       const shrine = state.shrines.find(s => s.id === item.shrineId);
       showToast(`已加入【${shrine ? shrine.name : ''}】${item.name} × ${qtyToAdd}`);
     }
@@ -1308,7 +1315,7 @@
 
         state.items.filter(i => i.shrineId === shrine.id).forEach(item => {
           const qty = state.cart[item.id] || 0;
-          if (qty > 0) {
+          if (qty > 0 && Number.isFinite(item.price)) {
             const lineTotal = item.price * qty;
             shrineItems.push({ ...item, qty, lineTotal });
             shrineSubtotalJpy += lineTotal;
@@ -1465,7 +1472,7 @@
         let subJpy = 0;
         state.items.filter(i => i.shrineId === shrine.id).forEach(item => {
           const qty = state.cart[item.id] || 0;
-          if (qty > 0) {
+          if (qty > 0 && Number.isFinite(item.price)) {
             const lineTotal = item.price * qty;
             shrineItems.push(`・${item.name} × ${qty} ＝ ¥${lineTotal.toLocaleString()}（${formatTwd(lineTotal)}）`);
             subJpy += lineTotal;
