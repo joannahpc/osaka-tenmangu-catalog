@@ -99,7 +99,7 @@
       { id: 'fi-extra-01', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '白狐守', benefit: '開運招福、願望成就', price: 1000, imageUrl: 'assets/fushimi-inari/white-fox-amulet.png' },
       { id: 'fi-extra-02', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '蕾絲御守（藍色・叶御守）', benefit: '夢想成真、目標達成', price: 1500, imageUrl: 'assets/fushimi-inari/lace-amulet-blue.png', imageUrls: ['assets/fushimi-inari/lace-amulet-blue.png'] },
       { id: 'fi-extra-04', shrineId: 'fushimi-inari', category: 'goshuin', typeLabel: '御朱印', name: '御朱印', price: 500 },
-      { id: 'fi-extra-05', shrineId: 'fushimi-inari', category: 'ema-omikuji', typeLabel: '繪馬／神籤', name: '白狐開運絵馬', benefit: '開運祈願', price: 800 },
+      { id: 'fi-extra-05', shrineId: 'fushimi-inari', category: 'ema-omikuji', typeLabel: '繪馬／神籤', name: '白狐開運絵馬', benefit: '開運祈願', price: 800, imageUrl: 'assets/fushimi-inari/white-fox-ema.png' },
       { id: 'fi-extra-06', shrineId: 'fushimi-inari', category: 'ema-omikuji', typeLabel: '繪馬／神籤', name: '小鳥居繪馬', price: 1000, imageUrl: 'assets/fushimi-inari/small-torii-ema.png' },
       { id: 'fi-extra-07', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '蕾絲御守（黑色・叶御守）', benefit: '夢想成真、目標達成', price: 1500, imageUrl: 'assets/fushimi-inari/lace-amulet-black.png', imageUrls: ['assets/fushimi-inari/lace-amulet-black.png'] },
       { id: 'fi-extra-08', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '蕾絲御守（粉色・叶御守）', benefit: '夢想成真、目標達成', price: 1500, imageUrl: 'assets/fushimi-inari/lace-amulet-pink.png', imageUrls: ['assets/fushimi-inari/lace-amulet-pink.png'] },

@@ -198,8 +198,16 @@
           </div>
 
           <!-- 17 間神社寺廟標籤列 -->
-          <div id="shrineTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 cursor-grab active:cursor-grabbing select-none" style="touch-action: pan-x;">
-            <!-- 由 JS 動態渲染 17 間寺社標籤 -->
+          <div class="flex min-w-0 items-center gap-1.5">
+            <button type="button" id="shrineTabsScrollLeft" onclick="scrollShrineTabs(-1)" class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-white text-stone-700 hover:bg-washiDark focus:outline-none focus:ring-2 focus:ring-vermilion" aria-label="向左滑動寺社列表" title="向左滑動">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div id="shrineTabs" class="min-w-0 flex-1 flex gap-2 overflow-x-auto no-scrollbar pb-1 cursor-grab active:cursor-grabbing select-none" style="touch-action: pan-x;">
+              <!-- 由 JS 動態渲染 17 間寺社標籤 -->
+            </div>
+            <button type="button" id="shrineTabsScrollRight" onclick="scrollShrineTabs(1)" class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-white text-stone-700 hover:bg-washiDark focus:outline-none focus:ring-2 focus:ring-vermilion" aria-label="向右滑動寺社列表" title="向右滑動">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18 6-6-6-6"/></svg>
+            </button>
           </div>
 
           <!-- 當前選中寺社地點標示列（僅顯示名稱、地點與新增入口） -->
@@ -820,10 +828,36 @@
         textEl.textContent = '展開全部一覽';
         iconEl.classList.remove('rotate-180');
       }
+      requestAnimationFrame(updateShrineTabScrollControls);
+    }
+
+    function scrollShrineTabs(direction) {
+      const container = document.getElementById('shrineTabs');
+      container.scrollBy({
+        left: direction * Math.max(container.clientWidth * 0.75, 120),
+        behavior: 'smooth'
+      });
+    }
+
+    function updateShrineTabScrollControls() {
+      const container = document.getElementById('shrineTabs');
+      const leftButton = document.getElementById('shrineTabsScrollLeft');
+      const rightButton = document.getElementById('shrineTabsScrollRight');
+      if (!container || !leftButton || !rightButton) return;
+
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      const hasOverflow = !state.shrineTabsExpanded && maxScroll > 2;
+      leftButton.classList.toggle('hidden', !hasOverflow || container.scrollLeft <= 1);
+      leftButton.classList.toggle('flex', hasOverflow && container.scrollLeft > 1);
+      rightButton.classList.toggle('hidden', !hasOverflow || container.scrollLeft >= maxScroll - 1);
+      rightButton.classList.toggle('flex', hasOverflow && container.scrollLeft < maxScroll - 1);
     }
 
     function enableShrineTabDragging() {
       const container = document.getElementById('shrineTabs');
+      container.addEventListener('scroll', updateShrineTabScrollControls, { passive: true });
+      window.addEventListener('resize', updateShrineTabScrollControls);
+      requestAnimationFrame(updateShrineTabScrollControls);
       let pointerStartX = 0;
       let scrollStart = 0;
       let isDragging = false;
@@ -914,6 +948,7 @@
 
       container.innerHTML = html;
       renderShrineLocationBar();
+      requestAnimationFrame(updateShrineTabScrollControls);
     }
 
     function renderShrineLocationBar() {
