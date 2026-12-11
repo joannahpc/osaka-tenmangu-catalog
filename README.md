@@ -10,6 +10,7 @@
 - `shrines-data.js`：17 間寺社的地區、參拜資訊、簡介、亮點與來源。
 - `categories.js`：型錄分類及篩選標籤。
 - `catalog-items.js`：預設授與品、價格、分類與商品圖片路徑。
-- `assets/<shrineId>/`：各寺社專屬的固定圖片資料夾，例如伏見稻荷使用 `assets/fushimi-inari/`。新增圖片後，在 `catalog-items.js` 對應商品加入完整路徑，例如 `imageUrl: 'assets/fushimi-inari/除厄守.png'`。
+- `assets/<shrineId>/`：各寺社專屬的固定圖片資料夾，例如伏見稻荷使用 `assets/fushimi-inari/`。單張圖使用 `imageUrl`；多張圖可用 `imageUrls: ['assets/fushimi-inari/照片1.png', 'assets/fushimi-inari/照片2.png']`，放大檢視時可左右切換。
+- 商品卡右上角的圖片按鈕可一次選取多張照片，圖片會壓縮後保存在目前瀏覽器，並隨 JSON 備份匯出；重新開啟該商品圖片即可左右滑動瀏覽。
 
 頁面依序載入寺社資料、分類與商品資料；保留商品 `id` 與 `shrineId`，才能維持購物車和寺社分組正常。

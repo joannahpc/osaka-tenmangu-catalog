@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>關西17寺社御守・授與品巡禮目錄｜208項授與品・日幣台幣即時換算</title>
+  <title>關西17寺社御守・授與品巡禮目錄｜216項授與品・日幣台幣即時換算</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Serif TC, Noto Serif JP, Noto Sans TC -->
@@ -237,7 +237,7 @@
         <!-- 3. 授與品網格列表（純淨顯示：寺社名稱、地點、授與品名稱、日幣與台幣價格） -->
         <section aria-label="授與品目錄">
           <div class="flex items-center justify-between mb-2.5 px-1">
-            <span id="filteredResultCount" class="text-xs text-stone-600 font-medium">共 208 項授與品</span>
+            <span id="filteredResultCount" class="text-xs text-stone-600 font-medium">共 216 項授與品</span>
             <span id="totalShrineCountLabel" class="text-xs text-stone-600 font-medium">收錄 17 間神社・寺廟</span>
           </div>
 
@@ -295,8 +295,19 @@
       <button type="button" onclick="closeImageViewer()" class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white hover:bg-vermilion focus:outline-none focus:ring-2 focus:ring-gold" aria-label="關閉圖片檢視">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
-      <div id="imageViewerContent" class="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-washi"></div>
-      <p id="imageViewerCaption" class="shrink-0 pt-3 text-center font-serif text-sm font-bold text-sumi"></p>
+      <div id="imageViewerStage" class="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center overflow-hidden rounded-xl bg-washi" onpointerdown="startImageViewerSwipe(event)" onpointerup="endImageViewerSwipe(event)" onpointercancel="cancelImageViewerSwipe()">
+        <button type="button" id="imageViewerPrevious" onclick="changeImageViewer(-1)" class="absolute left-2 z-10 hidden h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-vermilion focus:outline-none focus:ring-2 focus:ring-gold" aria-label="上一張圖片">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div id="imageViewerContent" class="flex h-full min-h-0 w-full items-center justify-center overflow-hidden"></div>
+        <button type="button" id="imageViewerNext" onclick="changeImageViewer(1)" class="absolute right-2 z-10 hidden h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-vermilion focus:outline-none focus:ring-2 focus:ring-gold" aria-label="下一張圖片">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="flex shrink-0 items-center justify-between gap-3 pt-3">
+        <p id="imageViewerCaption" class="min-w-0 flex-1 truncate text-center font-serif text-sm font-bold text-sumi"></p>
+        <span id="imageViewerCounter" class="hidden shrink-0 text-xs tabular-nums text-stone-500"></span>
+      </div>
     </div>
   </div>
 
@@ -441,7 +452,7 @@
         <h3 class="font-serif text-base font-bold text-sumi">還原預設完整清單</h3>
       </div>
       <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
-        確定要清除自行新增的商品與購物車紀錄，並還原為預設 17 間寺社完整 208 項授與品清單嗎？
+        確定要清除自行新增的商品與購物車紀錄，並還原為預設 17 間寺社完整 216 項授與品清單嗎？
       </p>
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-200">
         <button type="button" onclick="closeResetConfirmModal()" class="px-3.5 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-sumi text-xs sm:text-sm font-medium cursor-pointer">
@@ -495,7 +506,8 @@
       RATE: 'kansai17_full186_rate_v1',
       CUSTOM_ITEMS: 'kansai17_full186_items_v1',
       CUSTOM_SHRINES: 'kansai17_full186_shrines_v1',
-      IMAGE_OVERRIDES: 'kansai17_full186_image_overrides_v1'
+      IMAGE_OVERRIDES: 'kansai17_full186_image_overrides_v1',
+      IMAGE_GALLERIES: 'kansai17_full186_image_galleries_v1'
     };
 
     let state = {
@@ -509,6 +521,7 @@
       cardQuantities: {},
       cart: {},
       imageOverrides: {},
+      imageGalleries: {},
       twdRate: 0.215,
       newShrineMode: false,
       selectedBuiltinIcon: 'omamori',
@@ -538,6 +551,14 @@
           const parsedImageOverrides = JSON.parse(savedImageOverrides);
           if (parsedImageOverrides && typeof parsedImageOverrides === 'object' && !Array.isArray(parsedImageOverrides)) {
             state.imageOverrides = parsedImageOverrides;
+          }
+        }
+
+        const savedImageGalleries = localStorage.getItem(STORAGE_KEYS.IMAGE_GALLERIES);
+        if (savedImageGalleries) {
+          const parsedImageGalleries = JSON.parse(savedImageGalleries);
+          if (parsedImageGalleries && typeof parsedImageGalleries === 'object' && !Array.isArray(parsedImageGalleries)) {
+            state.imageGalleries = parsedImageGalleries;
           }
         }
 
@@ -671,7 +692,7 @@
     }
 
     function renderItemVisual(item, sizeClass = 'w-12 h-12') {
-      const image = state.imageOverrides[item.id] || item.customImage || item.imageUrl;
+      const image = getItemGalleryImages(item)[0];
       if (image) {
         return `<img src="${image}" alt="${item.name}" class="w-full h-full object-contain rounded-xl" />`;
       }
@@ -1102,9 +1123,9 @@
                     </span>
                   ` : ''}
 
-                  <label class="p-1 rounded-lg text-stone-400 hover:text-vermilion hover:bg-red-50 transition cursor-pointer" title="更換商品圖片">
+                  <label class="p-1 rounded-lg text-stone-400 hover:text-vermilion hover:bg-red-50 transition cursor-pointer" title="新增圖片（可多選）">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3" stroke-width="2"/></svg>
-                    <input type="file" accept="image/*" class="hidden" onchange="handleExistingItemPhotoUpload(event, '${item.id}')" />
+                    <input type="file" accept="image/*" multiple class="hidden" onchange="handleExistingItemPhotoUpload(event, '${item.id}')" />
                   </label>
 
                   ${item.isCustom ? `
@@ -1137,6 +1158,7 @@
                     <span class="text-xs font-bold text-amber-950 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/80">
                       ${formatTwd(item.price)}
                     </span>
+                    ${item.priceNote ? `<span class="basis-full text-[10px] font-medium text-amber-800">${item.priceNote}</span>` : ''}
                   </div>
                 </div>
               </div>
@@ -1540,6 +1562,10 @@
       if (!file) return;
 
       processPhotoFile(file, imageData => {
+        if (!imageData) {
+          showToast('無法讀取圖片，請換一個檔案');
+          return;
+        }
         state.uploadedPhotoBase64 = imageData;
         document.getElementById('clearUploadedPhotoBtn').classList.remove('hidden');
         renderBuiltinIconSelector();
@@ -1548,27 +1574,46 @@
     }
 
     function handleExistingItemPhotoUpload(event, itemId) {
-      const file = event.target.files && event.target.files[0];
+      const files = Array.from(event.target.files || []);
       event.target.value = '';
-      if (!file) return;
+      if (files.length === 0) return;
 
-      processPhotoFile(file, imageData => {
-        state.imageOverrides[itemId] = imageData;
-        try {
-          localStorage.setItem(STORAGE_KEYS.IMAGE_OVERRIDES, JSON.stringify(state.imageOverrides));
-        } catch (e) {
-          showToast('儲存空間已滿，請改用較小尺寸圖片');
-          return;
-        }
-        renderCatalog();
-        showToast('已更換商品圖片');
-      });
+      Promise.all(files.map(file => new Promise(resolve => processPhotoFile(file, resolve))))
+        .then(processedImages => {
+          const images = processedImages.filter(image => typeof image === 'string');
+          if (images.length === 0) {
+            showToast('無法讀取圖片，請換一個檔案');
+            return;
+          }
+
+          const nextGalleries = {
+            ...state.imageGalleries,
+            [itemId]: [...(state.imageGalleries[itemId] || []), ...images]
+          };
+          try {
+            localStorage.setItem(STORAGE_KEYS.IMAGE_GALLERIES, JSON.stringify(nextGalleries));
+          } catch (e) {
+            showToast('儲存空間已滿，請減少圖片或使用較小檔案');
+            return;
+          }
+
+          state.imageGalleries = nextGalleries;
+          renderCatalog();
+          const item = state.items.find(entry => entry.id === itemId);
+          const gallerySize = item ? getItemGalleryImages(item).length : images.length;
+          showToast(`已新增 ${images.length} 張圖片，圖庫共 ${gallerySize} 張`);
+        })
+        .catch(() => {
+          showToast('圖片處理失敗，請換一個檔案');
+        });
     }
 
     function processPhotoFile(file, onProcessed) {
       const reader = new FileReader();
+      reader.onerror = () => onProcessed(null);
       reader.onload = function (e) {
         const img = new Image();
+        img.onerror = () => onProcessed(null);
         img.onload = function () {
           const maxDim = 400;
           let width = img.width;
@@ -1587,8 +1632,11 @@
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            onProcessed(null);
+            return;
+          }
           ctx.drawImage(img, 0, 0, width, height);
-
           onProcessed(canvas.toDataURL('image/jpeg', 0.8));
         };
         img.src = e.target.result;
@@ -1707,6 +1755,7 @@
         customShrines: state.shrines.filter(s => s.isCustom),
         customItems: state.items.filter(i => i.isCustom),
         imageOverrides: state.imageOverrides,
+        imageGalleries: state.imageGalleries,
         cart: state.cart
       };
 
@@ -1742,10 +1791,14 @@
           const importedImageOverrides = data.imageOverrides && typeof data.imageOverrides === 'object' && !Array.isArray(data.imageOverrides)
             ? data.imageOverrides
             : {};
+          const importedImageGalleries = data.imageGalleries && typeof data.imageGalleries === 'object' && !Array.isArray(data.imageGalleries)
+            ? data.imageGalleries
+            : {};
 
           state.shrines = [...DEFAULT_SHRINES, ...importedShrines];
           state.items = [...importedItems, ...DEFAULT_ITEMS];
           state.imageOverrides = importedImageOverrides;
+          state.imageGalleries = importedImageGalleries;
           state.cart = (data.cart && typeof data.cart === 'object') ? data.cart : {};
 
           state.items.forEach(item => {
@@ -1755,6 +1808,7 @@
           saveCustomData();
           try {
             localStorage.setItem(STORAGE_KEYS.IMAGE_OVERRIDES, JSON.stringify(state.imageOverrides));
+            localStorage.setItem(STORAGE_KEYS.IMAGE_GALLERIES, JSON.stringify(state.imageGalleries));
           } catch (e) {}
           saveCart();
           resetAllFilters();
@@ -1788,12 +1842,14 @@
         localStorage.removeItem(STORAGE_KEYS.CART);
         localStorage.removeItem(STORAGE_KEYS.RATE);
         localStorage.removeItem(STORAGE_KEYS.IMAGE_OVERRIDES);
+        localStorage.removeItem(STORAGE_KEYS.IMAGE_GALLERIES);
       } catch (e) {}
 
       state.shrines = [...DEFAULT_SHRINES];
       state.items = [...DEFAULT_ITEMS];
       state.cart = {};
       state.imageOverrides = {};
+      state.imageGalleries = {};
       state.twdRate = 0.215;
       state.cardQuantities = {};
       state.items.forEach(item => {
@@ -1822,12 +1878,88 @@
       const item = state.items.find(entry => entry.id === itemId);
       if (!item) return;
 
-      document.getElementById('imageViewerContent').innerHTML = renderItemVisual(item, 'h-full w-full object-contain');
-      document.getElementById('imageViewerCaption').textContent = item.name;
+      imageViewerItemId = itemId;
+      imageViewerIndex = 0;
+      renderImageViewer();
       document.getElementById('imageViewerModal').classList.remove('hidden');
       document.getElementById('imageViewerModal').classList.add('flex');
       document.body.style.overflow = 'hidden';
       document.addEventListener('keydown', handleImageViewerKeydown);
+    }
+
+    let imageViewerItemId = null;
+    let imageViewerIndex = 0;
+    let imageViewerSwipeStartX = null;
+
+    function getItemGalleryImages(item) {
+      const override = state.imageOverrides[item.id] || item.customImage;
+      const configuredImages = Array.isArray(item.imageUrls) ? item.imageUrls.filter(Boolean) : [];
+      const baseImages = override
+        ? [override]
+        : item.imageUrl && !configuredImages.includes(item.imageUrl)
+          ? [item.imageUrl, ...configuredImages]
+          : configuredImages.length > 0
+            ? configuredImages
+            : item.imageUrl
+              ? [item.imageUrl]
+              : [];
+      const addedImages = Array.isArray(state.imageGalleries[item.id])
+        ? state.imageGalleries[item.id].filter(image => typeof image === 'string' && image)
+        : [];
+      return [...baseImages, ...addedImages];
+    }
+
+    function renderImageViewer() {
+      const item = state.items.find(entry => entry.id === imageViewerItemId);
+      if (!item) return;
+
+      const images = getItemGalleryImages(item);
+      const content = document.getElementById('imageViewerContent');
+      const previousButton = document.getElementById('imageViewerPrevious');
+      const nextButton = document.getElementById('imageViewerNext');
+      const counter = document.getElementById('imageViewerCounter');
+      const hasMultipleImages = images.length > 1;
+
+      if (images.length > 0) {
+        imageViewerIndex = Math.min(imageViewerIndex, images.length - 1);
+        content.innerHTML = `<img src="${images[imageViewerIndex]}" alt="${item.name}" class="h-full w-full select-none object-contain" draggable="false" />`;
+      } else {
+        content.innerHTML = renderItemVisual(item, 'h-full w-full object-contain');
+      }
+
+      previousButton.classList.toggle('hidden', !hasMultipleImages);
+      previousButton.classList.toggle('flex', hasMultipleImages);
+      nextButton.classList.toggle('hidden', !hasMultipleImages);
+      nextButton.classList.toggle('flex', hasMultipleImages);
+      counter.classList.toggle('hidden', !hasMultipleImages);
+      counter.textContent = hasMultipleImages ? `${imageViewerIndex + 1} / ${images.length}` : '';
+      document.getElementById('imageViewerCaption').textContent = item.name;
+    }
+
+    function changeImageViewer(direction) {
+      const item = state.items.find(entry => entry.id === imageViewerItemId);
+      if (!item) return;
+      const images = getItemGalleryImages(item);
+      if (images.length < 2) return;
+
+      imageViewerIndex = (imageViewerIndex + direction + images.length) % images.length;
+      renderImageViewer();
+    }
+
+    function startImageViewerSwipe(event) {
+      if (event.target.closest('button') || event.button > 0) return;
+      imageViewerSwipeStartX = event.clientX;
+    }
+
+    function endImageViewerSwipe(event) {
+      if (imageViewerSwipeStartX === null) return;
+      const distance = event.clientX - imageViewerSwipeStartX;
+      imageViewerSwipeStartX = null;
+      if (Math.abs(distance) > 40) changeImageViewer(distance < 0 ? 1 : -1);
+    }
+
+    function cancelImageViewerSwipe() {
+      imageViewerSwipeStartX = null;
     }
 
     function closeImageViewer() {
@@ -1836,12 +1968,17 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.getElementById('imageViewerContent').innerHTML = '';
+      imageViewerItemId = null;
+      imageViewerIndex = 0;
+      imageViewerSwipeStartX = null;
       document.body.style.overflow = '';
       document.removeEventListener('keydown', handleImageViewerKeydown);
     }
 
     function handleImageViewerKeydown(event) {
       if (event.key === 'Escape') closeImageViewer();
+      if (event.key === 'ArrowLeft') changeImageViewer(-1);
+      if (event.key === 'ArrowRight') changeImageViewer(1);
     }
 
     let toastTimer = null;
