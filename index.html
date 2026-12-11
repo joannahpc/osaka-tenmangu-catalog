@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>關西17寺社御守・授與品巡禮目錄｜216項授與品・日幣台幣即時換算</title>
+  <title>關西17寺社御守・授與品巡禮目錄｜221項授與品・日幣台幣即時換算</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Serif TC, Noto Serif JP, Noto Sans TC -->
@@ -245,7 +245,7 @@
         <!-- 3. 授與品網格列表（純淨顯示：寺社名稱、地點、授與品名稱、日幣與台幣價格） -->
         <section aria-label="授與品目錄">
           <div class="flex items-center justify-between mb-2.5 px-1">
-            <span id="filteredResultCount" class="text-xs text-stone-600 font-medium">共 216 項授與品</span>
+            <span id="filteredResultCount" class="text-xs text-stone-600 font-medium">共 221 項授與品</span>
             <span id="totalShrineCountLabel" class="text-xs text-stone-600 font-medium">收錄 17 間神社・寺廟</span>
           </div>
 
@@ -460,7 +460,7 @@
         <h3 class="font-serif text-base font-bold text-sumi">還原預設完整清單</h3>
       </div>
       <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
-        確定要清除自行新增的商品與購物車紀錄，並還原為預設 17 間寺社完整 216 項授與品清單嗎？
+        確定要清除自行新增的商品與購物車紀錄，並還原為預設 17 間寺社完整 221 項授與品清單嗎？
       </p>
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-200">
         <button type="button" onclick="closeResetConfirmModal()" class="px-3.5 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-sumi text-xs sm:text-sm font-medium cursor-pointer">
@@ -558,7 +558,7 @@
         if (savedImageOverrides) {
           const parsedImageOverrides = JSON.parse(savedImageOverrides);
           if (parsedImageOverrides && typeof parsedImageOverrides === 'object' && !Array.isArray(parsedImageOverrides)) {
-            state.imageOverrides = parsedImageOverrides;
+            state.imageOverrides = migrateFushimiItemKeyedRecord(parsedImageOverrides);
           }
         }
 
@@ -566,7 +566,7 @@
         if (savedImageGalleries) {
           const parsedImageGalleries = JSON.parse(savedImageGalleries);
           if (parsedImageGalleries && typeof parsedImageGalleries === 'object' && !Array.isArray(parsedImageGalleries)) {
-            state.imageGalleries = parsedImageGalleries;
+            state.imageGalleries = migrateFushimiItemKeyedRecord(parsedImageGalleries);
           }
         }
 
@@ -580,8 +580,8 @@
         if (savedCart !== null) {
           const parsedCart = JSON.parse(savedCart);
           if (parsedCart && typeof parsedCart === 'object' && !Array.isArray(parsedCart)) {
-            state.cart = Object.fromEntries(Object.entries(parsedCart).filter(([itemId]) => !/^fi-\d+$/.test(itemId)));
-            if (Object.keys(state.cart).length !== Object.keys(parsedCart).length) saveCart();
+            state.cart = migrateFushimiItemKeyedRecord(parsedCart);
+            if (JSON.stringify(state.cart) !== JSON.stringify(parsedCart)) saveCart();
           }
         }
       } catch (e) {
@@ -633,6 +633,18 @@
       if (shrine.region !== '兵庫') return shrine;
       const locationText = `${shrine.name || ''} ${shrine.location || ''}`;
       return { ...shrine, region: /姬路|姫路/.test(locationText) ? '姬路' : '神戶' };
+    }
+
+    function migrateFushimiItemKeyedRecord(record) {
+      const migrated = {};
+      Object.entries(record).forEach(([itemId, value]) => {
+        if (/^fi-(?:[1-9]|[1-3]\d|4[0-4])$/.test(itemId)) return;
+        const newItemId = FUSHIMI_ITEM_ID_MIGRATIONS[itemId] || itemId;
+        migrated[newItemId] = typeof value === 'number' && typeof migrated[newItemId] === 'number'
+          ? migrated[newItemId] + value
+          : value;
+      });
+      return migrated;
     }
 
     // ==========================================
@@ -1824,17 +1836,17 @@
           const importedShrines = Array.isArray(data.customShrines) ? data.customShrines.map(normalizeShrineRegion) : [];
           const importedItems = Array.isArray(data.customItems) ? data.customItems : [];
           const importedImageOverrides = data.imageOverrides && typeof data.imageOverrides === 'object' && !Array.isArray(data.imageOverrides)
-            ? data.imageOverrides
+            ? migrateFushimiItemKeyedRecord(data.imageOverrides)
             : {};
           const importedImageGalleries = data.imageGalleries && typeof data.imageGalleries === 'object' && !Array.isArray(data.imageGalleries)
-            ? data.imageGalleries
+            ? migrateFushimiItemKeyedRecord(data.imageGalleries)
             : {};
 
           state.shrines = [...DEFAULT_SHRINES, ...importedShrines];
           state.items = [...importedItems, ...DEFAULT_ITEMS];
           state.imageOverrides = importedImageOverrides;
           state.imageGalleries = importedImageGalleries;
-          state.cart = (data.cart && typeof data.cart === 'object') ? data.cart : {};
+          state.cart = (data.cart && typeof data.cart === 'object') ? migrateFushimiItemKeyedRecord(data.cart) : {};
 
           state.items.forEach(item => {
             if (!state.cardQuantities[item.id]) state.cardQuantities[item.id] = 1;
