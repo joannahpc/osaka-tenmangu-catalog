@@ -135,7 +135,7 @@
       { id: 'fi-021', shrineId: 'fushimi-inari', category: 'ofuda', typeLabel: '神札', name: '厄除札', benefit: '厄除、方除、災難除', price: 2000, imageUrl: 'assets/fushimi-inari/除厄札.png' },
       { id: 'fi-022', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '白狐守', benefit: '開運招福、願望成就', price: 1000, imageUrl: 'assets/fushimi-inari/white-fox-amulet.png' },
       { id: 'fi-023', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '蕾絲御守（藍色・叶御守）', benefit: '夢想成真、目標達成', price: 1500, imageUrl: 'assets/fushimi-inari/lace-amulet-blue.png', imageUrls: ['assets/fushimi-inari/lace-amulet-blue.png'] },
-      { id: 'fi-024', shrineId: 'fushimi-inari', category: 'goshuin', typeLabel: '御朱印', name: '御朱印(一般)', price: 500, imageUrl: 'assets/fushimi-inari/御朱印一般.png' },
+      { id: 'fi-024', shrineId: 'fushimi-inari', category: 'goshuin', typeLabel: '御朱印', name: '御朱印(一般)', benefit: '多種依實際為主', price: 500, imageUrl: 'assets/fushimi-inari/御朱印一般.png' },
       { id: 'fi-025', shrineId: 'fushimi-inari', category: 'ema-omikuji', typeLabel: '繪馬／神籤', name: '白狐開運絵馬', benefit: '開運祈願', price: 800, imageUrl: 'assets/fushimi-inari/white-fox-ema.png' },
       { id: 'fi-026', shrineId: 'fushimi-inari', category: 'ema-omikuji', typeLabel: '繪馬／神籤', name: '小鳥居繪馬', price: 1000, imageUrl: 'assets/fushimi-inari/small-torii-ema.png' },
       { id: 'fi-027', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '蕾絲御守（黑色・叶御守）', benefit: '夢想成真、目標達成', price: 1500, imageUrl: 'assets/fushimi-inari/lace-amulet-black.png', imageUrls: ['assets/fushimi-inari/lace-amulet-black.png'] },
@@ -144,8 +144,8 @@
       { id: 'fi-030', shrineId: 'fushimi-inari', category: 'ema-omikuji', typeLabel: '御神籤', name: '狐狸御神籤', price: 500, imageUrl: 'assets/fushimi-inari/狐裡御神籤.png' },
       { id: 'fi-031', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '福狐守', price: 500, imageUrl: 'assets/fushimi-inari/福狐守.png' },
       { id: 'fi-032', shrineId: 'fushimi-inari', category: 'omamori', typeLabel: '隨身御守', name: '小鳥居御守', price: 1000 },
-      { id: 'fi-033', shrineId: 'fushimi-inari', category: 'goshuin', typeLabel: '御朱印', name: '御朱印(特殊)', price: 2000, imageUrl: 'assets/fushimi-inari/浮雕御朱印.png', imageUrls: ['assets/fushimi-inari/浮雕御朱印.png', 'assets/fushimi-inari/特殊御朱印.jpeg'] },
-      { id: 'fi-034', shrineId: 'fushimi-inari', category: 'goshuincho', typeLabel: '御朱印帳', name: '御朱印帳', price: 2000, imageUrl: 'assets/fushimi-inari/御朱印帳.png' },
+      { id: 'fi-033', shrineId: 'fushimi-inari', category: 'goshuin', typeLabel: '御朱印', name: '御朱印(特殊)', benefit: '多種依實際為主', price: 2000, imageUrl: 'assets/fushimi-inari/浮雕御朱印.png', imageUrls: ['assets/fushimi-inari/浮雕御朱印.png', 'assets/fushimi-inari/特殊御朱印.jpeg'] },
+      { id: 'fi-034', shrineId: 'fushimi-inari', category: 'goshuincho', typeLabel: '御朱印帳', name: '御朱印帳', benefit: '有四種', price: 2000, imageUrl: 'assets/fushimi-inari/御朱印帳.png' },
 
       // 7. 河合神社（京都市左京區）- 6項
       { id: 'kw-1', shrineId: 'kawai', category: 'daruma-engimono', name: '御鏡台（御神紋入り）', price: 2000 },
