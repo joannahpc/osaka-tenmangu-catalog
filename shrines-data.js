@@ -50,8 +50,8 @@ const shrinesData = [
     intro: '聖德太子於593年創建，為日本早期佛教寺院之一。四天王寺式伽藍配置保留古代寺院規制特色，所在地為大阪市天王寺區。',
     highlights: ['聖德太子', '四天王寺式伽藍', '中心伽藍', '太子御守'],
     items: [],
-    sources: ['https://www.shitennoji.or.jp/admission.html', 'https://www.shitennoji.or.jp/history.html', 'https://www.shitennoji.or.jp/map/kondo.html'],
-    verifiedOn: '2026-12-10'
+    sources: ['https://www.shitennoji.or.jp/report/omamori001', 'https://www.shitennoji.or.jp/admission.html', 'https://www.shitennoji.or.jp/history.html', 'https://www.shitennoji.or.jp/map/kondo.html'],
+    verifiedOn: '2026-12-11'
   },
   {
     id: 'hozenji',
@@ -91,21 +91,21 @@ const shrinesData = [
   },
   {
     id: 'tsuyuten',
-    name: '露天神社（お初天神）',
+    name: '露天神社（阿初天神）',
     region: '大阪',
     location: '大阪市北區',
     badgeBg: 'bg-[#DB2777]',
     hours: {
       precinct: '境內開放時間依官方參拜案內及祭典公告為準。',
-      office: '御守、御朱印授與時間請依官方最新公告確認。',
+      office: '護符、朱印授與時間請依官方最新公告確認。',
       note: '官網公告限定授與品及祭典時段，訪前建議查看。'
     },
-    deity: { name: '少彦名大神、大己貴大神、天照皇大神、豐受姬大神、菅原道真公', benefit: '病癒、醫藥、商業繁盛、五穀豐收、學業與結緣。' },
+    deity: { name: '少彥名大神、大己貴大神、天照皇大神、豐受姬大神、菅原道真公', benefit: '病癒、醫藥、商業繁盛、五穀豐收、學業與結緣。' },
     intro: '正式名稱為露天神社，因近松門左衛門《曾根崎心中》的故事與女主角阿初而廣為人知。神社位於大阪市北區曾根崎，常被稱為「お初天神」。',
-    highlights: ['曾根崎心中', '阿初與德兵衛', '良緣祈願', '戀みくじ'],
+    highlights: ['曾根崎心中', '阿初與德兵衛', '良緣祈願', '戀愛籤'],
     items: [],
-    sources: ['https://tuyutenjin.com/visiting/', 'https://tuyutenjin.com/omamori/', 'https://tuyutenjin.com/'],
-    verifiedOn: '2026-12-10'
+    sources: ['https://tuyutenjin.com/omamori/', 'https://tuyutenjin.com/wp/ommamori02/', 'https://tuyutenjin.com/visiting/', 'https://tuyutenjin.com/'],
+    verifiedOn: '2026-12-11'
   },
   {
     id: 'hokoku',
@@ -120,10 +120,10 @@ const shrinesData = [
     },
     deity: { name: '豐臣秀吉公', benefit: '出世、開運與事業成功。' },
     intro: '神社鎮座於大阪城公園內，祭祀豐臣秀吉公，並以「出世開運」信仰聞名。境內可見秀吉公像，所在地為大阪市中央區。',
-    highlights: ['大阪城公園', '豐臣秀吉公', '出世開運', '瓢箪御守'],
+    highlights: ['大阪城公園', '豐臣秀吉公', '出世開運', '葫蘆護符'],
     items: [],
     sources: ['https://www.osaka-hokokujinja.org/yuisyo/', 'https://www.osaka-hokokujinja.org/precincts/', 'https://www.osaka-hokokujinja.org/omamori/'],
-    verifiedOn: '2026-12-10'
+    verifiedOn: '2026-12-11'
   },
   {
     id: 'aizendo',
@@ -140,8 +140,8 @@ const shrinesData = [
     intro: '相傳由聖德太子於593年創建，是大阪著名古剎之一。境內多寶塔為重要文化財，愛染祭與「愛染桂」良緣傳說廣為人知，所在地為大阪市天王寺區。',
     highlights: ['愛染明王', '愛染祭', '愛染桂', '良緣御守'],
     items: [],
-    sources: ['https://www.aizendo.com/', 'https://www.aizendo.com/history.htm', 'https://www.aizendo.com/properties.htm'],
-    verifiedOn: '2026-12-10'
+    sources: ['https://www.aizendo.com/goods.htm', 'https://www.aizendo.com/', 'https://www.aizendo.com/history.htm', 'https://www.aizendo.com/properties.htm'],
+    verifiedOn: '2026-12-11'
   },
   {
     id: 'sanko',
@@ -194,8 +194,8 @@ const shrinesData = [
     intro: '正式名稱為賀茂御祖神社，為世界文化遺產，鎮座於京都市左京區的糺之森。相傳創建年代久遠，兩座本殿分別奉祀賀茂建角身命與玉依媛命。',
     highlights: ['世界文化遺產', '糺之森', '蕾絲御守', '媛守'],
     items: [],
-    sources: ['https://www.shimogamo-jinja.or.jp/', 'https://www.shimogamo-jinja.or.jp/about', 'https://www.shimogamo-jinja.or.jp/omamori'],
-    verifiedOn: '2026-12-10'
+    sources: ['https://www.shimogamo-jinja.or.jp/zh/omamori', 'https://www.shimogamo-jinja.or.jp/omamori', 'https://www.shimogamo-jinja.or.jp/', 'https://www.shimogamo-jinja.or.jp/about'],
+    verifiedOn: '2026-12-11'
   },
   {
     id: 'kawai',
